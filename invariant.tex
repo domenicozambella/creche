@@ -300,9 +300,9 @@ As a matter of fact, on the left-side of the $\nonfork_M$-relation we can requir
 
   The first condition requires us to prove that $p({\mr x})$ is finitely consistent with the type 
   
-  \ceq{\hfill C_i,{\mr x}\nonfork_{M}{\gr b}}{=}{\big\{\neg\phi({\mr x},c)\ :\ \phi({\mr x},z)\in L(M,{\gr b}) \textrm{ and } \phi(M^{\mr x},M^z)=\varnothing\big\}}
+  \ceq{\hfill C_i,{\mr x}\nonfork_{M}{\gr b}}{=}{\big\{\neg\phi({\mr x},c)\ :\ \phi({\mr x},z)\in L(M,{\gr b}),\ c\in{C_i}^z, \ \phi(M^{\mr x},M^z)=\varnothing\big\}}
 
-  Suppose not, then there are formulas $\psi({\mr x},z), \phi({\mr x},z)\in L(M,{\gr b})$ and a tuple $c\in{C_i}^z$ such that 
+  Suppose not, then there are formulas $\psi({\mr x},z), \phi({\mr x},z)\in L(M,{\gr b})$ such that 
 
   \begin{itemize}
     \item[1.] $\psi({\mr x},c)$ is a conjunction of formulas in $p({\mr x})$ which is satisfied by some ${\mr c'}\in C_i^{{\mr x}}$
@@ -340,7 +340,7 @@ The following proposition, helps to clarify next definition.
 \end{proof}
 
 \begin{definition}\label{def_coheir_stationary} 
-  We say that the type ${\mr x}\nonfork_M{\gr b}$ is \emph{stationary\/} if any of the equivalent conditions of the above proposition hold.
+  We say that the type ${\mr x}\nonfork_M{\gr b}$ is \emph{stationary\/} if the equivalent conditions in the above proposition hold.
   We say that $\nonfork_M$ is \emph{stationary\/} if ${\mr x}\nonfork_M{\gr b}$ is stationary for every ${\gr b}\in\U^{\gr z}$ and any finite tuples of variables ${\mr x}$ and ${\gr z}$.
   We say \emph{$n$-stationary\/} if we limit the request to a tuple ${\mr x}$ of length $n$.
 \end{definition}
@@ -356,7 +356,7 @@ This phenomenon will receive the due attention in Section~\ref{stable_theories}.
   The following are equivalent 
   \begin{itemize}
     \item [1.] ${\mr x}\nonfork_M{\gr b}$ is stationary 
-    \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ there is a $\psi({\mr x})\in L(M)$ such that $\phi(M^{\mr x}\,;{\gr b})=\psi(M^{\mr x})$.\smallskip
+    \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ there is a $\psi({\mr x})\in L(M)$ such that $\phi(M^{\mr x};{\gr b})=\psi(M^{\mr x})$.\smallskip
   \end{itemize}
 \end{proposition}
 
@@ -394,12 +394,98 @@ This phenomenon will receive the due attention in Section~\ref{stable_theories}.
 \begin{remark}\label{rk_coheir_stationary}
 For some theories $\nonfork_M$ is stationary for some particular $M$, though not for arbitrary $M$.
 Indeed, it may happen that for some $M$, every subset of $M^n$ is $M$-definable.
-Then $\nonfork_M$ is $n$-stationary by Proposition~\ref{prop_stationarity}.
+Then $\nonfork_M$ is stationary by Proposition~\ref{prop_stationarity}.
 For a natural example, let $T=T_{\rm dlo}$ and let $M\subseteq\U$ have the order type of $\RR$.
 By quantifier elimination every definable subset of $\U$ is a union of finitely many intervals.
 By Dedekind completeness, the trace on $M$ of any interval of $\U$ coincides with that of an $M$-definable interval.
 Therefore $\nonfork_M$ is $1$-stationary.
 \end{remark}
+
+Clealy symmetry of the coheir-heir relation, implies stationarity.
+Symmetry over any model $M$ is a assumptions which in Chapter~\ref{stability} we will see is equivalent to stability (property that isolates a very important class of theories).
+Symmetry over a fix model $M$ corresponds to a somewhat weaker property.
+
+\begin{proposition}
+  For any model $M$ and any ${\gr b}\in\U^{\gr z}$ the following are equivalent
+  \begin{itemize}
+    \item [1.] for every ${\mr a}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
+    \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ there are some ${\gr b_1},\dots,{\gr b_n}\in M^{\gr z}$ such that \smallskip
+    
+    \ceq{\hfill \phi(M^{\mr x};{\gr b})}{\subseteq}{\phi(M^{\mr x};{\gr b_1})\cup\dots\cup\phi(M^{\mr x};{\gr b_n}).}
+  \end{itemize}\smallskip
+\end{proposition}
+
+\begin{proof}
+  \ssf2$\IMP$\ssf1. Assume \ssf2. 
+  If ${\mr a}\nonfork_M{\gr b}$ and $\phi({\mr a}\,;{\gr b})$ then from \ssf2 we obtain that $\phi({\mr a}\,;{\gr b_i})$ for some ${\gr b_i}\in M^{\gr z}$.
+  Therefore $\phi({\mr a}\,;M^{\gr z})\neq\varnothing$.
+  This proves ${\gr b}\nonfork_M{\mr a}$. 
+
+  \ssf1$\IMP$\ssf2. Negate \ssf2.
+  Then the following type is consistent with ${\mr x}\nonfork_M{\gr b}$
+  
+  \ceq{\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\cup}{\big\{\neg\phi({\mr m}\,;{\gr b}) : {\mr m}\in M^{\mr x}\big\}.}
+
+  Otherwise,
+  
+  \ceq{\#\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\wedge}{\neg\phi({\mr m_1}\,;{\gr b})\wedge\dots\neg\phi({\mr m_1}\,;{\gr b})}
+  
+  implies $\psi({\mr x}\,;{\gr b})$ for some $\psi({\mr x}\,;{\gr z})$ such that $\psi(M^{\mr x};{\gr b})=\varnothing$.
+  As \ssf2 fails some ${\mr c}\in M^{\mr x}$ satisfies $\#\#$.
+  Therefore $\psi({\mr c};{\gr b})$, a contradiction.
+
+  Now, let ${\mr a}\nonfork_M{\gr b}$ realize the type in $\#$.
+  As $\#$ says that $\psi({\mr a};{\gr b})$ and $\psi(M^{\mr x};{\gr b})=\varnothing$, we obtain ${\gr b}\notnonfork_M{\mr a}$.
+\end{proof}
+
+% \begin{proposition}
+%   For any model $M$ and any ${\mr a}\in\U^{\mr x}$ the following are equivalent
+%   \begin{itemize}
+%     \item [1.] for every ${\gr b}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
+%     \item [2.] 
+    
+%   \end{itemize}\smallskip
+% \end{proposition}
+% \begin{proposition}
+%   For any model $M$ and any ${\mr a}\in\U^{\mr x}$ the following are equivalent
+%   \begin{itemize}
+%     \item [1.] for every ${\gr b}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
+%     \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ and every ${\gr b}\in\U^{\gr z}$\smallskip
+
+%     \ceq{\hfill \tp({\mr a}/M)\cup\big\{\phi({\mr x}\,;{\gr b})\big\}\textrm{ is finitely satisfied in }M}{\IMP}{\phi({\mr a}\,;M^{\gr z})\neq\varnothing.}\smallskip
+%   \end{itemize}
+% \end{proposition}
+
+% Note that the antecedent in \ssf2 says that $\phi(M^{\mr x};{\gr b})\cap\psi(M^{\mr x})\neq\varnothing$ for every $\psi({\mr x})\in\tp({\mr a}/M)$.
+
+% \begin{proof}
+%   \ssf2$\IMP$\ssf1. Assume \ssf2.
+%   Let ${\mr a}\nonfork_M{\gr b}$ and $\phi({\mr a}\,;{\gr b})$.
+%   Then $\tp({\mr a}/M)\cup\{\phi({\mr x}\,;{\gr b})\}\subseteq\tp({\mr a}/M,{\gr b})$ is finitely satisfied in $M$.
+%   From \ssf2 we obtain $\phi({\mr a}\,;M^{\gr z})\neq\varnothing$.
+%   This proves ${\gr b}\nonfork_M{\mr a}$.
+
+%   \ssf1$\IMP$\ssf2. Negate \ssf2.
+%   Then there are $\phi({\mr x}\,;{\gr z})\in L(M)$ and ${\gr b}\in\U^{\gr z}$ such that $\phi({\mr a}\,;M^{\gr z})=\varnothing$ and $\tp({\mr a}/M)\cup\{\phi({\mr x}\,;{\gr b})\}$ is finitely satisfied in $M$.
+%   Then the following type is consistent with ${\mr x}\nonfork_M{\gr b}$
+
+%   \ceq{\#\hfill\tp({\mr a}/M)}{\cup}{\big\{\phi({\mr x}\,;{\gr b})\big\}.}
+
+%   Otherwise, for some $\theta({\mr x})\in\tp({\mr a}/M)$ the formula
+
+%   \ceq{\#\#\hfill\theta({\mr x})}{\wedge}{\phi({\mr x}\,;{\gr b})}
+
+%   implies $\psi({\mr x}\,;{\gr b})$ for some $\psi({\mr x}\,;{\gr z})\in L(M)$ such that $\psi(M^{\mr x};{\gr b})=\varnothing$.
+%   By assumption some ${\mr c}\in M^{\mr x}$ satisfies $\#\#$.
+%   Therefore $\psi({\mr c}\,;{\gr b})$, a contradiction.
+
+%   Now, let ${\mr a'}\nonfork_M{\gr b}$ realize the type in $\#$.
+%   Then $\phi({\mr a'}\,;{\gr b})$ and, as ${\mr a'}\equiv_M{\mr a}$, also $\phi({\mr a'}\,;M^{\gr z})=\varnothing$.
+%   That is, ${\gr b}\notnonfork_M{\mr a'}$.
+%   Let $f\in\Aut(\U/M)$ be such that $f{\mr a'}={\mr a}$.
+%   By {\sf1} of Lemma~\ref{lem_coheir_independence}, applied to $f$ and to $f^{-1}$, we obtain ${\mr a}\nonfork_M f{\gr b}$ and $f{\gr b}\notnonfork_M{\mr a}$.
+%   This contradicts \ssf1.
+% \end{proof}
 
 \begin{exercise}
   Let $T$ be strongly minimal.
@@ -499,6 +585,7 @@ The notation \smallskip
 \ceq{\hfill\emph{$\displaystyle\binom{I}{n}$}}{=}{I^{(n)}}
 
 is also common.
+
 \begin{definition}
 Let $(I,<_I)$ be an infinite linear order and let ${\mr\bar a}$ be an $I$-sequence.
 We say that ${\mr\bar a}$ is a \emph{sequence of indiscernibles\/} over $A$ or, an \emph{$A$-indiscernible sequence\/}, if ${\mr a_{\restriction I_0}}\equiv_A {\mr a_{\restriction I_1}}$ for every $I_0,I_1\in I^{(n)}$ and $n<\omega$.
@@ -542,6 +629,13 @@ which is equivalent to
 
 The latter holds by induction hypothesis $\,\sharp\,$ and the invariance of $p({\mr x})$ as formulated in \ssf{it3} of Section~\ref{invariant_sets}.
 \end{proof}
+
+\begin{exercise}\label{ex_Sh_strongtypes_indiscernibles}
+   Let $\bar a=\<a_i:i\in I\>$ be an $A$-indiscernible sequence.
+   Prove that ${\mr a_{\restriction I_0}}\equivSh_A {\mr a_{\restriction I_1}}$ for every $I_0,I_1\in I^{(n)}$ and $n<\omega$.
+\end{exercise}
+
+
 
 \section{Product of types}
 
@@ -599,13 +693,9 @@ Define $p^{(0)}({\mr x_0})=p({\mr x_0})$ and inductively\smallskip
 
 \hfil$\displaystyle p^{n}({\mr x_0},\dots,{\mr x_n})\ \ =\ \ p({\mr x_n})\otimes p^{(n-1)}({\mr x_0},\dots,{\mr x_{n-1}})$.
 
-Finally set 
+Finally, set 
 
 \hfil$\displaystyle p^{(\omega)}\big({\mr \bar x}\big)\ \ =\ \ \bigcup_{n<\omega}p^{(n)}({\mr x_0},\dots,{\mr x_{n-1}}).$
-
-\begin{exercise}
-
-\end{exercise}
 
 
 \begin{exercise}

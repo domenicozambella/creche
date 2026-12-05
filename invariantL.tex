@@ -175,7 +175,7 @@ The notation $\mbox{L-stp}({\gr a}/A)=\mbox{L-stp}({\gr b}/A)$ and ${\gr a}\,E_{
 \end{definition}
 
 \begin{proposition}
-  The relation $\equivL_A$ is the finest equivalence relation with $<\kappa$ classes that is invariant over $A$.
+  \strut The relation $\equivL_A$ is the finest equivalence relation with $<\kappa$ classes that is invariant over $A$.
 \end{proposition}
 
 \begin{proof}
@@ -188,7 +188,7 @@ Then $\grD$ is Lascar invariant and as such it is union of classes of the relati
 \end{proof}
 
 Let $p({\mr x})\in S(\U)$ be global type.
-We say that $p$ is \emph{Lascar invariant\/} over $A$ if the sets ${\gr\D_{p,\phi}}$, for $\phi({\mr x}\,;{\gr z})\in L$, are all Lascar invariant over $A$.
+We say that $p$ is \emph{Lascar invariant\/} over $A$ if the sets ${\gr\D_{p,\phi}}$, for $\phi({\mr x}\,;{\gr z})\in L$, or equivalently $\in L(A)$, are all Lascar invariant over $A$.
 The sets ${\gr\D_{p,\phi}}$ are defined in Section~\ref{invariant_sets}.
 
 \begin{proposition}\label{prop_Lascar_indiscernibles}
@@ -196,14 +196,14 @@ The sets ${\gr\D_{p,\phi}}$ are defined in Section~\ref{invariant_sets}.
   Then the following are equivalent
   \begin{itemize}
     \item[1.] $p({\mr x})$ is Lascar invariant over $A$
-    \item[2.] every $A$-indiscernible sequence ${\gr\bar c}$ is indiscernible over $A,{\mr a}$ for every ${\mr a}\models p_{\restriction A,{\gr\bar c}}({\mr x})$
-    \item[3.] every $A$-indiscernible sequence ${\gr\bar c}$ is indiscernible over ${\mr a}$ for every ${\mr a}\models p_{\restriction {\gr\bar c}}({\mr x})$.
-  \end{itemize}\smallskip
-  For convenience the tuples ${\gr c_i}$ have length $|{\gr z}|=\omega$.
+    \item[2.] every $A$-indiscernible sequence ${\gr\bar c}$ is $A,{\mr a}$-indiscernible for any ${\mr a}\models p({\mr x})\restriction A,{\gr\bar c}$
+    \item[3.] every $A$-indiscernible sequence ${\gr\bar c}$ is ${\mr a}$-indiscernible for some ${\mr a}\models p({\mr x})\restriction {\gr c_0},{\gr c_1}$.
+  \end{itemize}
 \end{proposition}
 
 \begin{proof} \ssf{1}$\IMP$\ssf{2}.
-  Assume \ssf{1} and fix an $A$-indiscernible sequence ${\gr\bar c}=\<{\gr c_i}:i<\omega\>$ and some ${\mr a}\models p_{\restriction{\gr\bar c}}$.
+  Assume \ssf{1} and fix an $A$-indiscernible sequence whci we may assume has the form ${\gr\bar c}=\<{\gr c_i}:i<\omega\>$.
+  Let ${\mr a}\models p({\mr x})\restriction A,{\gr\bar c}$.
   We need to prove that for every formula $\phi({\mr x}\,;{\gr z_1},\dots,{\gr z_n})\in L(A)$
 
   \ceq{\hfill\phi({\mr a}\,;{\gr c_{\restriction I_0}})}{\iff}{\phi({\mr a}\,;{\gr c_{I_1}}).}
@@ -304,17 +304,21 @@ In Chapter~\ref{stability} we will see that for some important class of theories
   Let $p(x)\in S(\U)$.
   We claim that $p(x)$ is not Lascar invariant over the empty set.
   Suppose it is, for a contradiction.
-  We can find $a<b$ in $\U$ such that either ${\rm cyc}(a, x, b)$ or ${\rm cyc}(a, b, x)$ is in $p(x)$.
+  Note that $p(x)$ is not realized in $\U$.
+  Let $a,b$ be two dinstinct elements of $\U$.
+  Then either ${\rm cyc}(a, x, b)$ or ${\rm cyc}(a, b, x)$ is in $p(x)$.
   We show that both these possibilities are contradictory.
   \begin{itemize}
-  \item[1.] If $p(x)$ contains ${\rm cyc}(a, x, b)$,
-  let $M<a$ be a model and pick $c$ such that $b<c$.
+  \item[1.] Assume $p(x)$ contains ${\rm cyc}(a, x, b)$.
+  Let $M$ be a model such that ${\rm cyc}(m, a, b)$ holds for every $m\in M$.
+  Pick $c$ such that  ${\rm cyc}(b, c, m)$ holds for every $m\in M$.
   Then $a, b \equiv_M b, c$, hence ${\rm cyc}(b, x, c)$ is also in $p(x)$.
-  A contradiction.
-  \item[2.] If $p(x)$ contains ${\rm cyc}(a, b, x)$,
-  let $a<M<b$ and pick $a'$ such that $a<a'<M$. 
-  As $a, a' \equiv_M b,a$, also  ${\rm cyc}(b, a, x)$ is in $p(x)$.
-  A contradiction.
+  This would make $p(x)$ inconsistent.
+  \item[2.] Assume $p(x)$ contains ${\rm cyc}(a, b, x)$.
+  Let $M$ be a model such that ${\rm cyc}(a, m, b)$ holds for every $m\in M$.
+  Pick $c$ such that  ${\rm cyc}(m, c, b)$ holds for every $m\in M$.
+  As $a, b\equiv_M b,c$, also  ${\rm cyc}(b, c, x)$ is in $p(x)$.
+  This would make $p(x)$ inconsistent.
   \end{itemize}
 \end{example}
 
