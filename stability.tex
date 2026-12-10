@@ -19,12 +19,11 @@ The notation and implicit assumptions are as in Section~\ref{monster}.
 \section{Externally definable sets}
 \label{externally}
 
-Let $p({\mr x})\subseteq L(\U)$ be a finitely consistent type.
-Recall from Section~\ref{invariant_sets} that for every formula $\phi({\mr x}\,;{\gr z})\in L$ we define
+Recall from Section~\ref{invariant_sets} that for every $p({\mr x})\subseteq L(\U)$ finitely consistent type and every formula $\phi({\mr x}\,;{\gr z})\in L$ we define
 
 \ceq{\hfill\emph{$\gr\D_{p,\phi}$}}{=}{\Big\{{\gr a}\in\U^{\gr z}\ :\ \phi({\mr x}\,;{\gr a})\in p\Big\}.}
 
-We say that $\grD$ is \emph{externally definable\/} if $\grD={\gr\D_{p,\phi}}$ for some type $p({\mr x})\in S_\phi(\U)$.
+We say that $\grD$ is \emph{externally definable\/} if $\grD={\gr\D_{p,\phi}}$ for some type $p({\mr x})\in S_\phi(\U)$ and formula $\phi({\mr x}\,;{\gr z})\in L$.
 % We say that $\grD$ is externally definable \emph{by $p({\mr x})$ and $\phi({\mr x}\,;{\gr z})$}.
 
 Equivalently, a set $\grD$ is externally definable if it is the trace over $\U^{\gr z}$ of a set which is definable in some elementary extension of $\U$.
@@ -45,7 +44,7 @@ The dual notion of \emph{approximation from above\/} is defined as expected (and
 The following proposition is clear by compactness.
 
 \begin{proposition}\label{prop_approx=external}
-   For every $\grD$ the following are equivalent
+   For every $\grD$ the following are equivalent:
    \begin{itemize}
    \item[1.] $\grD$ is approximated by $\phi({\mr x}\,;{\gr z})$
    \item[2.] $\grD$ is externally definable by $\phi({\mr x}\,;{\gr z})$.
@@ -62,7 +61,7 @@ Approximability from below is an adaptation to our context of the notion of \tex
 \begin{example}
 Every definable set is trivially approximable.
 Sets may be approximable by different formulas.
-For instance, if $T=T_{\rm dlo}$, then $\D=\{z\in\U:a\le z\le b\}$ is approximable by the formula $x_1<z<x_2$ though not definable from below nor from above by $x_1<z<x_2$.
+For instance, if $T=T_{\rm dlo}$, then $\D=\{z\in\U:a\le z\le b\}$ is approximable by the formula $x_1<z<x_2$.% though not apprximable from below nor from above by $x_1<z<x_2$.
 
 Now, let $T=T_{\rm rg}$.
 Then every $\D\subseteq\U$ is approximable and, when $\D$ has small infinite cardinality, it is approximable from above but not from below.
@@ -79,10 +78,12 @@ For every $\grD$ the following are equivalent
 \end{proposition}
 
 \begin{proof}
-To prove \ssf{2}$\IMP$\ssf{1} negate \ssf{1}
+To prove \ssf{2}$\IMP$\ssf{1} negate \ssf{1}.
 For each formula $\psi({\mr x}\,;{\gr z})\in L$ choose a finite set ${\gr B}$ such that $\psi({\mr b}\,;{\gr B})\neq\grD\cap{\gr B}$ for every ${\mr b}\in\U^{\mr x}$.
 Let ${\gr C}$ be the union of all these finite sets.
 Then ${\gr C}$ witnesses the failure of \ssf{2}.
+
+Implication \ssf{1}$\IMP$\ssf{2} is immediate by saturation.
 \end{proof}
 
 % \begin{remark}\label{prop_approx_el_eq}
@@ -130,20 +131,20 @@ Then $\grD=\big\{{\gr z}:\E y\ \big(y\,{\gr z}\in\C\big)\big\}$ is approximated 
 \end{proposition}
 
 \begin{proof}
-Let $B\subseteq\U$ be finite.
+Let $B\subseteq\U^{\gr z}$ be finite.
 We want ${\mr a}\in\U^{\mr x}$ such that
 
-\ceq{\ssf{a.}\hfill \E y\ \big(y\,{\gr b}\in\C\big)}{\iff}{\E y\,\phi({\mr a}\,;y\,{\gr b})}\hfill for every ${\gr b}\in{\gr B}$
+\ceq{\ssf{a.}\hfill \E y\ \big(y\,{\gr b}\in\C\big)}{\iff}{\E y\,\phi({\mr a}\,;y\,{\gr b})}\hfill for every ${\gr b}\in B$
 
 \ceq{\ssf{b.}\hfill \A {\gr z}\;\Big[\E y\,\phi({\mr a}\,;y\,{\gr z})}{\imp}{\E y\ \big(y\,{\gr z}\in\C\big)\Big]}
 
 Let $D\subseteq\U^y$ be a finite set such that 
 
-\ceq{\ssf{c.}\hfill \E y\in D\ \big(y\,{\gr b}\in\C\big)}{\iff}{\E y\ \big(y\,{\gr b}\in\C\big)}\hfill for every ${\gr b}\in{\gr B}$
+\ceq{\ssf{c.}\hfill \E y\in D\ \big(y\,{\gr b}\in\C\big)}{\iff}{\E y\ \big(y\,{\gr b}\in\C\big)}\hfill for every ${\gr b}\in B$
 
 As $\C$ is approximable from below, there is an ${\mr a}$ such that
 
-\ceq{\ssf{a$'$.}\hfill d\,{\gr b}\in\C}{\iff}{\phi({\mr a}\,;d\,{\gr b})}\hfill for every $d\,{\gr b}\in D,{\gr B}$
+\ceq{\ssf{a$'$.}\hfill d\,{\gr b}\in\C}{\iff}{\phi({\mr a}\,;d\,{\gr b})}\hfill for every $d\,{\gr b}\in D,B$
 
 \ceq{\ssf{b$'$.}\hfill \A y\,{\gr z}\ \Big[\phi({\mr a}\,;y\,{\gr z})}{\imp}{y\,{\gr z}\in\C\Big]}
 
@@ -172,19 +173,17 @@ By the proposition above, they are closed under quantifiers.
 \section{Ladders and definability}\label{ladders}
 
 %Here we write \emph{$\phi({\mr x}\,;{\gr z})^*$\/} for the partitioned formula where the order of the two tuples is inverted (i.e.\@ it is the opposite of what displayed).
-Let $\pi\subseteq\U^{\mr x}\times\U^{\gr z}$ be a binary relation.
-We denote by $\pi({\mr x}\,;{\gr z})$ the predicate associated to $\pi$. Though we will mainly deal with relations that are definable, it noteworthy that a few results in this section do not use saturation hence we can do without this assumption.
-Therefore, $\pi({\mr x}\,;{\gr z})$ is not assumed to be in be in $L$.
+% We denote by $\phi({\mr x}\,;{\gr z})$ the predicate associated to $\phi$. Though we will mainly deal with relations that are definable, it noteworthy that a few results in this section do not use saturation hence we can do without this assumption.
+Let $\phi({\mr x}\,;{\gr z})\in L(\U)$.
+We say that the tuple $\<{\mr a_i}\,;{\gr b_i} : i<\alpha\>$ is a \emph{ladder\/} of length $\alpha$ for $\phi({\mr x}\,;{\gr z})$ if for every $i<j<\alpha$
 
-We say that $\<{\mr a_i}\,;{\gr b_i} : i<\alpha\>$ is a \emph{ladder\/} of length $\alpha$ for $\pi({\mr x}\,;{\gr z})$ if for every $i<j<\alpha$
+\ceq{\hfill\phi({\mr a_i}\,;{\gr b_j})}{\wedge}{\neg\phi({\mr a_j}\,;{\gr b_i}).}
 
-\ceq{\hfill\pi({\mr a_i}\,;{\gr b_j})}{\wedge}{\neg\pi({\mr a_j}\,;{\gr b_i}).}
-
-We say that $\pi({\mr x}\,;{\gr z})$ is \emph{unstable\/} if it admits ladder sequences of arbitrary finite length; \emph{stable\/} otherwise.
-If $\pi({\mr x}\,;{\gr z})$  is unstable we may also sat that it has the \emph{order property.}
+We say that $\phi({\mr x}\,;{\gr z})$ is \emph{unstable\/} if it admits ladder sequences of arbitrary finite length; \emph{stable\/} otherwise.
+If $\phi({\mr x}\,;{\gr z})$  is unstable we may also say that it has the \emph{order property.}
 
 % In the following \emph{$\mrX$\/} $\subseteq\U^{\mr x}$ and \emph{$\grZ$\/} $\subseteq\U^{\gr z}$ are two given sets that are type-definable over $A$.
-% If the condition above holds when we require the ladder sequence to contain only elements of $\mrX\times\grZ$, we say that $\pi({\mr x}\,;{\gr z})$ is stable \emph{restricted to\/} $\mrX$ and $\grZ$.
+% If the condition above holds when we require the ladder sequence to contain only elements of $\mrX\times\grZ$, we say that $\phi({\mr x}\,;{\gr z})$ is stable \emph{restricted to\/} $\mrX$ and $\grZ$.
 
 
 % The proof of the following easy fact is left to the reader.
@@ -197,79 +196,84 @@ If $\pi({\mr x}\,;{\gr z})$  is unstable we may also sat that it has the \emph{o
 %   \end{itemize}
 % \end{fact}
 
-When $\pi({\mr x}\,;{\gr z})$ is a formula, compactness allows to simplify the definition of stability as in the following fact.
+Compactness allows us to simplify the definition of stability as in the following fact.
 
 \begin{fact}\label{fact_infiniteladders}
-  The following are equivalent for every $\pi({\mr x}\,;{\gr z})\in L(\U)$
+  The following are equivalent for every $\phi({\mr x}\,;{\gr z})\in L(\U)$
   \begin{itemize}
-    \item [1.] $\pi({\mr x}\,;{\gr z})$ is stable
-    \item [2.] $\pi({\mr x}\,;{\gr z})$ admits no ladder of length $\omega$.
+    \item [1.] $\phi({\mr x}\,;{\gr z})$ is stable
+    \item [2.] $\phi({\mr x}\,;{\gr z})$ admits no ladder of length $\omega$.
   \end{itemize}
 \end{fact}
 
 Sometimes \ssf2 in the above fact is taken as definition of stability.
 The following is another useful characterization.
 % In this section there is no blanket assumption of invariance over $A$ as it is not strictly necessary.
-% The invariance of $\pi$ would simplify the discussion as it allows to require that the ladder is an indiscernible sequence (cf.\@ Lemma~\ref{lem_stab_Boole}).
+% The invariance of $\phi$ would simplify the discussion as it allows to require that the ladder is an indiscernible sequence (cf.\@ Lemma~\ref{lem_stab_Boole}).
 
 \begin{theorem}\label{thm_sability_indiscernibility}
-  Let $\pi({\mr x}\,;{\gr z})\in L(A)$.
-  Then the following are equivalent
+  Let $\phi({\mr x}\,;{\gr z})\in L(A)$.
+  The following are equivalent
   \begin{itemize}
-    \item[1.] $\pi({\mr x}\,;{\gr z})$ is stable
-    \item[2.] $\pi({\mr a_0}\,;{\gr b_1})\imp\pi({\mr a_1}\,;{\gr b_0})$ for every $A$-indiscernible sequence $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$.
+    \item[1.] $\phi({\mr x}\,;{\gr z})$ is stable
+    \item[2.] $\phi({\mr a_0}\,;{\gr b_1})\imp\phi({\mr a_1}\,;{\gr b_0})$ for every $A$-indiscernible sequence $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$.
   \end{itemize}
 \end{theorem}
-
 \begin{proof}
-  \ssf2$\IMP$\ssf1. \ Suppose that the ladder $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$ witnessee the failure of \ssf2 in Fact~\ref{fact_infiniteladders}.
-  Let $\<{\mr a'_i}\,;{\gr b'_i} : i<\omega\>$ be a sequence of $A$-indiscernibles with the same EM-type as $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$.
-  By $A$-invariance $\pi({\mr a'_0}\,;{\gr b'_1})$ and $\neg\pi({\mr a'_1}\,;{\gr b'_0})$.
+  \ssf2$\IMP$\ssf1. \ Suppose that the ladder $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$ witnesses the failure of \ssf2 in Fact~\ref{fact_infiniteladders}.
+  Let $\<{\mr a'_i}\,;{\gr b'_i} : i<\omega\>$ be a sequence of $A$-indiscernibles with the same EM-type over $A$ as $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$.
+  As $\phi({\mr x}\,;{\gr z})\in L(A)$, the formula $\phi({\mr x_0}\,;{\gr z_1})\wedge\neg\phi({\mr x_1}\,;{\gr z_0})$ belongs to this EM-type.
+  Hence $\phi({\mr a'_0}\,;{\gr b'_1})$ and $\neg\phi({\mr a'_1}\,;{\gr b'_0})$, which contradicts \ssf2.
 
-  \ssf2$\IMP$\ssf1. Immediate by indiscernibility.
+  \ssf1$\IMP$\ssf2. \ Suppose that $\phi({\mr a_0}\,;{\gr b_1})\wedge\neg\phi({\mr a_1}\,;{\gr b_0})$ for some sequence $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$ that is indiscernible over $A$.
+  By indiscernibility, $\phi({\mr a_i}\,;{\gr b_j})\wedge\neg\phi({\mr a_j}\,;{\gr b_i})$ holds for every $i<j<\omega$.
+  So the sequence is a ladder of length $\omega$ for $\phi({\mr x}\,;{\gr z})$, and $\phi({\mr x}\,;{\gr z})$ is unstable by Fact~\ref{fact_infiniteladders}.
 \end{proof}
+
 %It is clear that $p({\mr x}\,;{\gr z})$ is stable if and only if $p({\mr x}\,;{\gr z})^*$ is stable.
 
 %Suppose $p({\mr x}\,;{\gr z})$ is unstable and let $\<{\mr a_i}\,;{\gr b_i} : i<\omega\>$ be a ladder sequence. By padding redundant variables, we can read $p({\mr x}\,;{\gr z})$ as a formula $p({\mr x}\,{\gr z}\,;{\mr y}\,{\gr w})$. Then $p({\mr x}\,{\gr z}\,;{\mr y}\,{\gr w})$ defines the order of the sequence $\<{\mr a_i}\,{\gr b_i} : i<\omega\>$. For this reason it is also common to say that $p({\mr x}\,;{\gr z})$ has the \emph{order property}, this simply means that it is unstable. 
 
+We write $\phi({\mr x}\,;{\gr z})^{-1}$ for the very same formula $\phi({\mr x}\,;{\gr z})$ where the role of ${\mr x}$ and ${\gr z}$ is reversed.
+
 \begin{lemma}\label{lem_stab_Boole}
   Boolean combinations of stable relations are stable.
-  Moreover, if $\pi({\mr x}\,;{\gr z})$ then  $\pi^{-1}({\mr x}\,;{\gr z})$ and $\pi({\mr x},x'\,;{\gr z},z')$ are also stable (in the latter $x'$ and $z'$ are dummy variables).
+  Moreover, if $\phi({\mr x}\,;{\gr z})$ is stable then $\phi({\mr x}\,;{\gr z})^{-1}$ and $\phi({\mr x},x'\,;{\gr z},z')$ are also stable (in the latter $x'$ and $z'$ are dummy variables).
 \end{lemma}
 
 \begin{proof}
   The second claim is immediate.
   To prove the first, it suffices to consider conjunction and negation.
-  Negation is immediate, in fact if $\<{\mr a_i}\,;{\gr b_i} : i<n\>$ is a ladder for $\pi({\mr x}\,;{\gr z})$ then $\<{\mr a_{n-i}}\,;{\gr b_{n-i}} : i<n\>$ is a ladder for $\neg\pi({\mr x}\,;{\gr z})$.
-  As for conjunction, note that when $\pi$ is invariant over $A$ it easily follows from Theorem~\ref{thm_sability_indiscernibility}.
-  In general we reason as follows.
-
-  Assume $\pi_1({\mr x}\,;{\gr z})\wedge\pi_2({\mr x}\,;{\gr z})$ is unstable and pick a ladder sequence $\<{\mr a_i}\,;{\gr b_i} : i<m\>$, where $m$ is specified below.
-  Let $H_1,H_2\subseteq m^{(2)}$ contain those pairs $j<i$ such that $\neg\pi_1({\mr a_i}\,;{\gr b_j})$, respectively $\neg\pi_2({\mr a_i}\,;{\gr b_j})$. 
+  Negation is immediate, in fact if $\<{\mr a_i}\,;{\gr b_i} : i<n\>$ is a ladder for $\phi({\mr x}\,;{\gr z})$ then we only need to reverse it: $\<{\mr a_{n-1-i}}\,;{\gr b_{n-1-i}} : i<n\>$, to obtain a ladder for $\neg\phi({\mr x}\,;{\gr z})$.
+  As for conjunction, note that it easily follows from Theorem~\ref{thm_sability_indiscernibility}.
+  
+  To justify Remark~\ref{rem_sability_no_compactness} we give a second proof of closure under conjunction that does not require compactness.
+  Assume $\phi_1({\mr x}\,;{\gr z})\wedge\phi_2({\mr x}\,;{\gr z})$ is unstable and pick a ladder sequence $\<{\mr a_i}\,;{\gr b_i} : i<m\>$, where $m$ is specified below.
+  Let $H_1,H_2\subseteq m^{(2)}$ contain those pairs $j<i$ such that $\neg\phi_1({\mr a_i}\,;{\gr b_j})$, respectively $\neg\phi_2({\mr a_i}\,;{\gr b_j})$. 
   Then $H_1\cup H_2= m^{(2)}$. 
   If $m$ is large enough, by the (finite) Ramsey Theorem there is a set $H$ of size $n$ such that $H^{(2)}$ is either contained in $H_1$ or in $H_2$. Suppose the first for definiteness. 
-  Let $H=\{h_1,\dots,h_n\}$ then $\<{\mr a_{h_i}}\,;{\gr b_{h_i}} : i<n\>$ is a ladder sequence for $\pi_1({\mr x}\,;{\gr z})$.
+  Let $H=\{h_1,\dots,h_n\}$ then $\<{\mr a_{h_i}}\,;{\gr b_{h_i}} : i<n\>$ is a ladder sequence for $\phi_1({\mr x}\,;{\gr z})$.
 \end{proof}
 
 The following theorem claims what is arguably one of the most important properties of stable formulas: any set that is externally definable by a stable formula is definable (by a positive Boolean combination of the formula).
 
 \begin{theorem}\label{thm_def_stable_formula}
 Any $\grD\subseteq\U^{\gr z}$ approximated by a stable formula is definable.
-In general, if $\pi({\mr x}\,;{\gr z})$ is a stable relation that approximates $\grD$ then there are ${\mr a_{i,j}}\in\U^{\mr x}$ such that
+Precisely, if $\phi({\mr x}\,;{\gr z})$ is a stable formula that approximates $\grD$ then there are ${\mr a_{i,j}}\in\U^{\mr x}$ such that
 
-\ceq{\hfill {\gr z}\in\grD}{\iff}{\bigvee^n_{i=1}\bigwedge^m_{j=1}\pi({\mr a_{i,j}}\,;{\gr z})}
+\ceq{\hfill {\gr z}\in\grD}{\iff}{\bigvee^n_{i=1}\bigwedge^m_{j=1}\phi({\mr a_{i,j}}\,;{\gr z})}
 \end{theorem}
 
-Theorem~\ref{thm_def_stable_formula2} proves that the converse holds for formulas: if every set $\grD$ approximated by the formula $\phi({\mr x}\,;{\gr z})$ is definable then $\phi({\mr x}\,;{\gr z})$ is stable.
+Theorem~\ref{thm_def_stable_formula2} proves that also the converse holds: if every set $\grD$ approximated by the formula $\phi({\mr x}\,;{\gr z})$ is definable then $\phi({\mr x}\,;{\gr z})$ is stable.
 
 \begin{proof}
   The theorem follows immediately from the two lemmas below.
 \end{proof}
 
 \begin{lemma}
-If $\grD$ is approximated from below by a stable formula $\pi({\mr x}\,;{\gr z})$ then
+If $\grD$ is approximated from below by a stable formula $\phi({\mr x}\,;{\gr z})$ then
 
-\ceq{\hfill {\gr z}\in\grD}{\iff}{\bigvee^n_{i=0}\pi({\mr a_i}\,;{\gr z})}
+\ceq{\hfill {\gr z}\in\grD}{\iff}{\bigvee^n_{i=0}\phi({\mr a_i}\,;{\gr z})}
 
 for some ${\mr a_0},\dots,{\mr a_n}\in\U^{\mr x}$.
 \end{lemma}
@@ -279,11 +283,11 @@ The elements ${\mr a_0},\dots,{\mr a_n}$ are defined recursively together with s
 
 Suppose ${\gr b_0},\dots,{\gr b_{n-1}}$ have been defined (this assumption is empty if $n=0$).
 We first define ${\mr a_n}$, then ${\gr b_n}$.
-Choose ${\mr a_n}\in\U^{\mr x}$ such that ${\gr b_0},\dots,{\gr b_{n-1}}\in\pi({\mr a_n}\,;\U^{\gr z})\subseteq\grD$.
+Choose ${\mr a_n}\in\U^{\mr x}$ such that ${\gr b_0},\dots,{\gr b_{n-1}}\in\phi({\mr a_n}\,;\U^{\gr z})\subseteq\grD$.
 This is possible because $\grD$ is approximated from below.
 Now, if possible, choose ${\gr b_n}$ such that
 
-\ceq{\hfill{\gr b_n}}{\in}{\grD\sm\bigcup^n_{i=0}\pi({\mr a_i}\,;\U^{\gr z})}.
+\ceq{\hfill{\gr b_n}}{\in}{\grD\sm\bigcup^n_{i=0}\phi({\mr a_i}\,;\U^{\gr z})}.
 
 Then $\<{\mr a_i}\,;{\gr b_i} : i\le n\>$ is a ladder sequence.
 By stability, for some $n$, the tuple ${\gr b_n}$ does not exist.
@@ -291,53 +295,53 @@ This yields the required ${\mr a_0},\dots,{\mr a_n}$.
 \end{proof}
 
 \begin{lemma}\label{lem_stab_approx_below}
-If $\grD$ is approximated by a stable formula $\pi({\mr x}\,;{\gr z})$.
-Then, for some $m$, the formula
+If $\grD$ is approximated by a stable formula $\phi({\mr x}\,;{\gr z})$,
+then, for some $m$, the formula
 
-\ceq{\hfill\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr z})}{=}{\bigwedge^m_{j=0}\pi({\mr x_j}\,;{\gr z})}
+\ceq{\hfill\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr z})}{=}{\bigwedge^m_{j=0}\phi({\mr x_j}\,;{\gr z})}
 
 approximates $\grD$ from below.
 \end{lemma}
 
 \begin{proof}
-Let $m$ be such that there is no ladder sequence for $\pi({\mr x}\,;{\gr z})$ of length greater than $m$.
+Let $m$ be such that there is no ladder sequence for $\phi({\mr x}\,;{\gr z})$ of length greater than $m$.
 Let ${\gr C}\subseteq\grD$ be finite.
 We prove that there are some ${\mr a_0},\dots,{\mr a_m}$ such that ${\gr C}\subseteq\psi({\mr a_0},\dots,{\mr a_m}\,;\U^{\gr z})\subseteq\grD$.
-As in the proof above, we define by recursion a ladder sequence for $\pi({\mr x}\,;{\gr z})$.
+As in the proof above, we define by recursion a (reversed) ladder sequence for $\phi({\mr x}\,;{\gr z})$.
 Suppose that ${\mr a_0},\dots,{\mr a_{n-1}}$ and ${\gr b_0},\dots,{\gr b_{n-1}}\notin\grD$ have been defined.
 We first define ${\mr a_n}$, then ${\gr b_n}$. 
 Choose ${\mr a_n}\in\U^{\mr x}$ such that 
 
-\hfil${\gr C}\ \subseteq\ \pi({\mr a_n}\,;\U^{\gr z})\ \subseteq\ \U^{\gr z}\sm\{{\gr b_0},\dots,{\gr b_{n-1}}\}$.
+\hfil${\gr C}\ \subseteq\ \phi({\mr a_n}\,;\U^{\gr z})\ \subseteq\ \U^{\gr z}\sm\{{\gr b_0},\dots,{\gr b_{n-1}}\}$.
 
-This ${\mr a_n}$ exists, because $\grD$ is approximated by $\pi({\mr x}\,;{\gr z})$.
+This ${\mr a_n}$ exists, because $\grD$ is approximated by $\phi({\mr x}\,;{\gr z})$.
 (Apply Definition~\ref{def_approx} with any $B$ such that ${\gr C}\cup\{{\gr b_0},\dots,{\gr b_{n-1}}\}\subseteq{\gr B}$.)
 Then, if possible, let ${\gr b_n}$ such that
 
-\ceq{\hfill{\gr b_n}}{\in}{\bigcap^n_{i=0}\pi({\mr a_i},\U^{\gr z})\sm\grD}
+\ceq{\hfill{\gr b_n}}{\in}{\bigcap^n_{i=0}\phi({\mr a_i}\,;\U^{\gr z})\sm\grD}
 
 This procedure has to stop at some $n\le m$.
 Therefore the required parameters are ${\mr a_1},\dots,{\mr a_n}={\mr a_{n+1}}=\dots={\mr a_{m}}$.
 \end{proof}
 
 % \begin{lemma}\label{lem_stable3}, say $P=\{p_1,\dots,p_n\}$
-% If $\pi({\mr x}\,;{\gr z})$ is a stable formula then for every $m$ the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr z})$ defined above is stable.
+% If $\phi({\mr x}\,;{\gr z})$ is a stable formula then for every $m$ the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr z})$ defined above is stable.
 % \end{lemma}
 
 % \begin{proof}
-% It suffices to prove that if $\pi_1({\mr x_1}\,;{\gr z})\wedge\pi_2({\mr x_2}\,;{\gr z})$ is unstable then one of the formulas $\pi_n({\mr x_i}\,;{\gr z})$ is unstable. For simplicity, we use that instability implies the existence of an infinite ladder (this uses compactness, apparently contradicting Remark~\ref{rem_sability_no_compactness}). We leave to the reader to adapt the argument so that compactness is not required.
+% It suffices to prove that if $\phi_1({\mr x_1}\,;{\gr z})\wedge\phi_2({\mr x_2}\,;{\gr z})$ is unstable then one of the formulas $\phi_n({\mr x_i}\,;{\gr z})$ is unstable. For simplicity, we use that instability implies the existence of an infinite ladder (this uses compactness, apparently contradicting Remark~\ref{rem_sability_no_compactness}). We leave to the reader to adapt the argument so that compactness is not required.
 
 % Let ${\mr a^1_i},{\mr a^2_i}\in\U^{\mr x}$ and ${\gr b_i}\in\U^{\gr z}$ be such that 
 
-% \ceq{\hfill i\le j}{\IFF}{\phantom{\neg}\pi_1({\mr a^1_i}\,;{\gr b_j})\wedge\pi_2({\mr a^2_i}\,;{\gr b_j})}\hfill for all $i,j<\omega$
+% \ceq{\hfill i\le j}{\IFF}{\phantom{\neg}\phi_1({\mr a^1_i}\,;{\gr b_j})\wedge\phi_2({\mr a^2_i}\,;{\gr b_j})}\hfill for all $i,j<\omega$
 
-% For $n=1,2$ let $H_n\subseteq{\omega\choose 2}$ contain those pairs $j<i$ such that $\neg\pi_n({\mr a^n_i}\,;{\gr b_j})$. 
+% For $n=1,2$ let $H_n\subseteq{\omega\choose 2}$ contain those pairs $j<i$ such that $\neg\phi_n({\mr a^n_i}\,;{\gr b_j})$. 
 % By the equivalence above $H_1\cup H_2={\omega\choose 2}$. 
 % By the Ramsey Theorem there is an infinite set $H$ such that ${H\choose 2}\subseteq H_n$ for at least one of $n=1,2$. Suppose $H_1$ for definiteness. So, we obtain an infinite sequence $a^1_i$, $b_i$ such that
 
-% \ceq{\hfill j<i}{\IFF}{\neg\pi_1({\mr a^1_i}\,;{\gr b_j})}\hfill for all $i,j<\omega$
+% \ceq{\hfill j<i}{\IFF}{\neg\phi_1({\mr a^1_i}\,;{\gr b_j})}\hfill for all $i,j<\omega$
 
-% hence $\pi_1({\mr x_1}\,;{\gr z})$ is unstable.
+% hence $\phi_1({\mr x_1}\,;{\gr z})$ is unstable.
 % \end{proof}
 
 By Lemma~\ref{lem_stab_Boole} the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr z})$ is stable therefore this concludes the proof of Theorem~\ref{thm_def_stable_formula}.
@@ -345,25 +349,26 @@ By Lemma~\ref{lem_stab_Boole} the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr
 \begin{remark}\label{rem_sability_no_compactness}
   Theorem~\ref{thm_def_stable_formula} is often cast in the following  apparently more general form.
   Let $\mrX\subseteq\U^{\mr x}$ and $\grZ\subseteq\U^{\gr z}$.
-  We say that the relation $\pi({\mr x}\,;{\gr z})$ is stable between the sets $\mrX$ and $\grZ$ if for some $n$ no ladder of length $n$ exists with ${\mr a_i}\in\mrX$ and ${\gr b_i}\in\grZ$.
+  We say that $\phi({\mr x}\,;{\gr z})$ is stable between the sets $\mrX$ and $\grZ$ if for some $n$ no ladder of length $n$ exists with ${\mr a_i}\in\mrX$ and ${\gr b_i}\in\grZ$.
 
-  Let $\grD$ be approximable by $\pi({\mr x}\,;{\gr z})\wedge {\mr x}\in\mrX\wedge {\gr z}\in\grZ$.
-  Then there are ${\mr a_{1,1}},\dots,{\mr a_{n,m}}\in \mrX$ such that for every ${\gr b}\in\grZ$
+  Let $\grD$ be approximable by $\phi({\mr x}\,;{\gr z})\wedge {\mr x}\in\mrX\wedge {\gr z}\in\grZ$.
+  Then, if $\phi({\mr x}\,;{\gr z})$ is stable between $\mrX$ and $\grZ$, there are ${\mr a_{1,1}},\dots,{\mr a_{n,m}}\in \mrX$ such that for every ${\gr b}\in\grZ$
 
-  \ceq{\hfill {\gr b}\in\grD}{\iff}{\bigvee^n_{i=1}\bigwedge^m_{j=1}\pi({\mr a_{i,j}}\,;{\gr b}).}
+  \ceq{\hfill {\gr b}\in\grD}{\iff}{\bigvee^n_{i=1}\bigwedge^m_{j=1}\phi({\mr a_{i,j}}\,;{\gr b}).}
 
   Note also that, when $\mrX$ and $\grZ$ are type-definable, Fact~\ref{fact_infiniteladders}, Theorem~\ref{thm_sability_indiscernibility}, and Lemma~\ref{lem_stab_Boole} generalize in the obvious way.
+  In general we need to apply the second proof of Lemma~\ref{lem_stab_Boole}.
 \end{remark} 
 
 \bigskip
 \begin{exercise}
-  Prove that a relation $\pi(x\,;z)$ is instable if and only if for every $n<\omega$ there is a set $B$ and a sequence $\<a_i:i<n\>$ such that $\pi(a_i\,;B)\subset\pi(a_{i+1}\,;B)$ for all $i<n$.
+  Prove that $\phi(x\,;z)$ is unstable if and only if for every $n<\omega$ there is a set $B$ and a sequence $\<a_i:i<n\>$ such that $\phi(a_i\,;B)\subset\phi(a_{i+1}\,;B)$ for all $i<n$.
 \end{exercise}
 
-\begin{exercise}
-  Find some unstable $p(x\,;z)\subseteq L(A)$ that admits no ladder of infinite length. 
-  Hint: work in a dense linear order, and consider the type containing the formulas $x<y\ \vee\  y\notin\{a_0,\dots,a_n\}$ for some suitable $\<a_i:i<n\>$.
-\end{exercise}
+% \begin{exercise}
+%   Find some unstable $p(x\,;z)\subseteq L(A)$ that admits no ladder of infinite length. 
+%   Hint: work in a dense linear order, and consider the type containing the formulas $x<y\ \vee\  y\notin\{a_0,\dots,a_n\}$ for some suitable $\<a_i:i<n\>$.
+% \end{exercise}
 
 \begin{exercise}
   Let $\phi(x,y)\in  L$, where $|x|=|y|=1$.
@@ -371,33 +376,19 @@ By Lemma~\ref{lem_stab_Boole} the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr
   Prove that $\phi(x\,;y)$ is unstable.
 \end{exercise}
 
-\begin{exercise}
-  Prove that the following are equivalent for every relation $\pi(x\,;z)$
-  \begin{itemize}
-    \item [1.] $\pi(x\,;z)$ is instable
-    \item [2.] there are arbitrary long finite sequences $\<a_i\,;b_i : i<n\>$ such that for every $i,j<n$
-
-    \ceq{\hfill i<j}{\IFF}{\pi(a_i\,;b_j)}
-
-    \item [3.] there are arbitrary long finite sequences $\<a_i\,;b_i : i<n\>$ such that for every $i,j<n$
-
-    \ceq{\hfill j\le i}{\IFF}{\pi(a_i\,;b_j)}
-  \end{itemize}
-\end{exercise}
-
 % \begin{exercise}\label{ex_harrington}
 %   Prove the following claim (a version of Harrington's mysterious Lemma cf.~\cite[Lemma 8.3.4]{TZ}).
-%   Let $\phi({\mr x}\,;{\gr z})\in L$ be a stable formula and suppose $\grB\subseteq\U^{\gr z}$ and $\mrA\subseteq\U^{\mr x}$ are approximated by $\phi({\mr x}\,;{\gr z})$ and  $\phi({\mr x}\,;{\gr z})^{\rm op}$, respectively.
+%   Let $\phi({\mr x}\,;{\gr z})\in L$ be a stable formula and suppose $\grB\subseteq\U^{\gr z}$ and $\mrA\subseteq\U^{\mr x}$ are approximated by $\phi({\mr x}\,;{\gr z})$ and  $\phi({\mr x}\,;{\gr z})^{-1}$, respectively.
 %   Then at least one of the conditions \ssf{1} and \ssf{2} below occurs
   
 %   \begin{itemize}
 %   \item[1.]
 %   \ssf{a.}\kern2ex$\phi({\mr x}\,;{\gr z})^{\phantom{{\rm op}}}\wedge\ {\mr x}\in{\mrA}$ approximates $\grB$ and\\
-%   \ssf{b.}\kern2ex$\phi({\mr x}\,;{\gr z})^{\rm op}\wedge\ {\gr z}\in{\grB}$ approximates $\mrA$.
+%   \ssf{b.}\kern2ex$\phi({\mr x}\,;{\gr z})^{-1}\wedge\ {\gr z}\in{\grB}$ approximates $\mrA$.
   
 %   \item[2.]
 %   \ssf{a.}\kern2ex$\phi({\mr x}\,;{\gr z})^{\phantom{{\rm op}}}\wedge\ {\mr x}\notin{\mrA}$ approximates $\grB$ and\\
-%   \ssf{b.}\kern2ex$\phi({\mr x}\,;{\gr z})^{\rm op}\wedge\ {\gr z}\notin{\grB}$ approximates $\mrA$.
+%   \ssf{b.}\kern2ex$\phi({\mr x}\,;{\gr z})^{-1}\wedge\ {\gr z}\notin{\grB}$ approximates $\mrA$.
 %   \end{itemize}
 %   Hint: Note that at least one of \ssf{1a} or \ssf{2a} occurs.
 %   Hence it suffices to prove that \ssf{1a}$\IMP$\ssf{1b} and \ssf{2a}$\IMP$\ssf{2b}. The two implications are essentially equivalent.
@@ -612,8 +603,8 @@ When a tree of this form exists, we say that $\phi({\mr x}\,;{\gr z})$ has the \
 The following are equivalent
 \begin{itemize}
 \item[1.] $\phi({\mr x}\,;{\gr z})$ is a stable formula
-\item[2.] $\big|S_{\phi}(A^{\gr z})\big|\le|A|$ for all countable sets $A$
-\item[3.] $\big|S_{\phi}(A^{\gr z})\big|<2^{|A|}$ for all countable sets $A$.
+\item[2.] $\big|S_{\phi}(A)\big|\le|A|$ for all countable sets $A$
+\item[3.] $\big|S_{\phi}(A)\big|<2^{|A|}$ for all countable sets $A$.
 \end{itemize}
 \end{corollary}
 
@@ -769,19 +760,19 @@ We deduce a version of Harrington's mysterious Lemma cf.~\cite{TZ}*{Lemma 8.3.4}
 
 \begin{corollary}\label{corol_harrington1}
   Let $\phi({\mr x}\,;{\gr z})\in L(M)$ be stable.
-  Let $p({\mr x})\in S_\phi(\U)$ and $q({\gr z})\in S_{\phi^{\rm op}}(\U^{\mr x})$ be invariant over $M$.
+  Let $p({\mr x})\in S_\phi(\U)$ and $q({\gr z})\in S_{\phi^{-1}}(\U^{\mr x})$ be invariant over $M$.
   Then for every ${\mr a}\models p({\mr x}){\restriction}M$ and ${\gr b}\models q({\gr z}){\restriction}M$\smallskip
   
-  \ceq{\hfill{\mr a}\in{\mr\D_{q,\phi^{\rm op}}}}{\iff}{{\gr b}\in{\gr\D_{p,\phi}}.}
+  \ceq{\hfill{\mr a}\in{\mr\D_{q,\phi^{-1}}}}{\iff}{{\gr b}\in{\gr\D_{p,\phi}}.}
 \end{corollary}
 
 \begin{proof}
   Note that we can assume ${\mr a}\nonfork_M{\gr b}$.
   Then, from we obtain immediately
 
-  \ceq{\hfill\phi({\mr a};{\gr b})}{\iff}{{\mr a}\in{\mr\D_{q,\phi^{\rm op}}}.}
+  \ceq{\hfill\phi({\mr a};{\gr b})}{\iff}{{\mr a}\in{\mr\D_{q,\phi^{-1}}}.}
 
-  In fact, as ${\mr\D_{q,\phi^{\rm op}}}$ is definable over $M$, the contrary would contradict ${\gr b}\models q({\gr z}){\restriction}M$.
+  In fact, as ${\mr\D_{q,\phi^{-1}}}$ is definable over $M$, the contrary would contradict ${\gr b}\models q({\gr z}){\restriction}M$.
   The corollary follows that we can prove 
 
   \ceq{1.\hfill\phi({\mr a}\,;{\gr b})}{\iff}{{\gr b}\in{\gr\D_{p,\phi}}}
@@ -844,13 +835,13 @@ Recall that \emph{$S_\phi(\acl^\eq\!A)$\/} is the set of maximal types that cont
   It suffices to prove that ${\gr\D_{p_1,\phi}}={\gr\D_{p_2,\phi}}$.
   Let ${\gr b}\in\U^{\gr z}$ be given.
 
-  There exists a type $t({\gr z})\in S_{\phi^{\rm op}}(\U)$ that is finitely satisfied in every model $M\supseteq A$ and is consistent with $\tp({\gr b}/\acl^\eq\!A)$.
-  By invariance ${\gr\D_{p_i,\phi}}$ and ${\mr\D_{t,\phi^{\rm op}}}$ are both in $\acl^\eq\!A$.
+  There exists a type $t({\gr z})\in S_{\phi^{-1}}(\U)$ that is finitely satisfied in every model $M\supseteq A$ and is consistent with $\tp({\gr b}/\acl^\eq\!A)$.
+  By invariance ${\gr\D_{p_i,\phi}}$ and ${\mr\D_{t,\phi^{-1}}}$ are both in $\acl^\eq\!A$.
   Let $M\supseteq A$.
   Let ${\mr a_i}\models p_i({\mr x}){\restriction}M$ and ${\gr b'}\models t({\gr z}){\restriction}M$.
-  By Corollary~\ref{corol_harrington1}, ${\mr a_i}\in{\mr\D_{t,\phi^{\rm op}}}\iff{\gr b'}\in{\gr\D_{p_i,\phi}}$.
-  Note that the formula ${\mr x}\in{\mr\D_{t,\phi^{\rm op}}}$ is among those decided by $q({\mr x})$.
-  Then ${\mr a_1}\in{\mr\D_{t,\phi^{\rm op}}}\iff{\mr a_2}\in{\mr\D_{t,\phi^{\rm op}}}$.
+  By Corollary~\ref{corol_harrington1}, ${\mr a_i}\in{\mr\D_{t,\phi^{-1}}}\iff{\gr b'}\in{\gr\D_{p_i,\phi}}$.
+  Note that the formula ${\mr x}\in{\mr\D_{t,\phi^{-1}}}$ is among those decided by $q({\mr x})$.
+  Then ${\mr a_1}\in{\mr\D_{t,\phi^{-1}}}\iff{\mr a_2}\in{\mr\D_{t,\phi^{-1}}}$.
   Therefore ${\gr b'}\in{\gr\D_{p_1,\phi}}\iff{\gr b'}\in{\gr\D_{p_2,\phi}}$.
   As ${\gr\D_{p_i,\phi}}$ are both in $\acl^\eq\!A$, we also have  ${\gr b}\in{\gr\D_{p_1,\phi}}\iff{\gr b}\in{\gr\D_{p_2,\phi}}$.
 \end{proof}
@@ -915,16 +906,16 @@ It is not necessary in the following.
 \begin{proof}
   Let $q({\gr z})=\tp({\gr b}/\acl^\eq\!A)$.
   By Corollary~\ref{corol_stable_coheir_over_models} there is a type $p({\gr z})\in S_\phi(\U)$ that is finitely consistent with $q({\gr z})$ and invariant over $\acl^\eq\!A$.
-  By Theorem~\ref{thm_def_stable_formula}, with the role of the two sorts reversed, there are some ${\gr b_1},\dots,{\gr b_n}\models q({\gr z})$ such that ${\mr\D_{p,\phi^{\rm op}}}$ is equivalent to a positive Boolean combination of the sets $\phi(\U^{\mr x};{\gr b_i})$.
+  By Theorem~\ref{thm_def_stable_formula}, with the role of the two sorts reversed, there are some ${\gr b_1},\dots,{\gr b_n}\models q({\gr z})$ such that ${\mr\D_{p,\phi^{-1}}}$ is equivalent to a positive Boolean combination of the sets $\phi(\U^{\mr x};{\gr b_i})$.
   Let $\theta({\mr x};{\gr b_1},\dots,{\gr b_n})$ be the formula that defines such a Boolean combination.
-  As ${\mr\D_{p,\phi^{\rm op}}}\in\acl^\eq\!A$ by Proposition~\ref{prop_type_over_acl2}, this proves the theorem when $A=\acl^\eq\!A$.
+  As ${\mr\D_{p,\phi^{-1}}}\in\acl^\eq\!A$ by Proposition~\ref{prop_type_over_acl2}, this proves the theorem when $A=\acl^\eq\!A$.
 
   For the general case, reason as follows.
   Let 
   
-  \ceq{\hfill\bigcup_{f\in\Aut(\U/A)} f{\mr\D_{p,\phi^{\rm op}}}}{=}{\bigvee_{f\in\Aut(\U/A)}\theta(\U^{\mr x};f{\gr b_1},\dots,f{\gr b_n}).}
+  \ceq{\hfill\bigcup_{f\in\Aut(\U/A)} f{\mr\D_{p,\phi^{-1}}}}{=}{\bigvee_{f\in\Aut(\U/A)}\theta(\U^{\mr x};f{\gr b_1},\dots,f{\gr b_n}).}
 
-  As ${\mr\D_{p,\phi^{\rm op}}}\in\acl^\eq\!A$, this is a finite union, respectively disjunction.
+  As ${\mr\D_{p,\phi^{-1}}}\in\acl^\eq\!A$, this is a finite union, respectively disjunction.
   The set on the l.h.s.\@ is invariant (hence definable) over $A$.
   The formula on the r.h.s.\@ is the required positive Boolean combination.
 \end{proof}

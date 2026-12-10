@@ -25,8 +25,8 @@ From Section~\ref{action_on_definable_sets} we fall back to the usual setting: $
 
 We set the stage in great (admittedly, somewhat overblown) generality.
 
-Let \emph{$G$\/} be a semigroup with identity (also known as a monoid) that acts on $\Gamma$, a Boolean algebra of subsets of \emph{$\mrX$.}
-We assume that the action of $G$ commutes with Boolean connectives.
+Let $\Gamma$ be a Boolean Boolean algebra of subsets of \emph{$\mrX$.}
+Let \emph{$G$\/} be a semigroup with identity (also known as monoid) that acts on $\Gamma$ by endomorphisms.
 Such a Boolean algebra is called a \emph{$G$-algebra.}
 We write ${\cdot}$ both for the operation of $G$ and the action of $G$ on $\Gamma$.
 
@@ -42,9 +42,10 @@ We say that $\sigma$ is finitely consistent with $\tau$ if $\sigma\cup\tau$ is f
 A set $\mrA$ is finitely consistent if $\{\mrA\}$ is.
 We say that $\sigma$ covers $\pi$ to mean that $\cup\,\sigma$ is in $\pi$.
 
-We say that a set $\mrA$ is \emph{syndetic\/} under the action of $G$, or \emph{$G$-syndetic\/} for short, if finitely many $G$-translates of $\mrA$ cover $\pi$; we say \emph{$n$-$G$-syndetic\/} if $\le n$ translates suffice.
-Dually, we say that $\mrA$ is \emph{thick\/} under the action of $G$, or \emph{$G$-thick\/} for short, if any finitely many $G$-translates of $\mrA$ are finitely consistent; we say \emph{$n$-$G$-thick\/} when the request is limited to $\le n$ translates.
-
+We say that a set $\mrA$ is \emph{syndetic\/} under the action of $G$, or \emph{$G$-syndetic\/} for short, if finitely many $G$-translates of $\mrA$ cover $\pi$.
+%  we say \emph{$n$-$G$-syndetic\/} if $\le n$ translates suffice.
+Dually, we say that $\mrA$ is \emph{thick\/} under the action of $G$, or \emph{$G$-thick\/} for short, if any finitely many $G$-translates of $\mrA$ are finitely consistent.
+% we say \emph{$n$-$G$-thick\/} when the request is limited to $\le n$ translates.
 A set $\sigma\subseteq\Gamma$ is $G$-syndetic (respectively, $G$-thick) if every finite intersection of sets in $\sigma$ is such.
 
 When the filter $\pi$ is not clear we will specify that concistency, syndeticity, and thickness are \emph{relative\/} to $\pi$.
@@ -175,8 +176,7 @@ Unfortunately this is not true in general (it is a strong assumption which is di
 
 A set $\mrD$ is \emph{$G$-wide\/} if every finite cover of $\mrD$ by sets in $\Gamma$ contains a set that is $G$-thick.
 A usual, a set $\sigma\subseteq\Gamma$ is $G$-wide if every finite intersection of sets in $\sigma$ is such.
-
-\begin{theorem}\label{thm_syndetic_invariant2}
+  \begin{theorem}\label{thm_syndetic_invariant2}
   For every set $\mrD\in\Gamma$ the following are equivalent 
   \begin{itemize}
     \item[1.] $\Sigma_G\cup\{\mrD\}$ is finitely consistent
@@ -289,23 +289,23 @@ A usual, a set $\sigma\subseteq\Gamma$ is $G$-wide if every finite intersection 
   \end{itemize}
 \end{exercise}
 
-\begin{exercise}
-  Let $p\in S_\pi(\Gamma)$.
-  Prove that the following are equivalent
-  \begin{itemize}
-    \item[1.] $p$ is $G$-invariant
-    \item[2.] $\D\in p$ for every 2-$G$-syndetic set $\D$
-    \item[3.] $p$ is 2-$G$-thick.
-  \end{itemize}
-\end{exercise}
+% \begin{exercise}
+%   Let $p\in S_\pi(\Gamma)$.
+%   Prove that the following are equivalent
+%   \begin{itemize}
+%     \item[1.] $p$ is $G$-invariant
+%     \item[2.] $\D\in p$ for every 2-$G$-syndetic set $\D$
+%     \item[3.] $p$ is 2-$G$-thick.
+%   \end{itemize}
+% \end{exercise}
 
-\begin{exercise}
-  Prove that the following are equivalent 
-  \begin{itemize}
-    \item[1.] $\D\in p$ for some $G$-invariant $p\in S_\pi(\Gamma)$.
-    \item[2.] every finite cover of $\D$ by sets in $\Gamma$ contains a 2-$G$-thick set.
-  \end{itemize}
-\end{exercise}
+% \begin{exercise}
+%   Prove that the following are equivalent 
+%   \begin{itemize}
+%     \item[1.] $\D\in p$ for some $G$-invariant $p\in S_\pi(\Gamma)$.
+%     \item[2.] every finite cover of $\D$ by sets in $\Gamma$ contains a 2-$G$-thick set.
+%   \end{itemize}
+% \end{exercise}
 
 % \begin{exercise}\label{ex_gen_sat}
 %   Let $p(x)\subseteq \BDelta(\Z)$ be $G$-syndetic.
@@ -1053,7 +1053,7 @@ That is ${\rm cl}(P) = \bigcap\big\{\mrC\in\Gamma\ :\ P\subseteq[\mrC]\big\}$.
   In fact, if ${\gr g}\nonfork_G{\mr a}$, then ${\gr g}{\cdot}{\mr a}\in\grZ\diamond {\mr a}$.
   And, as $\grZ\diamond {\mr a}$ is $G$-invariant, if $p({\gr g}{\cdot}{\mr a})$ then ${\mr b}\in\grZ\diamond{\mr a}$.
   Now, to prove concistency, assume for a contradiction that ${\gr z}\nonfork_G {\mr a}\rightarrow\neg\varphi({\gr z}{\cdot}{\mr a})$ for some $\varphi({\mr x})\in p$.
-  As any $c\in Z$ realizes ${\gr z}\nonfork_G {\mr a}$, no element of $Z{\cdot}{\mr a}$ satisfies $\varphi({\mr x})$.
+  As any $c\in G$ realizes ${\gr z}\nonfork_G {\mr a}$, no element of $G{\cdot}{\mr a}$ satisfies $\varphi({\mr x})$.
   This is a contradiction by \ssf2 above.
 \end{proof}
 
