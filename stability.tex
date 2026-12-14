@@ -19,7 +19,7 @@ The notation and implicit assumptions are as in Section~\ref{monster}.
 \section{Externally definable sets}
 \label{externally}
 
-Recall from Section~\ref{invariant_sets} that for every $p({\mr x})\subseteq L(\U)$ finitely consistent type and every formula $\phi({\mr x}\,;{\gr z})\in L$ we define
+Recall from Section~\ref{invariant_sets} that for every finitely consistent type $p({\mr x})\subseteq L(\U)$ and every formula $\phi({\mr x}\,;{\gr z})\in L$ we define
 
 \ceq{\hfill\emph{$\gr\D_{p,\phi}$}}{=}{\Big\{{\gr a}\in\U^{\gr z}\ :\ \phi({\mr x}\,;{\gr a})\in p\Big\}.}
 
@@ -67,13 +67,13 @@ Now, let $T=T_{\rm rg}$.
 Then every $\D\subseteq\U$ is approximable and, when $\D$ has small infinite cardinality, it is approximable from above but not from below.
 \end{example}
 
-In Definition~\ref{def_approx}, the sort $\phi({\mr x}\,;{\gr z})$ is fixed (otherwise any set would be approximable) but we can drop this requirement if we allow $B$ to have infinite cardinality.
+In Definition~\ref{def_approx}, the sort $\phi({\mr x}\,;{\gr z})$ is fixed (otherwise any set would be approximable) but we can drop this requirement if replace the finite sets $B$ with sets of cardinality $|L|$.
 
 \begin{proposition}\label{lem_approx_nonunif}
 For every $\grD$ the following are equivalent
 \begin{itemize}
 \item[1.] $\grD$ is approximable
-\item[2.] if ${\gr C}\subseteq\U^{\gr z}$ has cardinality $\le|L|$, then $\psi({\gr C})=\grD\cap{\gr C}$ for some $\psi({\gr z})\in L(\U)$.
+\item[2.] for every ${\gr C}\subseteq\U^{\gr z}$ of cardinality $|L|$, there is $\psi({\gr z})\in L(\U)$ such that $\psi({\gr C})=\grD\cap{\gr C}$.\nobreak
 \end{itemize}
 \end{proposition}
 
@@ -96,7 +96,7 @@ Implication \ssf{1}$\IMP$\ssf{2} is immediate by saturation.
 % A similar remark apply to approximability from below and from above (e.g.\@ for approximability from below, add the conjunct $\A {\gr z}\,\big[\phi({\mr x}\,;{\gr z})\imp {\gr z}\in\grD\big]$ to the formula above).
 % \end{remark}
 
-From the following easy observation of Chernikov and Simon~\cite{CS} we obtain an interesting (and mysterious) quantifier elimination result originally due to Shelah, see Corollary~\ref{corol_sh_exp_qe} below.
+From the following easy observation of Chernikov and Simon~\cite{CS} we obtain an interesting (and mysterious) quantifier elimination result originally due to Shelah, see Corollary~\ref{corol_sh_exp_qe}.
 
 % \begin{proposition}
 % Let $\C\subseteq\U^{|{\gr z},w|}$ be approximated from below by the formula $\phi({\mr x}\,;{\gr z},w)$. Then $\grD=\big\{{\gr z}:\E w\ \big({\gr z}\,w\in\C\big)\big\}$ is approximated from below by the formula $\E w\,\phi({\mr x}\,;{\gr z}\,w)$.
@@ -250,8 +250,9 @@ We write $\phi({\mr x}\,;{\gr z})^{-1}$ for the very same formula $\phi({\mr x}\
   To justify Remark~\ref{rem_sability_no_compactness} we give a second proof of closure under conjunction that does not require compactness.
   Assume $\phi_1({\mr x}\,;{\gr z})\wedge\phi_2({\mr x}\,;{\gr z})$ is unstable and pick a ladder sequence $\<{\mr a_i}\,;{\gr b_i} : i<m\>$, where $m$ is specified below.
   Let $H_1,H_2\subseteq m^{(2)}$ contain those pairs $j<i$ such that $\neg\phi_1({\mr a_i}\,;{\gr b_j})$, respectively $\neg\phi_2({\mr a_i}\,;{\gr b_j})$. 
-  Then $H_1\cup H_2= m^{(2)}$. 
-  If $m$ is large enough, by the (finite) Ramsey Theorem there is a set $H$ of size $n$ such that $H^{(2)}$ is either contained in $H_1$ or in $H_2$. Suppose the first for definiteness. 
+  Then $H_1\cup H_2= m^{(2)}$.
+  If $m$ is large enough, by the (finite) Ramsey Theorem there is a set $H$ of size $n$ such that $H^{(2)}$ is either contained in $H_1$ or in $H_2$.
+  Suppose the first for definiteness. 
   Let $H=\{h_1,\dots,h_n\}$ then $\<{\mr a_{h_i}}\,;{\gr b_{h_i}} : i<n\>$ is a ladder sequence for $\phi_1({\mr x}\,;{\gr z})$.
 \end{proof}
 
@@ -289,7 +290,7 @@ Now, if possible, choose ${\gr b_n}$ such that
 
 \ceq{\hfill{\gr b_n}}{\in}{\grD\sm\bigcup^n_{i=0}\phi({\mr a_i}\,;\U^{\gr z})}.
 
-Then $\<{\mr a_i}\,;{\gr b_i} : i\le n\>$ is a ladder sequence.
+Then $\<{\mr a_i}\,;{\gr b_i} : i\le n\>$ is a (reversed) ladder sequence.
 By stability, for some $n$, the tuple ${\gr b_n}$ does not exist.
 This yields the required ${\mr a_0},\dots,{\mr a_n}$.
 \end{proof}
@@ -307,7 +308,7 @@ approximates $\grD$ from below.
 Let $m$ be such that there is no ladder sequence for $\phi({\mr x}\,;{\gr z})$ of length greater than $m$.
 Let ${\gr C}\subseteq\grD$ be finite.
 We prove that there are some ${\mr a_0},\dots,{\mr a_m}$ such that ${\gr C}\subseteq\psi({\mr a_0},\dots,{\mr a_m}\,;\U^{\gr z})\subseteq\grD$.
-As in the proof above, we define by recursion a (reversed) ladder sequence for $\phi({\mr x}\,;{\gr z})$.
+As in the proof above, we define by recursion a ladder sequence for $\phi({\mr x}\,;{\gr z})$.
 Suppose that ${\mr a_0},\dots,{\mr a_{n-1}}$ and ${\gr b_0},\dots,{\gr b_{n-1}}\notin\grD$ have been defined.
 We first define ${\mr a_n}$, then ${\gr b_n}$. 
 Choose ${\mr a_n}\in\U^{\mr x}$ such that 
@@ -321,7 +322,7 @@ Then, if possible, let ${\gr b_n}$ such that
 \ceq{\hfill{\gr b_n}}{\in}{\bigcap^n_{i=0}\phi({\mr a_i}\,;\U^{\gr z})\sm\grD}
 
 This procedure has to stop at some $n\le m$.
-Therefore the required parameters are ${\mr a_1},\dots,{\mr a_n}={\mr a_{n+1}}=\dots={\mr a_{m}}$.
+Therefore the required parameters are ${\mr a_0},\dots,{\mr a_n}$ and ${\mr a_{n+1}}=\dots={\mr a_{m}}={\mr a_n}$.
 \end{proof}
 
 % \begin{lemma}\label{lem_stable3}, say $P=\{p_1,\dots,p_n\}$
@@ -360,9 +361,8 @@ By Lemma~\ref{lem_stab_Boole} the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr
   In general we need to apply the second proof of Lemma~\ref{lem_stab_Boole}.
 \end{remark} 
 
-\bigskip
-\begin{exercise}
-  Prove that $\phi(x\,;z)$ is unstable if and only if for every $n<\omega$ there is a set $B$ and a sequence $\<a_i:i<n\>$ such that $\phi(a_i\,;B)\subset\phi(a_{i+1}\,;B)$ for all $i<n$.
+\begin{exercise}\label{ex_stable_chain_condition}
+  Prove that $\phi(x\,;z)$ is stable if and only if there is no $\<a_i:i<\omega\>$ such that $\phi(a_i\,;B)\subset\phi(a_{i+1}\,;B)$ for some set $B$.
 \end{exercise}
 
 % \begin{exercise}
@@ -435,7 +435,7 @@ By Lemma~\ref{lem_stab_Boole} the formula $\psi({\mr x_0},\dots,{\mr x_m}\,;{\gr
 \section{Stability and the number of types}
 
 
-The following proposition highlights the connection between the stability of the formula $\phi({\mr x}\,;{\gr z})$ and the cardinality of $S_\phi(\U)$, equivalently the number of sets externally definable by $\phi({\mr x}\,;{\gr z})$. 
+The following theorem highlights the connection between the stability of the formula $\phi({\mr x}\,;{\gr z})$ and the cardinality of $S_\phi(\U)$, equivalently the number of sets externally definable by $\phi({\mr x}\,;{\gr z})$. 
 
 \begin{theorem}\label{thm_def_stable_formula2}
   The following are equivalent
@@ -453,8 +453,8 @@ The following proposition highlights the connection between the stability of the
  \ssf{2}$\IMP$\ssf{3}$\IMP$\ssf{4} Obvious.
  
  \ssf{4}$\IMP$\ssf{1} Suppose that $\phi({\mr x}\,;{\gr z})$ is not stable.
- By compactness there is a ladder sequence  $\<{\mr a_i}\,;{\gr b_i} : i\in I\>$ where $I,<_I$ a dense linear order of cardinality $\kappa$ with $2^\kappa$ cuts.
- Here, a \textit{cut\/} is a subset $c\subseteq I$ that is closed downward.
+ By compactness there is a ladder sequence  $\<{\mr a_i}\,;{\gr b_i} : i\in I\>$ where $I,<_I$ is a dense linear order of cardinality $\kappa$ with $2^\kappa$ cuts.
+ Here, a \textit{cut\/} is a subset $c\subseteq I$ that is upward closed.
  For every such $c\subseteq I$ we pick a global type
  
  \vspace*{-2ex}
@@ -466,7 +466,7 @@ The following proposition highlights the connection between the stability of the
 Binary trees of formulas have been introduced in Definition~\ref{def_tree_formulas}.
 Here we restrict to trees of a particular form.
 Namely, $\<\psi_s:s\in 2^{<\omega}\>$  where $\psi_\varnothing=\top$ and for $s\in 2^{<\omega}$ and $i\in 2$ we have $\psi_{s^\frown 0}({\mr x})=\neg\phi({\mr x}\,;{\gr b_s})$ and $\psi_{s^\frown 1}({\mr x})=\phi({\mr x}\,;{\gr b_s})$.
-If we define $\phi^0=\neg\phi$ and $\phi^1=\phi$ the condition of consistency becomes for every $s\in 2^\omega$ the type $\{\phi^{s_n}({\mr x}\,;{\gr b_{s\restriction n}})\ :\ n<\omega\}$.
+If we define $\phi^0=\neg\phi$ and $\phi^1=\phi$ the condition of consistency becomes for every $s\in 2^\omega$ the type $\{\phi^{s_n}({\mr x}\,;{\gr b_{s\restriction n}})\ :\ n<\omega\}$ is consistent.
 
 
 % Set the overall layout of the tree
@@ -563,8 +563,8 @@ When a tree of this form exists, we say that $\phi({\mr x}\,;{\gr z})$ has the \
   By Theorem~\ref{thm_def_stable_formula2} there are $2^\kappa$ sets externally definable by $\phi({\mr x}\,;{\gr z})$.
   Then there is ${\gr b_\varnothing}\in{\U^z}$ such that there are $2^\kappa$ sets ${\gr\D}$ externally definable by $\phi({\mr x}\,;{\gr z})$ and such that ${\gr b_\varnothing}\in{\gr\D}$ and $2^\kappa$ sets such that ${\gr b_\varnothing}\notin{\gr\D}$.
 
-  Assume inductively that ${\gr b}:2^n\to{\gr\U^z}$ is such that for all $s\in2^n$ and $r\in2^{n+1}$ there are $2^\kappa$ sets ${\gr\D}$ externally definable by $\phi({\mr x}\,;{\gr z})$ and such that ${\gr b_{s\restriction i}}\in\D\iff r(i)=1$.
-  Reasoning as above we can extend ${\gr b}$ to a map ${\gr b'}:2^{n+1}\to{\gr\U^z}$ with the same property.
+  Assume inductively that ${\gr b}:2^{\le n}\to\U^{\gr z}$ is such that for all $r\in2^{n+1}$ there are $2^\kappa$ sets ${\gr\D}$ externally definable by $\phi({\mr x}\,;{\gr z})$ and such that ${\gr b_{r\restriction i}}\in\D\iff r(i)=1$.
+  Reasoning as above we can extend ${\gr b}$ to a map ${\gr b'}:2^{n+1}\to\U^{\gr z}$ with the same property.
 
   % We show that if there is a ladder of length $m=2^n$, say $a_1,\dots,a_{m-1}$ and $b_0,\dots,b_{m-1}$, then there is a branching tree $\bar a'$ of height $n$.
   
@@ -628,7 +628,7 @@ We use binary trees to prove the following fundamental lemma (attributed by Harn
   Then $\phi(\U_0^{{\mr x}}\,;{\gr b})=\psi(\U_1^{{\mr x}}\,;{\gr b})=\varnothing$.
 
   Let $f_0, f_1:\U\to\U_i$ be the $A$-isomorphisms mentioned above. 
-  Set $f_\varnothing=\id_\U$, then define inductively $f_{s\frown 0}=f_0\circ f_s$ and $f_{s\frown 1}=f_1\circ f_s$, for every $s\in 2^{<\omega}$.
+  Set $f_\varnothing=\id_\U$, then define inductively $f_{s^\frown i}=f_s\circ f_i$ for every $s\in 2^{<\omega}$ and $i\in\{0,1\}$.
   We write $\U_s=f_s[\U]$ and ${\gr b_s}=f_s\,{\gr b}$.
   Then, we obtain
 
@@ -642,7 +642,7 @@ We use binary trees to prove the following fundamental lemma (attributed by Harn
   
   Let ${\mr a}\in\theta(\U^{\mr x})$ be arbitrary.
   Let $s\in2^n$ be given.
-  We prove that ${\mr a_s}=f_s\,{\mr a}$ witnesses the consistency of $\{\phi^{s_i}({\mr x}\,;{\gr b_{s\restriction i}})\, :\,i<n\}$, where $\phi^0$ and $\phi^1$ stands for $\neg\phi$, respectively $\phi$.
+  We prove that ${\mr a_s}=f_s\,{\mr a}$ witnesses the consistency of $\{\phi^{s_i}({\mr x}\,;{\gr b_{s\restriction i}})\, :\,i<n\}$, where $\phi^0$ and $\phi^1$ stand for $\neg\phi$, respectively $\phi$.
 
   Clearly ${\mr a_s}\in\theta(\U_s^{\mr x})$, and, as $\U_s\preceq\U_{s\restriction i}$, we also have that ${\mr a_s}\in\theta(\U_{s\restriction i}^{\mr x})$.
   We prove that $\phi^{s_i}({\mr a_s}\,;{\gr b_{s\restriction i}})$.
