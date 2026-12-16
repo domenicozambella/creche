@@ -386,6 +386,54 @@ Finally we define
   As $q$ is closed under intersection, we can assume $\mrD=\mrC$, then $g$ does not belong to the set on the r.h.s.
 \end{proof}
 
+We present two simple examples where $G^1$ is neither trivial nor the whole of $G$.
+In both cases $\pi=\{\mrX\}$ and the action is faithful.
+
+\begin{example}\label{ex_G1_finite_index}
+  Let $\mrX=G=\ZZ$, where $G$ acts by translation, and fix some $n>1$.
+  Let $\Gamma$ contain the sets that differ by a finite set from a union of cosets of $n\ZZ$.
+  A set $\mrD\in\Gamma$ is $G$-syndetic if and only if it is infinite.
+  In fact, if $\mrD$ is infinite, it contains all but finitely many elements of some coset of $n\ZZ$.
+  Then finitely many translates of $\mrD$ cover $\mrX$.
+
+  We claim that $G^1=n\ZZ$.
+  If $k\in n\ZZ$, then $\mrD$ and $k+\mrD$ differ by a finite set.
+  Hence, if $\mrD$ is infinite, so is $\mrD\cap(k+\mrD)$.
+  If $k\notin n\ZZ$, then $\mrD=n\ZZ$ is $G$-syndetic while $\mrD\cap(k+\mrD)=\varnothing$.
+  Then the claim follows from Proposition~\ref{prop_StabQ}.
+
+  Note that $Q_G$ contains exactly $n$ elements, one for each coset of $n\ZZ$.
+  The element corresponding to $i+n\ZZ$ contains the sets in $\Gamma$ that contain all but finitely many elements of $i+n\ZZ$.
+  This is an ultrafilter of $\Gamma$.
+  The action of $G$ permutes these ultrafilters transitively.
+\end{example}
+
+In the next example $G$ is a semigroup, but not a group, and $Q_G$ is infinite.
+We write $\widehat{\ZZ}$ for the profinite completion of $\ZZ$.
+
+\begin{example}\label{ex_G1_presburger}
+  Let $\mrX$ be a saturated model of Presburger arithmetic, that is, the theory of $\NN$ in the language $\{0,1,+,<\}\cup\{d_n: 0{<}n{<}\omega\}$, where $d_n(x)$ holds if $x$ is divisible by $n$.
+  Let $\Gamma$ contain the subsets of $\mrX$ that are definable with parameters.
+  Let $G=\mrX$ act on $\Gamma$ by $g{\cdot}\mrD=\{x\in\mrX: x+g\in\mrD\}$.
+  By elimination of quantifiers, for every $\mrD\in\Gamma$ there are some $n$, some $c\in\mrX$, and some union $\mrA$ of sets of the form $m+d_n(\mrX)$, where $0\le m<n$, such that $\mrD$ coincides with $\mrA$ on $(c,+\infty)$.
+  Then $\mrD$ is $G$-syndetic if and only if $\mrA$ is nonempty.
+  In fact, if $\mrA$ is nonempty, the sets $(c+i){\cdot}\mrD$ for $0\le i< n$ cover $\mrX$.
+
+  We claim that $G^1=\bigcap_{n>0}d_n(\mrX)$.
+  If $g\in d_n(\mrX)$ for every $n$, then $\mrD$ and $g{\cdot}\mrD$ coincide on $(c,+\infty)$.
+  Hence, if $\mrD$ is $G$-syndetic, so is $\mrD\cap g{\cdot}\mrD$.
+  If $g\notin d_n(\mrX)$ for some $n$, then $\mrD=d_n(\mrX)$ is $G$-syndetic while $\mrD\cap g{\cdot}\mrD=\varnothing$.
+  By saturation, $G^1$ is nontrivial and $G/G^1\simeq\widehat{\ZZ}$, where $G/G^1$ is the quotient by the relation $(g+G^1)\cap(h+G^1)\neq\varnothing$.
+
+  Finally, we describe $Q_G$.
+  Its elements are the ultrafilters of $\Gamma$ that contain all intervals $(c,+\infty)$.
+  Each of these ultrafilters is determined by the sets $m+d_n(\mrX)$ that it contains, for $0\le m<n$.
+  Therefore we can identify $Q_G$ with $\widehat{\ZZ}$, where $g\in G$ acts by subtracting $g$.
+
+  If we replace $\NN$ with $\ZZ$, then $G$ is a group and a similar argument applies, but now $G$-syndetic means unbounded both above and below.
+  In this case the elements of $Q_G$ are not ultrafilters: each is the intersection of two ultrafilters, one for each end of $\mrX$, and $Q_G$ is identified with $\widehat{\ZZ}\times\widehat{\ZZ}$.
+\end{example}
+
 \begin{theorem}\label{thm_gammaK}
   Any finite intersection of sets in $\Sigma_{G^1}$ is $G$-syndetic.
   In particular $\Sigma_{G^1}$ is finitely consistent.
