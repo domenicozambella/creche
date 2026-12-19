@@ -408,31 +408,33 @@ By Dedekind completeness, the trace on $M$ of any interval of $\U$ coincides wit
 Therefore $\nonfork_M$ is stationary.
 \end{remark}
 
-Note that symmetry of the coheir-heir relation (over a given model $M$), implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
+Note that symmetry of the coheir-heir relation (over a given model $M$) implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
 The converse is not true as the example in the remark above easily shows.
-Symmetry over any model $M$ is a assumptions which in Chapter~\ref{stability} we will see is equivalent to stability (property that isolates a very important class of theories).
+Symmetry over any model $M$ is an assumption which in Chapter~\ref{stability} we will see is equivalent to stability (a property that isolates a very important class of theories).
 
-Fix a model $M$ and let $N$ be a $|M|^+$-saturated model containing $M$.
-Let \emph{$\mrX$} be the set of those ${\mr a}\in\U^{\mr x}$ such that ${\mr a}\nonfork_M N$, which is type-definable over $N$.
-The following proposition shows that, when stationarity is not available, we can obtain a similar property by  working inside $\mrX$ and replacing $\nonfork_M$ with the relation  $\mbox{-}\nonfork_MN,\mbox{-}$.
+We say that a set $D\subseteq M^{\mr x}$ is \emph{externally definable\/} if $D=\phi(M^{\mr x})$ for some $\phi({\mr x})\in L(\U)$.
+This notion is studied further in Section~\ref{externally}.
+As Proposition~\ref{prop_stationarity} suggests, one way to enforce the stationarity of $\nonfork_M$ over a given model $M$ is to work in a language $L$ where all externally definable subsets of $M^n$ for any $n<\omega$ are definable over $M$.
+When this option is not available we resort to using external parameters.
 
 \begin{proposition}\label{prop_ext_stationary}
+  Let $N$ be such that for every externally definable $D\subseteq M^{\mr x}$ there is a formula $\psi({\mr x})$ such that $D=\psi(M^{\mr x})$.
   Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_N{\mr a_2}$ be such that ${\mr a_i}\nonfork_M N,{\gr b}$.
   Then ${\mr a_1}\equiv_{N,{\gr b}}{\mr a_2}$.
 \end{proposition}
 
 \begin{proof}
   Let $\phi({\mr x}\,;{\gr z})\in L(N)$.
-  By saturation, there is some ${\gr b'}\in N^{\gr z}$ such that $\phi(M\,;{\gr b})=\phi(M\,;{\gr b'})$.
-  So no element of $M$ satisfies $\phi({\mr x}\,;{\gr b})\niff\phi({\mr x}\,;{\gr b'})$, which is a formula over $N,{\gr b}$.
-  As ${\mr a_i}\nonfork_M N,{\gr b}$, we obtain $\phi({\mr a_i}\,;{\gr b})\iff\phi({\mr a_i}\,;{\gr b'})$.
-  Finally, $\phi({\mr a_1}\,;{\gr b'})\iff\phi({\mr a_2}\,;{\gr b'})$ because ${\mr a_1}\equiv_N{\mr a_2}$ and ${\gr b'}\in N^{\gr z}$.
+  Let $\psi({\mr x})\in L(N)$ be such that $\phi(M^{\mr x}\,;{\gr b})=\psi(M^{\mr x})$.
+  So no element of $M$ satisfies $\phi({\mr x}\,;{\gr b})\niff\psi({\mr x})$, which is a formula over $N,{\gr b}$.
+  As ${\mr a_i}\nonfork_M N,{\gr b}$, we obtain $\phi({\mr a_i}\,;{\gr b})\iff\psi({\mr a_i})$.
+  Finally, $\psi({\mr a_1})\iff\psi({\mr a_2})$ because ${\mr a_1}\equiv_N{\mr a_2}$.
 \end{proof}
 
-%TODO correct and explain the following
-When all subsets of $M^n$ for any $n<\omega$ are definable over $M$, the types over $N$ of the elements of $\mrX$ correspond to the ultrafilters on $M$.
-In general, they correspond to the ultrafilters of the Boolean algebra of externally definable subsets of $M$.
-
+Note that every $|M|^+$-saturated model containing $M$ satisfies the assumption of the proposition.
+Let \emph{$\mrX$} be the set of those ${\mr a}\in\U^{\mr x}$ such that ${\mr a}\nonfork_M N$, which is type-definable over $N$.
+The above proposition shows that, when stationarity is not available, we can obtain a similar property by  working inside $\mrX$ and replacing $\nonfork_M$ with $(\nonfork_MN)$.
+Clearly, if the externally definable subsets are definable, we can take $N=M$ so $\mrX$ and $(\nonfork_MN)$ reduce to $\U$ and $\nonfork_M$.
 
 % \begin{remark}
 %   The converse of Proposition~\ref{prop_symmetry_stationarity} does not hold.
@@ -507,12 +509,6 @@ In general, they correspond to the ultrafilters of the Boolean algebra of extern
 \begin{exercise}
   Let $a\nonfork_M b$. 
   Prove that for every $c$ there is $b'\equiv_{M,a} b$ such that $a,c\nonfork_M b'$. 
-\end{exercise}
-
-\begin{exercise}
-  Let $N\succeq M$ be saturated and of cardinality $>|M|$.
-  Let $a_i\nonfork_M N, b$, for $i=1,2$. 
-  Prove that if $a_1\equiv_N a_2$ then $a_1\equiv_{N,b} a_2$.
 \end{exercise}
 
 \begin{exercise}\label{ex_heir_coheir_counterexample}
