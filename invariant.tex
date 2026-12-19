@@ -254,14 +254,14 @@ We will use the following easy lemma without explicit reference.
 \begin{proof}
   Let $c$ be an enumeration of $\U$.
   Let $p(w,{\gr z})=\tp(c,{\gr b}/M)$.
-  We can take $\V$ to be the structure enumerated by the tuple that realizes symultaneously $p(w,{\gr b}) $ and the following type 
+  We can take $\V$ to be the structure enumerated by the tuple that realizes simultaneously $p(w,{\gr b}) $ and the following type 
 
   \ceq{\hfill\Big\{\neg\phi({\mr a},w)}{:}{\phi({\mr x},w)\in L(M),\ \ \phi(M^{\mr x},c)=\varnothing\Big\}.}
 
   We only need to prove finite consistency.
   If inconsistent, for some $\theta(w,{\gr z})\in p$ and some $\phi({\mr x},w)$ as above $\theta(w,{\gr b})\imp\phi({\mr a},w)$. 
   As ${\mr a}\nonfork_M{\gr b}$, we can replace ${\mr a}$ by some ${\mr a'}\in M^{\mr x}$.
-  Finally, substituting $c$ for $w$, we obtain that $\phi_i({\mr a},c)$ holds for some $i$, a contradiction
+  Finally, substituting $c$ for $w$, we obtain that $\phi({\mr a'},c)$ holds for some $i$, a contradiction
 \end{proof}
 
 The above proposition has a dual version.
@@ -400,45 +400,24 @@ Then $\nonfork_M$ is stationary by Proposition~\ref{prop_stationarity}.
 For a natural example, let $T=T_{\rm dlo}$ and let $M\subseteq\U$ have the order type of $\RR$.
 By quantifier elimination every definable subset of $\U$ is a union of finitely many intervals.
 By Dedekind completeness, the trace on $M$ of any interval of $\U$ coincides with that of an $M$-definable interval.
-Therefore $\nonfork_M$ is $1$-stationary.
+Therefore $\nonfork_M$ is stationary.
 \end{remark}
 
-Clealy symmetry of the coheir-heir relation, implies stationarity.
+Note that symmetry of the coheir-heir relation (over a given model $M$), implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
+The converse is not true as the example in the remark above easily shows.
+
 Symmetry over any model $M$ is a assumptions which in Chapter~\ref{stability} we will see is equivalent to stability (property that isolates a very important class of theories).
-Symmetry over a fix model $M$ corresponds to a somewhat weaker property.
 
-\begin{proposition}
-  For any model $M$ and any ${\gr b}\in\U^{\gr z}$ the following are equivalent
-  \begin{itemize}
-    \item [1.] for every ${\mr a}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
-    \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ there are some ${\gr b_1},\dots,{\gr b_n}\in M^{\gr z}$ such that \smallskip
-    
-    \ceq{\hfill \phi(M^{\mr x};{\gr b})}{\subseteq}{\phi(M^{\mr x};{\gr b_1})\cup\dots\cup\phi(M^{\mr x};{\gr b_n}).}
-  \end{itemize}\smallskip
-\end{proposition}
 
-\begin{proof}
-  \ssf2$\IMP$\ssf1. Assume \ssf2. 
-  If ${\mr a}\nonfork_M{\gr b}$ and $\phi({\mr a}\,;{\gr b})$ then from \ssf2 we obtain that $\phi({\mr a}\,;{\gr b_i})$ for some ${\gr b_i}\in M^{\gr z}$.
-  Therefore $\phi({\mr a}\,;M^{\gr z})\neq\varnothing$.
-  This proves ${\gr b}\nonfork_M{\mr a}$. 
+% \begin{remark}
+%   The converse of Proposition~\ref{prop_symmetry_stationarity} does not hold.
+%   Let $T=T_{\rm dlo}$ and let $M\subseteq\U$ have the order type of $\RR$.
+%   Let ${\mr a},{\gr b}\in\U$ be such that $M<{\mr a}<{\gr b}$.
+%   By quantifier elimination and Dedekind completeness, $\phi(M^{\mr x};{\gr b})$ is definable over $M$ for every $\phi({\mr x}\,;{\gr z})\in L(M)$.
+%   Hence ${\mr x}\nonfork_M{\gr b}$ is stationary.
+%   However, ${\mr a}\nonfork_M{\gr b}$ while ${\gr b}\notnonfork_M{\mr a}$, as witnessed by the formula ${\mr x}<{\gr z}$.
+% \end{remark}
 
-  \ssf1$\IMP$\ssf2. Negate \ssf2.
-  Then the following type is consistent with ${\mr x}\nonfork_M{\gr b}$
-  
-  \ceq{\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\cup}{\big\{\neg\phi({\mr m}\,;{\gr b}) : {\mr m}\in M^{\mr x}\big\}.}
-
-  Otherwise,
-  
-  \ceq{\#\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\wedge}{\neg\phi({\mr m_1}\,;{\gr b})\wedge\dots\neg\phi({\mr m_1}\,;{\gr b})}
-  
-  implies $\psi({\mr x}\,;{\gr b})$ for some $\psi({\mr x}\,;{\gr z})$ such that $\psi(M^{\mr x};{\gr b})=\varnothing$.
-  As \ssf2 fails some ${\mr c}\in M^{\mr x}$ satisfies $\#\#$.
-  Therefore $\psi({\mr c};{\gr b})$, a contradiction.
-
-  Now, let ${\mr a}\nonfork_M{\gr b}$ realize the type in $\#$.
-  As $\#$ says that $\psi({\mr a};{\gr b})$ and $\psi(M^{\mr x};{\gr b})=\varnothing$, we obtain ${\gr b}\notnonfork_M{\mr a}$.
-\end{proof}
 
 % \begin{proposition}
 %   For any model $M$ and any ${\mr a}\in\U^{\mr x}$ the following are equivalent
@@ -519,6 +498,44 @@ Symmetry over a fix model $M$ corresponds to a somewhat weaker property.
   Hint: consider the theory of dense linear orders without endpoints.
 \end{exercise}
 
+\begin{exercise}\label{ex_symmetry_stationarity}
+  Let $M$ be a model and let $b\in\U^z$.
+  Assume that $a\nonfork_M b$ implies $b\nonfork_M a$ for every finite tuple $a$ (of any length).
+  Then $x\nonfork_M b$ is stationary for every finite tuple of variables $x$.
+\end{exercise}
+
+\begin{exercise}\label{prop_quasi_symmetry}
+  For any model $M$ and any $b\in\U^z$ the following are equivalent
+  \begin{itemize}
+    \item [1.] for every $a$, if $a\nonfork_Mb$ then $b\nonfork_Ma$
+    \item [2.] for every $\phi(x\,;z)\in L(M)$ there are some $m_1,\dots,m_k\in M^z$ such that \smallskip
+    
+    \ceq{\hfill \phi(M^x;b)}{\subseteq}{\phi(M^x;m_1)\cup\dots\cup\phi(M^x;m_k).}
+  \end{itemize}\smallskip
+\end{exercise}
+
+% \begin{proof}
+%   \ssf2$\IMP$\ssf1. Assume \ssf2. 
+%   If ${\mr a}\nonfork_M{\gr b}$ and $\phi({\mr a}\,;{\gr b})$ then from \ssf2 we obtain that $\phi({\mr a}\,;m_i)$ for some $m_i\in M^{\gr z}$.
+%   Therefore $\phi({\mr a}\,;M^{\gr z})\neq\varnothing$.
+%   This proves ${\gr b}\nonfork_M{\mr a}$. 
+
+%   \ssf1$\IMP$\ssf2. Negate \ssf2.
+%   Then the following type is consistent with ${\mr x}\nonfork_M{\gr b}$
+  
+%   \ceq{\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\cup}{\big\{\neg\phi({\mr x}\,;m) : m\in M^{\gr z}\big\}.}
+
+%   Otherwise,
+  
+%   \ceq{\#\#\hfill\big\{\phi({\mr x}\,;{\gr b})\big\}}{\wedge}{\neg\phi({\mr x}\,;m_1)\wedge\dots\wedge\neg\phi({\mr x}\,;m_k)}
+  
+%   implies $\psi({\mr x}\,;{\gr b})$ for some $\psi({\mr x}\,;{\gr z})$ such that $\psi(M^{\mr x};{\gr b})=\varnothing$.
+%   As \ssf2 fails some ${\mr c}\in M^{\mr x}$ satisfies $\#\#$.
+%   Therefore $\psi({\mr c};{\gr b})$, a contradiction.
+
+%   Now, let ${\mr a}\nonfork_M{\gr b}$ realize the type in $\#$.
+%   As $\#$ says that $\phi({\mr a}\,;{\gr b})$ and $\phi({\mr a}\,;M^{\gr z})=\varnothing$, we negate ${\gr b}\nonfork_M{\mr a}$.
+% \end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

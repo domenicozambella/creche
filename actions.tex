@@ -25,16 +25,38 @@ From Section~\ref{action_on_definable_sets} we fall back to the usual setting: $
 
 We set the stage in great (admittedly, somewhat overblown) generality.
 
-Let $\Gamma$ be a Boolean Boolean algebra of subsets of \emph{$\mrX$.}
-Let \emph{$G$\/} be a semigroup with identity (also known as monoid) that acts on $\Gamma$ by endomorphisms.
+Let $\Gamma$ be a Boolean algebra of subsets of \emph{$\mrX$.}
+Let \emph{$G$\/} be a semigroup with identity (also known as monoid) that acts on $\Gamma$ on the right by endomorphisms.
 Such a Boolean algebra is called a \emph{$G$-algebra.}
 We write ${\cdot}$ both for the operation of $G$ and the action of $G$ on $\Gamma$.
+Typically, the action on $\Gamma$ is induced by a left action of $G$ on $\mrX$ by taking inverse images, that is, $\mrD{\cdot}g=\{x\in\mrX:\ g{\cdot}x\in\mrD\}$.
 
 The $G$-algebra $\Gamma$ is fixed throughout this section.
 The sets $\mrA,\mrB,\mrC,\dots$ always denote elements of $\Gamma$.
-For $\sigma\subseteq\Gamma$, we define $g{\cdot}\sigma=\{g{\cdot}\mrD:\ \mrD\in\sigma\}$ and say that $\sigma$ is \emph{$G$-invariant\/} if $g{\cdot}\sigma\subseteq \sigma$ for every $g\in G$.
+We define a right and a left action of $G$ on sets $\sigma\subseteq\Gamma$
 
-We also pick a $G$-invariant filter \emph{$\pi$\/} of sets in $\Gamma$.
+\ceq{\hfill\emph{$\sigma{\cdot}g$}}{=}{\{\mrD{\cdot}g:\ \mrD\in\sigma\}, } 
+
+respectively
+
+\ceq{\hfill\emph{$g{\cdot}\sigma$}}{=}{\{\mrD:\ \mrD{\cdot}g\in\sigma\}.}
+
+We say that $\sigma$ is \emph{right $G$-invariant\/} if $\sigma{\cdot}g\subseteq\sigma$, that is
+
+\ceq{\hfill\mrD\in\sigma}{\IMP}{\mrD{\cdot}g\in\sigma}\hfill for every $g\in G$.
+
+We say that it is \emph{left $G$-invariant\/} if $g{\cdot}\sigma\subseteq\sigma$, that is 
+
+\ceq{\hfill\mrD\in\sigma}{\PMI}{\mrD{\cdot}g\in\sigma}\hfill for every $g\in G$.
+
+We say \emph{$G$-bi-invariant\/} if it is both.
+
+Note that $\sigma$ is right $G$-invariant if and only if $\sigma\subseteq g{\cdot}\sigma$ for every $g\in G$.
+Hence it is $G$-bi-invariant if and only if $\sigma=g{\cdot}\sigma$ for every $g\in G$.
+
+When $G$ is a group $g{\cdot}\sigma=\sigma{\cdot}g^{-1}$, hence the three notions coincide.
+
+We also pick a right $G$-invariant filter \emph{$\pi$\/} of sets in $\Gamma$.
 We encourage the reader to assume $\pi=\{\mrX\}$ on a first reading.
 In the following both $\Gamma$ and $\pi$ are mostly left implicit.
 We say that $\sigma$ is finitely consistent to mean that $\pi\cup\sigma$ generates a proper filter of subsets of $\mrX$.
@@ -51,17 +73,17 @@ A set $\sigma\subseteq\Gamma$ is $G$-syndetic (respectively, $G$-thick) if every
 When the filter $\pi$ is not clear we will specify that concistency, syndeticity, and thickness are \emph{relative\/} to $\pi$.
 
 \begin{notation}
-  When $C\subseteq G$ we write \emph{$C{\cdot}\mrA$\/} for $\{h{\cdot}\mrA : h\in C\}$.
+  When $C\subseteq G$ we write \emph{$\mrA{\cdot}C$\/} for $\{\mrA{\cdot}h : h\in C\}$.
 \end{notation}
 
-We rephrase the definition above with the new notation: the set $\mrA$ is $G$-syndetic if there is a finite $C\subseteq G$ such that $\cup\,C{\cdot}\mrA$ is in $\pi$; and $\mrA$ is $G$-thick if for every finite $C\subseteq G$ the set $\cap\,C{\cdot}\mrA$ is finitely consistent.
+We rephrase the definition above with the new notation: the set $\mrA$ is $G$-syndetic if there is a finite $C\subseteq G$ such that $\cup\,\mrA{\cdot}C$ is in $\pi$; and $\mrA$ is $G$-thick if for every finite $C\subseteq G$ the set $\cap\,\mrA{\cdot}C$ is finitely consistent.
 
 \begin{fact}\label{fact_pi_invariant}
   The set $\mrA\cap\mrY$ is $G$-syndetic for every $G$-syndetic set $\mrA$ and every $\mrY\in\pi$.
 \end{fact}
 
 \begin{proof}
-  Note that $\cup\,C{\cdot}(\mrA\cap\mrY)\supseteq\big(\cup\,C{\cdot}\mrA\big)\cap\big(\cap\,C{\cdot}\mrY\big)$.
+  Note that $\cup\,(\mrA\cap\mrY){\cdot}C\supseteq\big(\cup\,\mrA{\cdot}C\big)\cap\big(\cap\,\mrY{\cdot}C\big)$.
 \end{proof}
 
 In this chapter many proofs require some juggling with negations as epitomized by the following fact.
@@ -78,8 +100,8 @@ Throughout the chapter \emph{$\neg\mrA$\/} denotes the complement in $\mrX$.
 \begin{proof}
   Spelling out the definitions, \ssf1 and \ssf2 are, respectively, equivalent to
   \begin{itemize}
-    \item[1$'$.] there is no finite $C\subseteq G$ such that $C{\cdot}\mrA$ covers $\pi$.
-    \item[2$'$.] $\cap\, C{\cdot}\neg\mrA$ is finitely consistent for every finite $C\subseteq G$.
+    \item[1$'$.] there is no finite $C\subseteq G$ such that $\mrA{\cdot}C$ covers $\pi$.
+    \item[2$'$.] $\cap\,(\neg\mrA){\cdot}C$ is finitely consistent for every finite $C\subseteq G$.
   \end{itemize} 
   Then the equivalence is evident.
 \end{proof}
@@ -103,8 +125,14 @@ The following dual pair of corollaries are linked to important properties discus
 \end{corollary}
 
 We write \emph{$\Sigma_G$\/} for the collection of $G$-syndetic sets.
+Note that $\Sigma_G$ is left $G$-invariant: if $(\mrD{\cdot}g){\cdot}C$ covers $\pi$, then so does $\mrD{\cdot}(g{\cdot}C)$, where $g{\cdot}C=\{gh: h\in C\}$.
 
 We write \emph{$S_\pi(\Gamma)$\/} for the set of ultrafilters of the Boolean algebra $\Gamma$ that are finitely consistent.
+For $p\in S_\pi(\Gamma)$ and $g\in G$, the set $g{\cdot}p$ is again an ultrafilter of $\Gamma$, because $G$ acts by endomorphisms.
+As $\pi$ is right $G$-invariant, $g{\cdot}p$ is finitely consistent, that is, $g{\cdot}p\in S_\pi(\Gamma)$.
+By maximality, $p{\cdot}g\subseteq p$ if and only if $p\subseteq g{\cdot}p$ if and only if $p=g{\cdot}p$ if and only if $g{\cdot}p\subseteq p$.
+Therefore, for $p\in S_\pi(\Gamma)$, left, right, and bi-invariance coincide, and we simply say that $p$ is \emph{$G$-invariant}.
+
 Note that when $\Sigma_G\cup\{\mrD\}$ is finitely consistent, then $\neg\mrD$ is not $G$-syndetic.
 Then $\mrD$ is $G$-thick.
 We prove that the converse implication holds if we replace $\mrD$ with an ultrafilter.
@@ -126,19 +154,19 @@ We prove that the converse implication holds if we replace $\mrD$ with an ultraf
 \begin{proof}
   \ssf1$\IMP$\ssf2.
   Let $\mrD$ be $G$-syndetic.
-  Pick a finite $C\subseteq G$ such that $C{\cdot}\mrD$ covers $\pi$.
-  Then $p$ is finitely consistent with $\cup\,C{\cdot}\mrD$.
-  Therefore, by maximality, $h{\cdot}\mrD\in p$ for some $h\in C$.
-  If $\mrD\notin p$, then $\neg\mrD\in p$, so $\neg h{\cdot}\mrD=h{\cdot}\neg\mrD\in p$, which is a contradiction.
+  Pick a finite $C\subseteq G$ such that $\mrD{\cdot}C$ covers $\pi$.
+  Then $p$ is finitely consistent with $\cup\,\mrD{\cdot}C$.
+  Therefore, by maximality, $\mrD{\cdot}h\in p$ for some $h\in C$.
+  If $\mrD\notin p$, then $\neg\mrD\in p$, so $\neg(\mrD{\cdot}h)=(\neg\mrD){\cdot}h\in p$, which is a contradiction.
   
   \ssf2$\IMP$\ssf3.
   From \ssf2 it follows that finite intersections of sets in $p$ are finitely consistent with $\Sigma_G$.
   Therefore thickness follows from the above remark.
 
   \ssf3$\IMP$\ssf1.
-  Assume $g{\cdot}p\nsubseteq p$.
-  Then $\mrD\in p$ and $g{\cdot}\mrD\notin p$ for some $\mrD$ and, by maximality, $(\mrD\cap\neg g{\cdot}\mrD)\in p$.
-  Clearly $\mrD\cap \neg g{\cdot}\mrD$ is not $G$-thick as it is inconsistent with its $g$-translate.
+  Assume $p{\cdot}g\nsubseteq p$.
+  Then $\mrD\in p$ and $\mrD{\cdot}g\notin p$ for some $\mrD$ and, by maximality, $(\mrD\cap\neg\mrD{\cdot}g)\in p$.
+  Clearly $\mrD\cap\neg\mrD{\cdot}g$ is not $G$-thick as it is inconsistent with its $g$-translate.
 \end{proof}
 
 % \begin{corollary}\label{corol_gammaG_invaqriancer}
@@ -214,7 +242,7 @@ A usual, a set $\sigma\subseteq\Gamma$ is $G$-wide if every finite intersection 
 
 % \begin{corollary}\label{corol_intersectionGwide}
 %   Let $\mrD$ be $G$-wide.
-%   Then $\mrD\cap g{\cdot}\mrD$ is $G$-wide for every $g\in G$.
+%   Then $\mrD\cap\mrD{\cdot}g$ is $G$-wide for every $g\in G$.
 % \end{corollary}
 
 % \begin{proof}
@@ -285,7 +313,7 @@ A usual, a set $\sigma\subseteq\Gamma$ is $G$-wide if every finite intersection 
   Prove that for every $\D$ the following are equivalent
   \begin{itemize}
     \item[1.] $\D$ is $G$-thick
-    \item[2.] some $p\in S_\pi(\Gamma)$ contains $G{\cdot}\D$.
+    \item[2.] some $p\in S_\pi(\Gamma)$ contains $\D{\cdot}G$.
   \end{itemize}
 \end{exercise}
 
@@ -360,7 +388,7 @@ Recall that an underlying proper filter $\pi$ is implicit in all that follows.
 \end{definition}
 
 % It is easy to see that $Q_G$ is closed under the action of $G$.
-We write $\Stab(q)$ for the subsemigroup $\{g\in G:g{\cdot}q\subseteq q\}$, which we call the stabilizer of $q\subseteq\Sigma_G$ in $G$.
+We write $\Stab(q)$ for the subsemigroup $\{g\in G:q{\cdot}g\subseteq q\}$, which we call the stabilizer of $q\subseteq\Sigma_G$ in $G$.
 We write $\Stab(\mrD)$ with a similar meaning.
 Finally we define
 
@@ -368,21 +396,21 @@ Finally we define
 
 \begin{proposition}\label{prop_StabQ}\ \smallskip
 
-  \ceq{\hfill G^1}{=}{\big\{g\in G\ :\ \mrD\cap g{\cdot}\mrD\in\Sigma_G\textrm{ for every }\mrD\in\Sigma_G\big\}.}\smallskip
+  \ceq{\hfill G^1}{=}{\big\{g\in G\ :\ \mrD\cap\mrD{\cdot}g\in\Sigma_G\textrm{ for every }\mrD\in\Sigma_G\big\}.}\smallskip
 \end{proposition}
 
 \begin{proof}
   $\subseteq$.
   Pick any $k\in G^1$ and $\mrD\in\Sigma_G$.
   Let $q\in Q_G$ be a filter containing $\mrD$.
-  From the $G^1$-invariance of $q$ we obtain that $k{\cdot}\mrD\in q$.
-  Then $\mrD\cap k{\cdot}\mrD\in q$, hence $\mrD\cap k{\cdot}\mrD$ is $G$-syndetic.
+  From the right $G^1$-invariance of $q$ we obtain that $\mrD{\cdot}k\in q$.
+  Then $\mrD\cap\mrD{\cdot}k\in q$, hence $\mrD\cap\mrD{\cdot}k$ is $G$-syndetic.
 
   $\supseteq$.
   Pick any $g\notin G^1$.
-  Then $g{\cdot}q\nsubseteq q$ for some $q\in Q_G$.
-  Let $\mrD\in q$ such that $g{\cdot}\mrD\notin q$.
-  By maximality, $\mrC\cap g{\cdot}\mrD$ is not $G$-syndetic for some $\mrC\in q$.
+  Then $q{\cdot}g\nsubseteq q$ for some $q\in Q_G$.
+  Let $\mrD\in q$ such that $\mrD{\cdot}g\notin q$.
+  By maximality, $\mrC\cap\mrD{\cdot}g$ is not $G$-syndetic for some $\mrC\in q$.
   As $q$ is closed under intersection, we can assume $\mrD=\mrC$, then $g$ does not belong to the set on the r.h.s.
 \end{proof}
 
@@ -414,15 +442,15 @@ We write $\widehat{\ZZ}$ for the profinite completion of $\ZZ$.
 \begin{example}\label{ex_G1_presburger}
   Let $\mrX$ be a saturated model of Presburger arithmetic, that is, the theory of $\NN$ in the language $\{0,1,+,<\}\cup\{d_n: 0{<}n{<}\omega\}$, where $d_n(x)$ holds if $x$ is divisible by $n$.
   Let $\Gamma$ contain the subsets of $\mrX$ that are definable with parameters.
-  Let $G=\mrX$ act on $\Gamma$ by $g{\cdot}\mrD=\{x\in\mrX: x+g\in\mrD\}$.
+  Let $G=\mrX$ act on $\Gamma$ by $\mrD{\cdot}g=\{x\in\mrX: g+x\in\mrD\}$.
   By elimination of quantifiers, for every $\mrD\in\Gamma$ there are some $n$, some $c\in\mrX$, and some union $\mrA$ of sets of the form $m+d_n(\mrX)$, where $0\le m<n$, such that $\mrD$ coincides with $\mrA$ on $(c,+\infty)$.
   Then $\mrD$ is $G$-syndetic if and only if $\mrA$ is nonempty.
-  In fact, if $\mrA$ is nonempty, the sets $(c+i){\cdot}\mrD$ for $0\le i< n$ cover $\mrX$.
+  In fact, if $\mrA$ is nonempty, the sets $\mrD{\cdot}(c+i)$ for $0\le i< n$ cover $\mrX$.
 
   We claim that $G^1=\bigcap_{n>0}d_n(\mrX)$.
-  If $g\in d_n(\mrX)$ for every $n$, then $\mrD$ and $g{\cdot}\mrD$ coincide on $(c,+\infty)$.
-  Hence, if $\mrD$ is $G$-syndetic, so is $\mrD\cap g{\cdot}\mrD$.
-  If $g\notin d_n(\mrX)$ for some $n$, then $\mrD=d_n(\mrX)$ is $G$-syndetic while $\mrD\cap g{\cdot}\mrD=\varnothing$.
+  If $g\in d_n(\mrX)$ for every $n$, then $\mrD$ and $\mrD{\cdot}g$ coincide on $(c,+\infty)$.
+  Hence, if $\mrD$ is $G$-syndetic, so is $\mrD\cap\mrD{\cdot}g$.
+  If $g\notin d_n(\mrX)$ for some $n$, then $\mrD=d_n(\mrX)$ is $G$-syndetic while $\mrD\cap\mrD{\cdot}g=\varnothing$.
   By saturation, $G^1$ is nontrivial and $G/G^1\simeq\widehat{\ZZ}$, where $G/G^1$ is the quotient by the relation $(g+G^1)\cap(h+G^1)\neq\varnothing$.
 
   Finally, we describe $Q_G$.
@@ -442,15 +470,15 @@ We write $\widehat{\ZZ}$ for the profinite completion of $\ZZ$.
 \begin{proof}
   \def\medrel#1{\parbox[t]{5ex}{$\displaystyle\hfil #1$}}
   \def\ceq#1#2#3{\parbox[t]{23ex}{$\displaystyle #1$}\medrel{#2}{$\displaystyle #3$}}
-  Notice that from Proposition~\ref{prop_StabQ} it easily follows that for every $\mrD\in\Sigma_G$ and every finite $F\subseteq G^1$ the set $\cap\,F{\cdot}\mrD$ is $G$-syndetic.
+  Notice that from Proposition~\ref{prop_StabQ} it easily follows that for every $\mrD\in\Sigma_G$ and every finite $F\subseteq G^1$ the set $\cap\,\mrD{\cdot}F$ is $G$-syndetic.
    
   Let ${\mr\D_1},\dots,{\mr\D_n}\in\Sigma_{G^1}$.
   Assume inductively that ${\mr\D_1}\cap\dots\cap{\mr\D_{n-1}}$ is $G$-syndetic.
-  Let $F\subseteq G^1$ be such that $F{\cdot}{\mr\D_n}$ covers $\pi$.
+  Let $F\subseteq G^1$ be such that ${\mr\D_n}{\cdot}F$ covers $\pi$.
   Then
   
-  \ceq{\hfill\cup\,F{\cdot}[{\mr\D_1}\cap\dots\cap{\mr\D_n}]}
-  {\supseteq}{\cap\, F{\cdot}[{\mr\D_1}\cap\dots\cap{\mr\D_{n-1}}]\ \cap\ \cup\,F{\cdot}{\mr\D_n}}
+  \ceq{\hfill\cup\,[{\mr\D_1}\cap\dots\cap{\mr\D_n}]{\cdot}F}
+  {\supseteq}{\cap\,[{\mr\D_1}\cap\dots\cap{\mr\D_{n-1}}]{\cdot}F\ \cap\ \cup\,{\mr\D_n}{\cdot}F}
 
   The set on the r.h.s.\@ is $G$-syndetic by Fact~\ref{fact_pi_invariant}, the inductive hypothesis, and what was remarked above.
   The $G$-syndeticity of ${\mr\D_1}\cap\dots\cap{\mr\D_n}$ follows.
@@ -476,7 +504,7 @@ First, we remark a useful consequence of normality.
   Assume $G$ is a group and $H\trianglelefteq G$.
   For every $\mrD$ and every $g\in G$\smallskip
   
-  \ceq{\hfill\mrD\textrm{ is }H\textrm{-foo}}{\IMP}{g{\cdot}\mrD\textrm{ is }H\textrm{-foo},}\smallskip
+  \ceq{\hfill\mrD\textrm{ is }H\textrm{-foo}}{\IMP}{\mrD{\cdot}g\textrm{ is }H\textrm{-foo},}\smallskip
   
   where \textit{foo\/} can be replaced by \textit{syndetic,} \textit{invariant,} \textit{thick,} \textit{wide.}
   In particular, $\Sigma_H$ is $G$-invariant.
@@ -489,14 +517,14 @@ First, we remark a useful consequence of normality.
 From Theorems~\ref{thm_syndetic_invariant2} and~\ref{thm_gammaK} it follows that $G^1$-syndetic sets are $G^1$-wide.
 When $G$ is a group we can do better.
 In this case $G^1$ is a group and $G^1\trianglelefteq G$.
-In fact, $\Sigma_G$ is $G$-invariant, because if $C{\cdot}\mrB$ covers $\pi$ then so does $(C{\cdot}g^{-1}){\cdot}(g{\cdot}\mrB)$.
-Hence $Q_G$ is closed under the action of $G$: for $q\in Q_G$ the set $g{\cdot}q\subseteq\Sigma_G$ is closed under intersection and, if $g{\cdot}q\subseteq r$ for some $r\subseteq\Sigma_G$ closed under intersection, then $q\subseteq g^{-1}{\cdot}r$, so $q=g^{-1}{\cdot}r$ by maximality, and $r=g{\cdot}q$.
-Now, if $g\in G^1$ and $q\in Q_G$, then $g{\cdot}q\subseteq q$ and $g{\cdot}q\in Q_G$, so $g{\cdot}q=q$ by maximality.
-Hence $g^{-1}{\cdot}q=q$, and $g^{-1}\in G^1$.
-Finally, let $k\in G^1$, $g\in G$, $\mrD\in\Sigma_G$, and put $\mrB=g^{-1}{\cdot}\mrD$, which is in $\Sigma_G$.
-Then $\mrD\cap gkg^{-1}{\cdot}\mrD=g{\cdot}(\mrB\cap k{\cdot}\mrB)$, which is $G$-syndetic by Proposition~\ref{prop_StabQ} and the invariance of $\Sigma_G$.
-By the same proposition $gkg^{-1}\in G^1$.
-So $g{\cdot}G^1{\cdot}g^{-1}\subseteq G^1$ for every $g\in G$, which gives $g{\cdot}G^1=G^1{\cdot}g$.
+In fact, $\Sigma_G$ is left $G$-invariant, see Section~\ref{dual_perspective}, hence $G$-bi-invariant because $G$ is a group.
+Hence $Q_G$ is closed under the action of $G$: for $q\in Q_G$ the set $q{\cdot}g\subseteq\Sigma_G$ is closed under intersection and, if $q{\cdot}g\subseteq r$ for some $r\subseteq\Sigma_G$ closed under intersection, then $q\subseteq r{\cdot}g^{-1}$, so $q=r{\cdot}g^{-1}$ by maximality, and $r=q{\cdot}g$.
+Now, if $g\in G^1$ and $q\in Q_G$, then $q{\cdot}g\subseteq q$ and $q{\cdot}g\in Q_G$, so $q{\cdot}g=q$ by maximality.
+Hence $q{\cdot}g^{-1}=q$, and $g^{-1}\in G^1$.
+Finally, let $k\in G^1$, $g\in G$, $\mrD\in\Sigma_G$, and put $\mrB=\mrD{\cdot}g^{-1}$, which is in $\Sigma_G$.
+Then $\mrD\cap\mrD{\cdot}g^{-1}kg=(\mrB\cap\mrB{\cdot}k){\cdot}g$, which is $G$-syndetic by Proposition~\ref{prop_StabQ} and the invariance of $\Sigma_G$.
+By the same proposition $g^{-1}kg\in G^1$.
+So $g^{-1}{\cdot}G^1{\cdot}g\subseteq G^1$ for every $g\in G$, which gives $g{\cdot}G^1=G^1{\cdot}g$.
 % In particular, every $q({\mr x})\in Q_G$ has an extension to a $G^1$-invariant $p({\mr x})\in S_\pi(\Gamma)$.
 % If this extension is unique we say that $q({\mr x})$ is stationary.
 
@@ -511,8 +539,8 @@ As it happens, under the assumption of normality, this can be strengthened as fo
 
 \begin{proof}
   Let $p\in S_\pi(\Gamma)$ contain $\Sigma_H$.
-  As $\mrD$ is $G$-syndetic, by completeness $g{\cdot}\mrD\in p$ for some $g\in G$.
-  Then $g{\cdot}\mrD$ is $H$-wide by Theorem~\ref{thm_syndetic_invariant2}.
+  As $\mrD$ is $G$-syndetic, by completeness $\mrD{\cdot}g\in p$ for some $g\in G$.
+  Then $\mrD{\cdot}g$ is $H$-wide by Theorem~\ref{thm_syndetic_invariant2}.
   By Remark~\ref{rem_invariance_normalsubg}, applied to $g^{-1}$, also $\mrD$ is $H$-wide.
 \end{proof}
 
@@ -565,8 +593,8 @@ We will prove that this is the case under the assumption of stability.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Strong syndeticity}\label{strong_syndeticity}
 
-A set $\mrD$ is \emph{strongly $G$-syndetic\/} if for every finite $F\subseteq G$ the set $\cap\,F{\cdot}\mrD$ is $G$-syndetic (recall that $F{\cdot}\mrD$ stands for $\{h{\cdot}\mrD : h\in F\}$).
-Dually, we say that $\mrD$ is \emph{weakly $G$-thick\/} if for some finite $F\subseteq G$ the set $\cup\,F{\cdot}\mrD$ is $G$-thick.
+A set $\mrD$ is \emph{strongly $G$-syndetic\/} if for every finite $F\subseteq G$ the set $\cap\,\mrD{\cdot}F$ is $G$-syndetic (recall that $\mrD{\cdot}F$ stands for $\{\mrD{\cdot}h : h\in F\}$).
+Dually, we say that $\mrD$ is \emph{weakly $G$-thick\/} if for some finite $F\subseteq G$ the set $\cup\,\mrD{\cdot}F$ is $G$-thick.
 Again, the same property is attributed to a collection of sets if every finite intersection has the property.
 
 \noindent\llap{\textcolor{red}{\Large\warning}\kern1.5ex}\ignorespaces
@@ -580,18 +608,18 @@ These terminologies defy my intuition.
 
 \begin{proof}
   Let ${\mr\D}$ and ${\mr\C}$ be strongly $G$-syndetic and let $C\subseteq G$ be an arbitrary finite set.
-  It suffices to prove that $\mrB=\cap\, C{\cdot}({\mr\C}\cap{\mr\D})$ is $G$-syndetic. 
-  Clearly $\mrB={\mr\C'}\cap{\mr\D'}$, where ${\mr\C'}=\cap\, C{\cdot}{\mr\C}$ and ${\mr\D'}=\cap\, C{\cdot}{\mr\D}$.
+  It suffices to prove that $\mrB=\cap\,({\mr\C}\cap{\mr\D}){\cdot}C$ is $G$-syndetic. 
+  Clearly $\mrB={\mr\C'}\cap{\mr\D'}$, where ${\mr\C'}=\cap\,{\mr\C}{\cdot}C$ and ${\mr\D'}=\cap\,{\mr\D}{\cdot}C$.
   Note that ${\mr\C'}$ and ${\mr\D'}$ are both strongly $G$-syndetic.
-  In particular $F{\cdot}\mr\D'$ covers $\pi$ for some finite $F\subseteq G$.
+  In particular ${\mr\D'}{\cdot}F$ covers $\pi$ for some finite $F\subseteq G$.
   Note that
   
-  \ceq{\hfill\cup\,F{\cdot}\mrB}{=}{\cup\,F{\cdot}\big[{\mr\C'}\ \cap\ {\mr\D'}\big]}
+  \ceq{\hfill\cup\,\mrB{\cdot}F}{=}{\cup\,\big[{\mr\C'}\ \cap\ {\mr\D'}\big]{\cdot}F}
   
-  \ceq{}{\supseteq}{ \big(\cap\, F{\cdot}{\mr\C'}\big)\ \cap\ \big(\cup\,F{\cdot}{\mr\D'}\big)}
+  \ceq{}{\supseteq}{ \big(\cap\,{\mr\C'}{\cdot}F\big)\ \cap\ \big(\cup\,{\mr\D'}{\cdot}F\big)}
   
-  As ${\mr\C'}$ is strongly $G$-syndetic, $\cap\, F{\cdot}{\mr\C'}$ is $G$-syndetic.
-  Therefore, from Fact~\ref{fact_pi_invariant} we obtain that  $\cup\,F{\cdot}\mrB$ is also $G$-syndetic.
+  As ${\mr\C'}$ is strongly $G$-syndetic, $\cap\,{\mr\C'}{\cdot}F$ is $G$-syndetic.
+  Therefore, from Fact~\ref{fact_pi_invariant} we obtain that  $\cup\,\mrB{\cdot}F$ is also $G$-syndetic.
   The $G$-syndeticity of $\mrB$ follows.
 \end{proof}
 
@@ -602,8 +630,8 @@ Define the following collection of sets
 Note that, when $G$ is a group, Theorem~\ref{thm_gammaK} and Remark~\ref{rem_invariance_normalsubg} show that $\Sigma_{G^1}\subseteq{\mathstrut}^{\rm s}\kern-.1ex\Sigma_G$.
 
 \begin{corollary}\label{corol_str_gen}
-  ${\mathstrut}^{\rm s}\kern-.1ex\Sigma_G$ is finitely consistent, strongly $G$-syndetic, and $G$-invariant.
-  Moreover, ${\mathstrut}^{\rm s}\kern-.1ex\Sigma_G$ is the maximal collection of sets that is $G$-syndetic and $G$-invariant.
+  ${\mathstrut}^{\rm s}\kern-.1ex\Sigma_G$ is finitely consistent, strongly $G$-syndetic, and right $G$-invariant.
+  Moreover, ${\mathstrut}^{\rm s}\kern-.1ex\Sigma_G$ is the maximal collection of sets that is $G$-syndetic and right $G$-invariant.
   We also have\medskip
 
   \ceq{\hfill{\mathstrut}^{\rm s}\kern-.1ex\Sigma_G}{\subseteq}{\bigcap_{q\in Q_G}q}.\smallskip
@@ -614,27 +642,27 @@ Note that, when $G$ is a group, Theorem~\ref{thm_gammaK} and Remark~\ref{rem_inv
 \begin{proof}
   Strong $G$-syndeticity is an immediate consequence of Lemma~\ref{lem_strongly_syndetic}.
   Finite consistency is a consequence of syndeticity.
-  Finally, $G$-invariance is clear because any translate of a strongly $G$-syndetic set is also strongly $G$-syndetic.
+  Finally, right $G$-invariance is clear because any translate of a strongly $G$-syndetic set is also strongly $G$-syndetic.
 
-  For maximality, let $\sigma$ be $G$-syndetic and $G$-invariant, and let $\mrD\in\sigma$.
-  For every finite $F\subseteq G$ we have $F{\cdot}\mrD\subseteq\sigma$, so $\cap\,F{\cdot}\mrD$ is $G$-syndetic.
+  For maximality, let $\sigma$ be $G$-syndetic and right $G$-invariant, and let $\mrD\in\sigma$.
+  For every finite $F\subseteq G$ we have $\mrD{\cdot}F\subseteq\sigma$, so $\cap\,\mrD{\cdot}F$ is $G$-syndetic.
   Hence $\mrD$ is strongly $G$-syndetic.
 
   We prove the displayed inclusion.
   Let $\mrD$ be strongly $G$-syndetic and let $q\in Q_G$.
   By the maximality of $q$ it suffices to show that $\mrC\cap\mrD$ is $G$-syndetic for every $\mrC\in q$.
-  Let $F\subseteq G$ be finite and such that $F{\cdot}\mrC$ covers $\pi$.
+  Let $F\subseteq G$ be finite and such that $\mrC{\cdot}F$ covers $\pi$.
   Then 
   
-  \ceq{\hfill\cup\,F{\cdot}(\mrC\cap\mrD)}{\supseteq}{\big(\cap\,F{\cdot}\mrD\big)\cap\big(\cup\,F{\cdot}\mrC\big),}
+  \ceq{\hfill\cup\,(\mrC\cap\mrD){\cdot}F}{\supseteq}{\big(\cap\,\mrD{\cdot}F\big)\cap\big(\cup\,\mrC{\cdot}F\big),}
   
   which is $G$-syndetic by Fact~\ref{fact_pi_invariant}.
   The $G$-syndeticity of $\mrC\cap\mrD$ follows.
 
   Finally, assume $G$ is a group and let $\mrD\in q$ for every $q\in Q_G$.
   As observed in Section~\ref{G0}, $Q_G$ is closed under the action of $G$.
-  Now, for every $g\in G$ and $q\in Q_G$, we have $\mrD\in g^{-1}{\cdot}q$, that is, $g{\cdot}\mrD\in q$.
-  Then $\cap\,F{\cdot}\mrD\in q\subseteq\Sigma_G$ for every finite $F\subseteq G$, so $\mrD$ is strongly $G$-syndetic.
+  Now, for every $g\in G$ and $q\in Q_G$, we have $\mrD\in q{\cdot}g^{-1}$, that is, $\mrD{\cdot}g\in q$.
+  Then $\cap\,\mrD{\cdot}F\in q\subseteq\Sigma_G$ for every finite $F\subseteq G$, so $\mrD$ is strongly $G$-syndetic.
 \end{proof}
 
 The following should be compared with Theorem~\ref{thm_syndetic_invariant2}.
@@ -650,9 +678,9 @@ The following should be compared with Theorem~\ref{thm_syndetic_invariant2}.
 \begin{proof}
   \ssf1$\IMP$\ssf2.
   If ${\mathstrut}^{\rm s}\kern-.1ex\Sigma_G\cup\{\mrD\}$ is finitely consistent, then $\neg\mrD$ is not strongly $G$-syndetic.
-  That is, $\cap\,F{\cdot}\neg\mrD$ is not $G$-syndetic for some finite $F\subseteq G$.
+  That is, $\cap\,(\neg\mrD){\cdot}F$ is not $G$-syndetic for some finite $F\subseteq G$.
   By Fact~\ref{fact_fip}, the complement of this set is $G$-thick.
-  As the action commutes with Boolean connectives, this complement is $\cup\,F{\cdot}\mrD$, hence $\mrD$ is weakly $G$-thick.
+  As the action commutes with Boolean connectives, this complement is $\cup\,\mrD{\cdot}F$, hence $\mrD$ is weakly $G$-thick.
   (The same argument shows that, conversely, if $\neg\mrD$ is strongly $G$-syndetic then $\mrD$ is not weakly $G$-thick.)
 
   \ssf2$\IMP$\ssf1.
@@ -673,7 +701,7 @@ The following theorem asserts that the property of weak thickness is partition r
 \end{proof}
 
 % Assume that every $\mrD\in \Delta(\grZ)$ has a small $G$-orbit.
-% A set $\mrD$ with small $G$-orbit is $G$-thick if and only if $\cap\,G{\cdot}\mrD$ is nonempty.
+% A set $\mrD$ with small $G$-orbit is $G$-thick if and only if $\cap\,\mrD{\cdot}G$ is nonempty.
 % Note that the latter set is always $G$-invariant.
 
 % \begin{proposition}
@@ -686,10 +714,10 @@ The following theorem asserts that the property of weak thickness is partition r
 % \end{proposition}
 
 % \begin{proof}
-%   \ssf1$\IMP$\ssf2. Let $F\subseteq G$ be finite and such that $\cup\,F{\cdot}\mrD$ is $G$-thick.
-%   Then \ssf2 holds if we take $\cap\,G{\cdot}(\cup\,F{\cdot}\mrD)$ as $\mrC$.
+%   \ssf1$\IMP$\ssf2. Let $F\subseteq G$ be finite and such that $\cup\,\mrD{\cdot}F$ is $G$-thick.
+%   Then \ssf2 holds if we take $\cap\,G{\cdot}(\cup\,\mrD{\cdot}F)$ as $\mrC$.
 
-%   \ssf2$\IMP$\ssf1. Let $F\subseteq G$ be finite and such that $\mrC\subseteq\cup\,F{\cdot}\mrD$.
+%   \ssf2$\IMP$\ssf1. Let $F\subseteq G$ be finite and such that $\mrC\subseteq\cup\,\mrD{\cdot}F$.
 %   As $\mrC$ is, trivially, $G$-thick, $\mrD$ is weakly $G$-thick.
 % \end{proof}
 
@@ -715,7 +743,6 @@ The following theorem asserts that the property of weak thickness is partition r
 %   Does strongly $G$-syndetic implies strongly $H$-syndetic or vice versa?
 %   Does strongly $G$-syndetic implies $G^1$-syndetic?
 % \end{question}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -828,11 +855,11 @@ We will see an example in Theorem~\ref{thm_thick_finsat}.
 \begin{proof}
   \ssf1$\IMP$\ssf3.
   Let $\mrD$ be $G$-syndetic and let $F\subseteq G$ be finite.
-  Suppose for a contradiction that $\cap\,F{\cdot}\mrD$ is not $G$-syndetic.
-  Then $\cup\,F{\cdot}\neg\mrD$ is $G$-thick by Fact~\ref{fact_fip}.
-  By \ssf1 and Theorem~\ref{thm_syndetic_invariant2}, $\cup\,F{\cdot}\neg\mrD\in p$ for some $G$-invariant $p\in S_\pi(\Gamma)$.
-  By completeness $f{\cdot}\neg\mrD\in p$ for some $f\in F$.
-  Then $\neg\mrD\in p$, otherwise $\mrD\in p$ and, by invariance, $f{\cdot}\mrD\in p$.
+  Suppose for a contradiction that $\cap\,\mrD{\cdot}F$ is not $G$-syndetic.
+  Then $\cup\,(\neg\mrD){\cdot}F$ is $G$-thick by Fact~\ref{fact_fip}.
+  By \ssf1 and Theorem~\ref{thm_syndetic_invariant2}, $\cup\,(\neg\mrD){\cdot}F\in p$ for some $G$-invariant $p\in S_\pi(\Gamma)$.
+  By completeness $(\neg\mrD){\cdot}f\in p$ for some $f\in F$.
+  Then $\neg\mrD\in p$, otherwise $\mrD\in p$ and, by invariance, $\mrD{\cdot}f\in p$.
   This is a contradiction because $\mrD\in p$ by Theorem~\ref{thm_syndetic_invariant}.
 
   \ssf3$\IMP$\ssf4.
@@ -931,6 +958,9 @@ By the above observation every continuous map from $\mrX$ into a Hausdorff space
 %%%%%%%%%%%%%%%%%%%%%%
 \section{Group action on definable sets}\label{action_on_definable_sets}
 
+\noindent\llap{\textcolor{red}{\Large\warning}\kern1.5ex}\ignorespaces
+It required attention (when $G$ is not a group is wrong)
+
 We now focus on a particular $G$-algebra $\Gamma$ that consists of definable sets.
 
 Let \emph{$\Delta$\/}\ $\subseteq L_{{\mr x}\,{\gr z}}(\U)$ be a small set of formulas.
@@ -1023,7 +1053,215 @@ This is well defined and commutes with Boolean connectives because $\BDelta$ is 
   Otherwise, for every $i$ we have some $k$ such that $r({\mr x},{\gr b^i_k})$ holds (as well as some $h$ such that $r({\mr x},{\gr b^i_h})$ does not).
   Let ${\gr c_i}={\gr b^i_k}$ for some such $k$.
   Then ${\gr c}\in C$ and $\varphi_n({\mr x},{\gr c})$ holds, because ${\mr x}$ is adjacent to all the ${\gr c_i}$.
+\end{proof} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Ellis semigroup}\label{ellis}
+
+\def\medrel#1{\parbox[t]{5ex}{$\displaystyle\hfil #1$}}
+\def\ceq#1#2#3{\parbox[t]{15ex}{$\displaystyle #1$}\medrel{#2}{$\displaystyle #3$}}
+
+\begin{comment}
+In this section $M$ is a structure which is a semigroup with identity.
+We write ${\cdot}$ for the semigroup operation, which we assume to be among the function symbols of $L$.
+As always, the monster model $\U$ is a large saturated extension of $M$.
+As in Sections~\ref{semigroups} and those that follows, we assume that $L$ contains symbols for all subsets of $M^n$ for any $n<\omega$, this makes $\nonfork_M$ stationary.
+We use the notation of Section~\ref{semigroups}.
+
+We apply the notions introduced in this chapter to the following setting: $\mrX=\U$ and $\Gamma$ contains the sets that are definable over $M$.
+Also, $G=M$ acts on $\Gamma$ by $\mrD{\cdot}g=\{{\mr a}\in\U\ :\ g\cdot{\mr a}\in\mrD\}$ which is clearly in $\Gamma$.
+Finally, $\pi=\{\mrX\}$.
+
+We identify ultrafilters of $\Gamma$ and complete types over $M$.
+Then $S_\pi(\Gamma)$ is the space of complete types over $M$.
+We identify every type with the set of its realizations in $\mrX$.
+Then $S_\pi(\Gamma)$ is the set of orbits $({\mr a})_M$ for ${\mr a}\in\mrX$.
+% For $\mrD\in\Gamma$ we write \emph{$[\mrD]$\/} for the clopen set $\{p\in S_\pi(\Gamma):\mrD\in p\}$.
+
+
+Recall from Section~\ref{dual_perspective} that $G$ acts on the left on $S_\pi(\Gamma)$ by $g{\cdot}p=\{\mrD
+:\mrD{\cdot}g\in p\}$.
+
+For $g\in M$ we have $(g)_M=\{g\}$, so we identify $M$ with a dense subset of $S_\pi(\Gamma)$.
+
+We apply the results of Section~\ref{Ellis_group} with $\U=\mrX$ in place of the idempotent set $\mrC$.
+As in that section, we confuse the elements of $\mrX$ with their orbits.
+\end{comment}
+
+In this section $G$ is a structure which is a semigroup with identity.
+We write ${\cdot}$ for the semigroup operation, which we assume to be among the function symbols of $L$.
+We fix a $|G|^+$-saturated structure $M$ such that $G\preceq M$.
+As always, the monster model $\U$ is a large saturated extension of $M$.
+We do not assume that $L$ contains symbols for all subsets of $G^n$.
+
+We apply the notions introduced in this chapter to the following setting.
+Let $\mrX$ be the set of those ${\mr a}\in\U$ such that ${\mr a}\nonfork_G M$.
+Note that $\mrX$ is type-definable over $M$.
+Let $\Gamma$ contain the sets $\phi(\mrX)$ where $\phi({\mr x})\in L(M)$.
+It is easy to verify that $g{\cdot}\mrX\subseteq\mrX$ for every $g\in G$.
+Then $G$ acts on $\Gamma$ by $\mrD{\cdot}g=\{{\mr a}\in\mrX\ :\ g{\cdot}{\mr a}\in\mrD\}$.
+Finally, $\pi=\{\mrX\}$.
+
+If $\mrD\in\Gamma$ is nonempty then $\mrD\cap G$ is nonempty, because every element of $\mrX$ is finitely satisfiable in $G$.
+Every externally definable subset of $G$ has the form $\varphi(G,{\mr b})$ for some ${\mr b}\in\U$, and by saturation we can replace ${\mr b}$ with some element of $M$.
+Therefore the map $\mrD\mapsto\mrD\cap G$ is an isomorphism between $\Gamma$ and the Boolean algebra of the externally definable subsets of $G$.
+This isomorphism commutes with the action of $G$.
+When $L$ contains symbols for all subsets of $G^n$, every subset of $G$ is definable, so $\Gamma$ is isomorphic to the power set of $G$.
+
+We identify ultrafilters of $\Gamma$ and complete types over $M$ that are finitely satisfiable in $G$.
+We identify every type with the set of its realizations in $\mrX$.
+Then $S_\pi(\Gamma)$ is the set of orbits $({\mr a})_M$ for ${\mr a}\in\mrX$.
+
+Recall from Section~\ref{dual_perspective} that $G$ acts on the left on $S_\pi(\Gamma)$ by $g{\cdot}p=\{\mrD:\mrD{\cdot}g\in p\}$.
+For $g\in G$ we have $(g)_M=\{g\}$, so we identify $G$ with a subset of $S_\pi(\Gamma)$, which is dense by the observation above.
+
+For $\mrA,\mrB\subseteq\mrX$ we define\smallskip
+
+\ceq{\hfill\mrA*\mrB}{=}{\Big\{{\mr a}{\cdot}{\mr b}\ :\ {\mr a}\in\mrA,\ {\mr b}\in\mrB\textrm{ and }\ {\mr a}\nonfork_G M,{\mr b}\Big\}}\smallskip
+
+This is the definition of Section~\ref{semigroups} with ${\mr a}\nonfork_G M,{\mr b}$ in place of ${\mr a}\nonfork_M{\mr b}$.
+The following two propositions replace stationarity and show that $\mrX$ is idempotent.
+
+\begin{proposition}\label{prop_ext_stationary}
+  Let ${\mr b}\in\U$ and let ${\mr a_1}\equiv_M{\mr a_2}$ be such that ${\mr a_i}\nonfork_G M,{\mr b}$.
+  Then ${\mr a_1}\equiv_{M,{\mr b}}{\mr a_2}$.
+\end{proposition}
+
+\begin{proof}
+  Let $\varphi({\mr x}\,;{\mr z})\in L(M)$ and let $C\subseteq M$ be a finite set that contains its parameters.
+  As $M$ is $|G|^+$-saturated, there is some ${\mr b'}\in M$ such that ${\mr b'}\equiv_{G,C}{\mr b}$.
+  Then $\varphi(G\,;{\mr b})=\varphi(G\,;{\mr b'})$.
+  So no element of $G$ satisfies $\neg\big[\varphi({\mr x}\,;{\mr b})\iff\varphi({\mr x}\,;{\mr b'})\big]$, which is a formula over $M,{\mr b}$.
+  As ${\mr a_i}\nonfork_G M,{\mr b}$, we obtain $\varphi({\mr a_i}\,;{\mr b})\iff\varphi({\mr a_i}\,;{\mr b'})$.
+  Finally, $\varphi({\mr a_1}\,;{\mr b'})\iff\varphi({\mr a_2}\,;{\mr b'})$ because ${\mr a_1}\equiv_M{\mr a_2}$ and ${\mr b'}\in M$.
 \end{proof}
+
+\begin{proposition}\label{prop_ext_idempotent}
+  If ${\mr a},{\mr b}\in\mrX$ and ${\mr a}\nonfork_G M,{\mr b}$ then ${\mr a}{\cdot}{\mr b}\in\mrX$.
+\end{proposition}
+
+\begin{proof}
+  Let $\varphi({\mr x})\in L(M)$ be such that $\varphi({\mr a}{\cdot}{\mr b})$.
+  As $\varphi({\mr x}{\cdot}{\mr b})$ is a formula over $M,{\mr b}$ satisfied by ${\mr a}$, we have $\varphi(g{\cdot}{\mr b})$ for some $g\in G$.
+  As $\varphi(g{\cdot}{\mr x})$ is a formula over $M$ satisfied by ${\mr b}\in\mrX$, we have $\varphi(g{\cdot}h)$ for some $h\in G$.
+  As $g{\cdot}h\in G$, this proves that ${\mr a}{\cdot}{\mr b}\nonfork_G M$.
+\end{proof}
+
+The results of Sections~\ref{semigroups} and~\ref{Ellis_group} hold, with the same proofs, for $M$-invariant subsets of $\mrX$.
+Proposition~\ref{prop_ext_stationary} is used in place of stationarity.
+In the proof of Proposition~\ref{prop_typedef_Ab}, the type in Remark~\ref{rem_heir_type} is replaced by $\{\neg\varphi({\mr x}\,;{\mr z})\ :\ \varphi({\mr x}\,;{\mr z})\in L(M),\ \varphi(G\,;{\mr b})=\varnothing\}\cup\tp({\mr b}/M)$.
+In the proof of Proposition~\ref{prop_semi_associative}, extension and transitivity are applied over $G$ with $M,{\mr b},{\mr c}$ in place of ${\mr b},{\mr c}$.
+Note that $g{\cdot}{\mr a}\in g*{\mr a}$ for every $g\in G$ and ${\mr a}\in\mrX$, so the action of $G$ on $S_\pi(\Gamma)$ is left multiplication.
+
+We apply the results of Section~\ref{Ellis_group} with $\mrX$ in place of the idempotent set $\mrC$.
+As in that section, we confuse the elements of $\mrX$ with their orbits.
+
+The following fact is immediate.
+
+\begin{fact}\label{fact_Gorbit_dense}
+  If $\mrM$ is type-definable and $G{\cdot}{\mr a}\subseteq\mrM$ then $\mrX*{\mr a}\subseteq\mrM$. 
+\end{fact}
+
+\begin{lemma}\label{lem_syndetic_ideal}
+  The following are equivalent
+  \begin{itemize}
+    \item[1.] $\mrD\in\Gamma$ is $G$-syndetic
+    \item[2.] evey type-definable minimal left ideal $\mrM$ intersects $\mrD$.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \ssf1$\IMP$\ssf2. Let $C\subseteq G$ be finite such that $\cup\,\mrD{\cdot}C=\mrX$.
+  Let $\mrM$ be a minimal left ideal and pick any ${\mr a}\in \mrM$.
+  Then ${\mr a}\in\mrD{\cdot}g$ for some $g\in C$.
+  Then $g{\cdot}{\mr a}\in\mrD$ but also $g{\cdot}{\mr a}\in\mrM$ because $\mrM$ is a left ideal.
+
+  \ssf2$\IMP$\ssf1. Assume that $\mrD$ is not $G$-syndetic.
+  Then $\{\neg\mrD{\cdot}g:g\in G\}$ is finitely consistent, so $G\cdot{\mr a}\subseteq\neg\mrD$ for some ${\mr a}\in\mrX$.
+  Therefore $\mrX*{\mr a}\subseteq\neg\mrD$.
+  But $\mrX*{\mr a}$ contains a type-definable minimal left ideal.
+\end{proof}
+
+\begin{theorem}\label{thm_G1_ellis}
+  Let $\mrM$ be a type-definable minimal left ideal.
+  Then\smallskip
+
+  \ceq{\hfill G^1}{=}{\big\{g\in G\ :\ g{\cdot}{\mr a}\equiv_M{\mr a}\textrm{ for every }{\mr a}\in\mrM\big\}}
+
+\end{theorem}
+
+\begin{proof}
+  $\supseteq$.
+  Let $g$ be an element of the r.h.s.
+  Let $\mrD$ be $G$-syndetic and let $\mrN$ be a type-definable minimal left ideal.
+  We prove that $\mrD\cap\mrD{\cdot}g$ intersects $\mrN$.
+  Then $\mrD\cap\mrD{\cdot}g$ is $G$-syndetic by Lemma~\ref{lem_syndetic_ideal} and $g\in G^1$ follows by Proposition~\ref{prop_StabQ}.
+
+  By Lemma~\ref{lem_syndetic_ideal} there is some ${\mr c}\in\mrD\cap\mrN$.
+  Pick any ${\mr b}\in\mrN$.
+  As ${\mrM}*{\mr b}\subseteq\mrN$ is a left ideal $\mrM*{\mr b}=\mrN$ by minimality.
+  Then ${\mr c}\equiv_M{\mr a}*{\mr b}$ for some ${\mr a}\in\mrM$.
+  Then $g{\cdot}{\mr c}\equiv_Mg\cdot{\mr a}*{\mr b}\equiv_M{\mr c}$, hence ${\mr c}\in\mrD\cap\mrD{\cdot}g\cap\mrN$.
+
+  $\subseteq$.
+  Let $g\in G$ and ${\mr a}\in\mrM$ be such that $g{\cdot}{\mr a}\nequiv_M {\mr a}$.
+  By Lemma~\ref{lem_syndetic_ideal}, it suffices to find a $G$-syndetic set $\mrD$ such that $\mrD\cap\mrD{\cdot}g$ is disjoint from $\mrM$.
+
+  As $g{\cdot}{\mr a}\nequiv_M {\mr a}$, there is some $\mrA$ such that ${\mr a}\in\mrA$ and $g{\cdot}{\mr a}\notin\mrA$.
+  Let $\mrB=\mrA\smallsetminus\mrA{\cdot}g$.
+  Then ${\mr a}\in\mrB$ and $\mrB\cap\mrB{\cdot}g=\varnothing$.
+  We claim that $\mrM\subseteq\cup\,\mrB{\cdot}G$.
+  Otherwise $G{\cdot}{\mr c}\subseteq\neg\mrB$ for some ${\mr c}\in\mrM$.
+  Then $\mrX*{\mr c}\subseteq\neg\mrB$ by Fact~\ref{fact_Gorbit_dense}.
+  But $\mrX*{\mr c}=\mrM$ by Fact~\ref{fact_mli}, which contradicts ${\mr a}\in\mrB\cap\mrM$.
+  As $\mrM$ is type-definable, by compactness $\mrM\subseteq\cup\,\mrB{\cdot}C$ for some finite $C\subseteq G$.
+
+  Let $\mrD=\mrB\cup\neg\big(\cup\,\mrB{\cdot}C\big)$.
+  Then $\mrD$ is $G$-syndetic because $\cup\,\mrD{\cdot}C'=\mrX$, where $C'$ is $C$ plus the identity of $G$.
+  As $\mrM\subseteq\cup\,\mrB{\cdot}C$, we have $\mrD\cap\mrM=\mrB\cap\mrM$.
+  As $\mrM$ is a left ideal, $g{\cdot}{\mr b}\in\mrM$ for every ${\mr b}\in\mrM$, hence also $\mrD{\cdot}g\cap\mrM=\mrB{\cdot}g\cap\mrM$.
+  Therefore $\mrD\cap\mrD{\cdot}g\cap\mrM=\mrB\cap\mrB{\cdot}g\cap\mrM=\varnothing$.
+\end{proof}
+
+\begin{example}\label{ex_ellis_presburger}
+  Let $T$ be Presburger arithmetic, as in Example~\ref{ex_G1_presburger}.
+  Let $G\models T$ and let $M$ and $\mrX$ be as in the setting of this section.
+  For $g\in G$, we write $\rho(g)\in\widehat{\ZZ}$ for the sequence of the residues of $g$ modulo $n$, for $n>1$.
+  We use the same notation for elements of $\U$.
+
+  Let $\mrI$ be the set of those ${\mr a}\in\mrX$ such that $G<{\mr a}$.
+  This set is type-definable over $M$, and it is nonempty because $G$ has no maximum.
+  Let ${\mr a}\in\mrI$ and $c\in M$.
+  If $G<c$ then ${\mr a}<c$, because no element of $G$ satisfies $c\le{\mr x}$.
+  Otherwise $c\le g$ for some $g\in G$, and then $c<{\mr a}$.
+  The same holds with $k{\mr a}$ in place of ${\mr a}$, for every $k>0$.
+  By elimination of quantifiers, the type of ${\mr a}\in\mrI$ over $M$ is determined by these inequalities and by $\rho({\mr a})$.
+  Therefore, for ${\mr a},{\mr b}\in\mrI$, we have ${\mr a}\equiv_M{\mr b}$ if and only if $\rho({\mr a})=\rho({\mr b})$.
+  Every element of $\widehat{\ZZ}$ is $\rho({\mr a})$ for some ${\mr a}\in\mrI$.
+  In fact, every set of the form $(g,c)\cap(i+d_n(M))$, with $g\in G$, $c\in M$, and $G<c$, contains elements of $G$.
+
+  Let ${\mr c}\in\mrX$ and ${\mr a}\in\mrI$ be such that ${\mr a}\nonfork_G M,{\mr c}$.
+  Then ${\mr a}+{\mr c}\in\mrX$ by Proposition~\ref{prop_ext_idempotent}, and $G<{\mr a}+{\mr c}$.
+  Moreover $\rho({\mr a}+{\mr c})=\rho({\mr a})+\rho({\mr c})$.
+  By extension (Lemma~\ref{lem_coheir_independence}), for every ${\mr a}\in\mrI$ there is ${\mr a'}\equiv_M{\mr a}$ such that ${\mr a'}\nonfork_G M,{\mr c}$.
+  As $\rho({\mr a})$ is arbitrary, $\mrI*{\mr c}=\mrI$ for every ${\mr c}\in\mrX$.
+  Similarly, $\mrX*{\mr b}=\mrI$ for every ${\mr b}\in\mrI$, so $\mrI$ is a minimal left ideal by Fact~\ref{fact_mli}.
+  It is the only minimal left ideal, because $\mrI=\mrI*{\mr c}\subseteq\mrN$ for every left ideal $\mrN$ and every ${\mr c}\in\mrN$.
+  Note that $\rho$ is an isomorphism between $\mrI$, with the operation $*$ on orbits, and $\widehat{\ZZ}$.
+  So $\mrI$ is a group and the Ellis group is $\widehat{\ZZ}$, independently of $G$.
+
+  For $g\in G$ and ${\mr a}\in\mrI$, we have $g{\cdot}{\mr a}\equiv_M{\mr a}$ if and only if $\rho(g)=0$, that is, $g\in d_n(G)$ for every $n>1$.
+  By Theorem~\ref{thm_G1_ellis} we obtain\smallskip
+
+  \ceq{\hfill G^1}{=}{\bigcap_{n>1}d_n(G).}\smallskip
+
+  When $G=\NN$, this gives $G^1=\{0\}$.
+  When $G$ is $\omega$-saturated, $G^1$ is nontrivial and it is the same group obtained in Example~\ref{ex_G1_presburger}.
+\end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%

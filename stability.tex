@@ -617,24 +617,24 @@ We use binary trees to prove the following fundamental lemma (attributed by Harn
 \begin{lemma}\label{lem_ziegler}
    Let $\phi({\mr x}\,;{\gr z}),\psi({\mr x}\,;{\gr z}) \in L(A)$.
    Let ${\gr b}\in\U^{\gr z}$.
-   Assume that $\phi({\mr x}\,;{\gr z})$ is stable and that $\phi({\mr x}\,;{\gr b})\vee\psi({\mr x}\,;{\gr b})$ is finitely satisfied in every $M\supseteq A$.
-   Then $\phi({\mr x}\,;{\gr b})$ or $\psi({\mr x}\,;{\gr b})$ is finitely satisfied in every $M\supseteq A$.
+   Assume that $\phi({\mr x}\,;{\gr z})$ is stable and that $\phi({\mr x}\,;{\gr b})\vee\psi({\mr x}\,;{\gr b})$ is satisfied in every $M\supseteq A$.
+   Then $\phi({\mr x}\,;{\gr b})$ or $\psi({\mr x}\,;{\gr b})$ is satisfied in every $M\supseteq A$.
 \end{lemma} 
 
 \begin{proof}
   Negate the theorem.
   Then there are two models containing $A$, the first omitting $\phi({\mr x}\,;{\gr b})$, the second omitting $\psi({\mr x}\,;{\gr b})$.
-  It is easy to see that we can expand these models to two substructures $\U_0$ and $\U_1$ that are $A$-isomorphic to $\U$.
+  By Proposition~\ref{prop_saturate_coheir} we can expand these models to two substructures $\U_0,\U_1\preceq\U$ that are $A$-isomorphic to $\U$.
   Then $\phi(\U_0^{{\mr x}}\,;{\gr b})=\psi(\U_1^{{\mr x}}\,;{\gr b})=\varnothing$.
 
-  Let $f_0, f_1:\U\to\U_i$ be the $A$-isomorphisms mentioned above. 
+  Let $f_i:\U\to\U_i$ be the $A$-isomorphisms mentioned above. 
   Set $f_\varnothing=\id_\U$, then define inductively $f_{s^\frown i}=f_s\circ f_i$ for every $s\in 2^{<\omega}$ and $i\in\{0,1\}$.
   We write $\U_s=f_s[\U]$ and ${\gr b_s}=f_s\,{\gr b}$.
   Then, we obtain
 
   \ceq{\#\hfill\phi(\U_{s\frown0}^{{\mr x}}\,;{\gr b_s})}{=}{\psi(\U_{s\frown1}^{{\mr x}}\,;{\gr b_s})\ \ =\ \ \varnothing}
     
-  We prove that the branches of the tree $\<\phi({\mr x}\,;{\gr b_s})\, :\,  s\in2^{<\omega}\>$ are consistent. 
+  We prove that the branches of the tree $\<\phi^{(s_n)}({\mr x}\,;{\gr b_s})\, :\,  s\in2^{<\omega}\>$ are consistent. 
   By Theorem~\ref{thm_count_types}, this contradicts the stability of $\phi({\mr x}\,;{\gr z})$.
   Assume provisionally that there is a consistent formula $\theta({\mr x})\in L(A)$ such that
   
@@ -768,12 +768,12 @@ We deduce a version of Harrington's mysterious Lemma cf.~\cite{TZ}*{Lemma 8.3.4}
 
 \begin{proof}
   Note that we can assume ${\mr a}\nonfork_M{\gr b}$.
-  Then, from we obtain immediately
+  Then, from Definition~\ref{def_coheir_idepencence} we obtain immediately
 
   \ceq{\hfill\phi({\mr a};{\gr b})}{\iff}{{\mr a}\in{\mr\D_{q,\phi^{-1}}}.}
 
   In fact, as ${\mr\D_{q,\phi^{-1}}}$ is definable over $M$, the contrary would contradict ${\gr b}\models q({\gr z}){\restriction}M$.
-  The corollary follows that we can prove 
+  The corollary follows if we can prove 
 
   \ceq{1.\hfill\phi({\mr a}\,;{\gr b})}{\iff}{{\gr b}\in{\gr\D_{p,\phi}}}
 
@@ -795,21 +795,23 @@ Now we show that under the assumption of stability Lascar invariance reduces to 
   \end{itemize}
 \end{proposition}
 \begin{proof}
-  \ssf2$\IMP$\ssf3$\IMP$\ssf1 and \ssf4$\IFF$\ssf1 are clear.
+  \ssf2$\IMP$\ssf3 holds by Proposition~\ref{prop_Lascar_coheir_invariant} (which does not require stability).
+  By stability and Theorem~\ref{thm_def_stable_formula2}, the set ${\gr\D_{p,\phi}}$ is definable.
+  Then \ssf3$\IMP$\ssf1 follows from Corollary~\ref{coroll_defble_Lascar_inv}, and \ssf4$\IFF$\ssf1 is clear.
 
   \ssf{1}$\IMP$\ssf{2}
   Let $M\supseteq A$ be given.
   Let $\psi({\mr x})$ be a conjunction of formulas in $p({\mr x})$, we prove that $\psi({\mr x})$ is satisfied in $M$.
-  For simplicity we assume that $\psi({\mr x})$ and the form $\phi({\mr x}\,;{\gr b})$.
-  The same argument extends easily because $\acl^\eq\!A$ is closed under Boolean combinations and Cartesian product.
+  For simplicity we assume that $\psi({\mr x})$ has the form $\phi({\mr x}\,;{\gr b})$.
+  The same argument extends easily because $\acl^\eq\!A$ is closed under Boolean combinations and Cartesian product, and Boolean combinations of stable formulas are stable by Lemma~\ref{lem_stab_Boole}.
 
   Pick ${\mr a}\models p({\mr x})\restriction M$.
   Then $\phi({\mr a}\,;M^{\gr z})={\gr\D_{p,\phi}}\cap M^{\gr z}$.
-  We can assume ${\gr b}\nonfork_M{\mr a}$.
+  We can assume ${\gr b}\nonfork_M{\mr a}$, otherwise we replace ${\mr a}$ by some ${\mr a'}\equiv_M{\mr a}$ such that ${\gr b}\nonfork_M{\mr a'}$.
   We claim that $\phi({\mr a}\,;{\gr b})\iff{\gr b}\in{\gr\D_{p,\phi}}$.
-  Otherwise, as by \ssf1 the formula $\phi({\mr x}\,;{\gr z})\niff{\gr z}\in{\gr\D_{p,\phi}}$ is $L(M)$, using ${\gr b}\nonfork_M{\mr a}$ we would contradict $\phi({\mr a}\,;M^{\gr z})={\gr\D_{p,\phi}}\cap M^{\gr z}$.
-  As ${\gr b}\in{\gr\D_{p,\phi}}$ is true, so is $\phi({\mr a}\,;{\gr b})$.
-  By symmetry $\phi(M^{\mr x};{\gr b})\neq\varnothing$.
+  Otherwise, as by \ssf1 the formula $\phi({\mr x}\,;{\gr z})\niff{\gr z}\in{\gr\D_{p,\phi}}$ is in $L(M)$, using ${\gr b}\nonfork_M{\mr a}$ we would contradict $\phi({\mr a}\,;M^{\gr z})={\gr\D_{p,\phi}}\cap M^{\gr z}$.
+  As ${\gr b}\in{\gr\D_{p,\phi}}$ is true, so is in $\phi({\mr a}\,;{\gr b})$.
+  By Theorem~\ref{thm_symmetry}, with the roles of ${\mr x}$ and ${\gr z}$ exchanged, $\phi(M^{\mr x};{\gr b})\neq\varnothing$.
 \end{proof}
 
 A type $q({\mr x})\subseteq L(\U)$ is \emph{stationary\/} if there is a unique global type $p({\mr x})\in S_\phi(\U)$ that is Lascar invariant over $A$.
