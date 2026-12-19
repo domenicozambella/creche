@@ -238,78 +238,88 @@ Hence ${\mr\bar a}$ is indiscernible over $h[M]$.
 In this and the following sections we focus on semigroups definable in a first-order structure.
 For a lighter notation, we assume that the semigroup operation \emph{$\ \cdot\ $} is among the symbols of $L$ and that the whole monster model is a semigroup. 
 
-In this section we work over a given model $M\preceq\U$.
-For any two sets $\mrA,\mrB\subseteq\U$ we define
+We fix $M$, $N$, and $\mrX\subseteq\U$ as at the end of Section~\ref{stationarity}.
+For any two sets $\mrA,\mrB\subseteq\mrX$ we define
 
 \ceq{\hfill\emph{$\mrA*\mrB$}}
 {=}
 {\Big\{ {\mr a}{\cdot}{\mr b}
 \ :\ 
-{\mr a}\in\mrA, \ {\mr b}\in\mrB\textrm{ and }\ {\mr a}\nonfork_M{\mr b}\Big\}}
+{\mr a}\in\mrA, \ {\mr b}\in\mrB\textrm{ and }\ {\mr a}\nonfork_M N,{\mr b}\Big\}}
 
-In this and the next section we abbreviate $\Orbit({\mr a}/M)$, 
-the orbit of ${\mr a}$ under $\Aut(\U/M)$, 
-by \emph{$({\mr a})_M$}.
-When ajacent to $*$, we write ${\mr a}$ for $({\mr a})_M$.
-E.g.\@ we write \emph{$\mrA*{\mr b}$} for $\mrA*({\mr b})_M$ and \emph{${\mr a}*{\mr b}$} for $({\mr a})_M*{\mr b}$.
+In this and the next section we abbreviate $\Orbit({\mr a}/N)$, 
+the orbit of ${\mr a}$ under $\Aut(\U/N)$, 
+by \emph{$({\mr a})_N$}.
+When ajacent to $*$, we write ${\mr a}$ for $({\mr a})_N$.
+E.g.\@ we write \emph{$\mrA*{\mr b}$} for $\mrA*({\mr b})_N$ and \emph{${\mr a}*{\mr b}$} for $({\mr a})_N*{\mr b}$.
+
+The following proposition shows that $\mrX$ is closed under the product defined above.
+
+\begin{proposition}\label{prop_ext_idempotent}
+  If ${\mr a},{\mr b}\in\mrX$ and ${\mr a}\nonfork_M N,{\mr b}$ then ${\mr a}{\cdot}{\mr b}\in\mrX$.
+  In particular $\mrA*\mrB\subseteq\mrX$ for every $\mrA,\mrB\subseteq\mrX$.
+\end{proposition}
+
+\begin{proof}
+  Let $\phi({\mr x})\in L(N)$ be such that $\phi({\mr a}{\cdot}{\mr b})$.
+  As $\phi({\mr x}{\cdot}{\mr b})$ is a formula over $N,{\mr b}$ satisfied by ${\mr a}$, we have $\phi(c{\cdot}{\mr b})$ for some $c\in M$.
+  As $\phi(c{\cdot}{\mr x})$ is a formula over $N$ satisfied by ${\mr b}\in\mrX$, we have $\phi(c{\cdot}d)$ for some $d\in M$.
+  As $c{\cdot}d\in M$, this proves that ${\mr a}{\cdot}{\mr b}\nonfork_M N$.
+\end{proof}
 
 \begin{proposition}\label{prop_typedef_Ab}
-If $\mrA$ is type definable over $M$ then so is $\mrA*{\mr b}$ 
-for any ${\mr b}$.
+If $\mrA$ is type definable over $N$ then so is $\mrA*{\mr b}$ 
+for any ${\mr b}\in\mrX$.
 \end{proposition}
 \begin{proof}
-  Let $p({\mr x}\,;{\mr z})$ the type in Remark~\ref{rem_heir_type}.
+  Let $p({\mr x}\,;{\mr z})=\big\{\neg\phi({\mr x}\,;{\mr z})\ :\ \phi({\mr x}\,;{\mr z})\in L(N),\ \phi(M\,;{\mr b})=\varnothing\big\}\cup p'({\mr z})$, where $p'({\mr z})=\tp({\mr b}/N)$.
+  This is the analogue of the type in Remark~\ref{rem_heir_type}.
   Then the set $\mrA*{\mr b}$ is defined by the type $q({\mr y})=\E {\mr x},{\mr z}\ \big[ {\mr y}={\mr x}{\cdot}{\mr z}\ \wedge\ {\mr x}\in\mrA \ \wedge\ p({\mr x}\,;{\mr z})\big]$.
 \end{proof}
 
-From the invariance of $\nonfork_M$ it follows immediately that $f[\mrA*\mrB]=f[\mrA]*f[\mrB]$ for every $f\in\Aut(\U/M)$.
+From the invariance of $\nonfork_M$ it follows immediately that $f[\mrA*\mrB]=f[\mrA]*f[\mrB]$ for every $f\in\Aut(\U/N)$.
 %
-Therefore, when $\mrA$ and $\mrB$ are invariant over $M$,
-also $\mrA*\mrB$ is invariant over $M$.
-Below we are mostly concerned with sets that are type-definable, therefore invariant, over $M$.
+Therefore, when $\mrA$ and $\mrB$ are invariant over $N$,
+also $\mrA*\mrB$ is invariant over $N$.
+Below we are mostly concerned with sets that are type-definable, therefore invariant, over $N$.
 
 \begin{proposition}\label{prop_semi_associative}
-For every $M$-invariant sets $\mrA$, $\mrB$, and $\mrC$\smallskip
+For every $N$-invariant sets $\mrA$, $\mrB$, and $\mrC$\smallskip
 
 \ceq{\hfill\mrA*\big(\mrB*\mrC\big)}
 {\subseteq}
 {\big(\mrA*\mrB\big)*\mrC}
 \end{proposition}
 \begin{proof}
-Let ${\mr a}{\cdot}{\mr b}{\cdot}{\mr c}$ be an arbitrary element of the l.h.s.\@ where ${\mr a}\nonfork_M{\mr b}{\cdot}{\mr c}$ and ${\mr b}\nonfork_M{\mr c}$.
+Let ${\mr a}{\cdot}{\mr b}{\cdot}{\mr c}$ be an arbitrary element of the l.h.s.\@ where ${\mr a}\nonfork_M N,{\mr b}{\cdot}{\mr c}$ and ${\mr b}\nonfork_M N,{\mr c}$.
 By extension (Lemma~\ref{lem_coheir_independence}),
 there exists ${\mr a'}$ such that 
-${\mr a}\equiv_{M,\,{\mr b}{\cdot}{\mr c}}{\mr a'}\nonfork_M{\mr b},\,{\mr c}$.
+${\mr a}\equiv_{N,\,{\mr b}{\cdot}{\mr c}}{\mr a'}\nonfork_M N,{\mr b},\,{\mr c}$.
 By transitivity (again Lemma~\ref{lem_coheir_independence}),
-${\mr a'}{\cdot}{\mr b}\nonfork_M{\mr c}$.
+${\mr a'}{\cdot}{\mr b}\nonfork_M N,{\mr c}$.
 Therefore ${\mr a'}{\cdot}{\mr b}{\cdot}{\mr c}$ belongs to the r.h.s.
-Finally, as ${\mr a'}\equiv_{M,\,{\mr b}{\cdot}{\mr c}}{\mr a}$,
-also ${\mr a}{\cdot}{\mr b}{\cdot}{\mr c}$ belongs to the r.h.s.\@ by $M$-invariance.
+Finally, as ${\mr a'}\equiv_{N,\,{\mr b}{\cdot}{\mr c}}{\mr a}$,
+also ${\mr a}{\cdot}{\mr b}{\cdot}{\mr c}$ belongs to the r.h.s.\@ by $N$-invariance.
 \end{proof}
 
-We show that, under the assumption of stationarity,
-$*$ is an operation on  $\U^{\mr x}/{\equiv_M}$.
+We show that $*$ is an operation on $\mrX/{\equiv_N}$.
 
 \begin{proposition}\label{prop_orbits_main}
-Assume $\nonfork_M$ is stationary,
-see Definition~\ref{def_coheir_stationary}.
-Fix ${\mr a}\nonfork_M{\mr b}$ arbitrarily.
-Then ${\mr a}*{\mr b}=({\mr a}{\cdot}{\mr b})_M$.
+Fix ${\mr a},{\mr b}\in\mrX$ such that ${\mr a}\nonfork_M N,{\mr b}$.
+Then ${\mr a}*{\mr b}=({\mr a}{\cdot}{\mr b})_N$.
 \end{proposition}
 %
 \begin{proof}
-  By invariance it suffices to prove ${\mr a}*{\mr b}\subseteq({\mr a}{\cdot}{\mr b})_M$.
-  Assume ${\mr a'}\equiv_M{\mr a}$, ${\mr b'}\equiv_M{\mr b}$, ${\mr a'}\nonfork_M{\mr b'}$.
-  We need to prove  that ${\mr a'}{\cdot}{\mr b'}\equiv_M{\mr a}{\cdot}{\mr b}$.
-  Nothe that by invariance we may assume ${\mr b'}={\mr b}$.
-    By stationarity, ${\mr a}\equiv_{M,\,{\mr b}}{\mr a'}$.
-  Hence ${\mr a}{\cdot}{\mr b}\equiv_M{\mr a'}{\cdot}{\mr b}$.
+  By invariance it suffices to prove ${\mr a}*{\mr b}\subseteq({\mr a}{\cdot}{\mr b})_N$.
+  Assume ${\mr a'}\equiv_N{\mr a}$, ${\mr b'}\equiv_N{\mr b}$, ${\mr a'}\nonfork_M N,{\mr b'}$.
+  We need to prove  that ${\mr a'}{\cdot}{\mr b'}\equiv_N{\mr a}{\cdot}{\mr b}$.
+  Note that by invariance we may assume ${\mr b'}={\mr b}$.
+  By Proposition~\ref{prop_ext_stationary}, ${\mr a}\equiv_{N,\,{\mr b}}{\mr a'}$.
+  Hence ${\mr a}{\cdot}{\mr b}\equiv_N{\mr a'}{\cdot}{\mr b}$.
 \end{proof}
 
 \begin{corollary}[ (associativity)]\label{corol_orbits_associative}
-Assume $\nonfork_{\!M}$ is stationary.
-Then for every $M$-invariant sets $\mrA$,
-$\mrB$ and  $\mrC$.
+For every $N$-invariant sets $\mrA$, $\mrB$, and $\mrC$\smallskip
 
 \ceq{\hfill\mrA*\big(\mrB*\mrC\big)}
 {=}
@@ -317,54 +327,53 @@ $\mrB$ and  $\mrC$.
 \end{corollary}
 
 \begin{proof}
-We can assume that $\mrA$, $\mrB$ and $\mrC$ are $M$-orbits.
-By Proposition~\ref{prop_orbits_main} we have that $\mrA*\big(\mrB*\mrC\big)=({\mr a}{\cdot}{\mr b}{\cdot}{\mr c})_M$ and $\big(\mrA*\mrB\big)*\mrC=({\mr a'}{\cdot}{\mr b'}{\cdot}{\mr c'})_M$ for suitable elements of $\mrA$, $\mrB$ and $\mrC$.
-By Proposition~\ref{prop_semi_associative} $({\mr a}{\cdot}{\mr b}{\cdot}{\mr c})_M\subseteq({\mr a'}{\cdot}{\mr b'}{\cdot}{\mr c'})_M$.
+We can assume that $\mrA$, $\mrB$ and $\mrC$ are $N$-orbits.
+By Proposition~\ref{prop_orbits_main} we have that $\mrA*\big(\mrB*\mrC\big)=({\mr a}{\cdot}{\mr b}{\cdot}{\mr c})_N$ and $\big(\mrA*\mrB\big)*\mrC=({\mr a'}{\cdot}{\mr b'}{\cdot}{\mr c'})_N$ for suitable elements of $\mrA$, $\mrB$ and $\mrC$.
+By Proposition~\ref{prop_semi_associative} $({\mr a}{\cdot}{\mr b}{\cdot}{\mr c})_N\subseteq({\mr a'}{\cdot}{\mr b'}{\cdot}{\mr c'})_N$.
 But inclusion between orbits amounts to equality.
 \end{proof}
 
 Let $\mrA$ be a nonempty set.
 When $\mrA*\mrA\subseteq\mrA$, we say that $\mrA$ is \emph{idempotent.}
-We say that ${\mr a}\in\U$ is \emph{idempotent\/} if it has idempotent orbit.
+We say that ${\mr a}\in\mrX$ is \emph{idempotent\/} if it has idempotent orbit.
 
 \begin{lemma}\label{lem_Hindman}
-Assume $\nonfork_M$ is stationary.
 If $\mrA$ is minimal among the
 idempotent sets that are
-type-definable over $M$, then $\mrA=({\mr b})_M$ for ${\mr b}\in\mrA$.
+type-definable over $N$, then $\mrA=({\mr b})_N$ for ${\mr b}\in\mrA$.
 \end{lemma}
 
 \begin{proof}
 Pick arbitrarily some ${\mr b}\in\mrA$.
 Note that if $\mrA$ is idempotent and $\mrB\subseteq\mrA$, then also $\mrA*\mrB$ is idempotent.
 %
-Then set $\mrA*{\mr b}$ is contained in $\mrA$, idempotent and 
-type-definable over $M$ by Proposition~\ref{prop_typedef_Ab}.
+Then the set $\mrA*{\mr b}$ is contained in $\mrA$, idempotent and 
+type-definable over $N$ by Proposition~\ref{prop_typedef_Ab}.
 %
 Therefore by minimality $\mrA*{\mr b}=\mrA$.
 %
 Let ${\mr\Aa'}\subseteq\mrA$ contain those ${\mr a}$ such that 
-${\mr a}*{\mr b}=({\mr b})_M$.
+${\mr a}*{\mr b}=({\mr b})_N$.
 %
 This set is nonempty because ${\mr b}\in\mrA*{\mr b}$.
 %
-It is easy to verify that ${\mr\Aa'}$ is type-definable over $M,{\mr b}$.
+It is easy to verify that ${\mr\Aa'}$ is type-definable over $N,{\mr b}$.
 %
-As it is clearly invariant over $M$, it is type-definable over $M$.
+As it is clearly invariant over $N$, it is type-definable over $N$.
 %
 By associativity, it is idempotent.
 %
 Hence, by minimality, ${\mr\Aa'}=\mrA$.
 %
-Then ${\mr b}\in{\mr\Aa'}$, which implies ${\mr b}*{\mr b}=({\mr b})_M$.
+Then ${\mr b}\in{\mr\Aa'}$, which implies ${\mr b}*{\mr b}=({\mr b})_N$.
 %
 That is, ${\mr b}$ is idempotent.
 %
-Finally, by minimality, $\mrA=({\mr b})_M$.
+Finally, by minimality, $\mrA=({\mr b})_N$.
 \end{proof}
 
 \begin{corollary}\label{corol_idempotent}
-Under the same assumptions of the lemma above, every type-definable 
+Every type-definable 
 idempotent set contains an idempotent element.
 \end{corollary}
 
@@ -433,24 +442,23 @@ Our proof follows closely the proof of Lemma~\ref{lem_Ramsey}.
 The novelty is all contained in the use of the idempotent given by Corollary~\ref{corol_idempotent}.
 
 \begin{proof}
-Let $\U$ be a saturated elementary extension of $M$ in a language that contains symbols for all subsets of $M^n$ for any $n<\omega$.
-As observed in Remark~\ref{rk_coheir_stationary}, this makes $\nonfork_M$ stationary.
-Note that in particular the following are definable: the semigroup operation; the relation $\cpaw$; and the coloring.
+Let $N\succeq M$ be $|M|^+$-saturated in a language that contains symbols for the semigroup operation, the relation $\cpaw$, and the coloring.
 
-We write $\mrA$ for the type-definable set $\{{\mr x} : M\cpaw{\mr x}\}$,
+We write $\mrA$ for the type-definable set $\{{\mr x}\in\mrX : M\cpaw{\mr x}\}$,
 which is nonempty because $M$ is $\cpaw$-covered.
+In fact, every finite subset of the type that defines $\mrA$ is satisfied in $M$.
 %
 We claim that $\mrA$ is idempotent.
 %
 In fact, if ${\mr a},{\mr b}\in\mrA$ 
-then, as $M\cpaw{\mr a},{\mr b}$ and ${\mr a}\nonfork_M{\mr b}$, 
+then, as $M\cpaw{\mr a},{\mr b}$ and ${\mr a}\nonfork_M N,{\mr b}$, 
 we must have that ${\mr a}\cpaw{\mr b}$.
 %
-Therefore, from the \cpawdot-closure we infer ${\mr a}{\cdot}{\mr b}\in\mrA$.
+Therefore, from the \cpawdot-closure and Proposition~\ref{prop_ext_idempotent} we infer ${\mr a}{\cdot}{\mr b}\in\mrA$.
 
 Let ${\mr g_0}$ be an idempotent element of $\mrA$
 as given by Corollary~\ref{corol_idempotent}.
-Let ${\mr g_1}$ realize ${\mr g_0}\equiv_M{\mr x}\nonfork_M{\mr g_0}$.
+Let ${\mr g_1}$ realize ${\mr g_0}\equiv_N{\mr x}\nonfork_M N,{\mr g_0}$.
 %
 Assume for definiteness that ${\mr g_0}$ has color $1$.
 %
@@ -463,8 +471,8 @@ Our goal is to find $a_i$
 such that the same property holds for $\fp(a_{\restriction i+1},\,{\mr g_0})$.
 
 Note that $\fp(a_{\restriction i},\,{\mr g_1}\,,{\mr g_0})$ has color $1$.
-In fact, ${\mr g_1}\equiv_M{\mr g_0}\equiv_M{\mr g_1}{\cdot}{\mr g_0}$.
-Now, ${\mr g_1}\nonfork_M{\mr g_0}$ yields some $a_i\in M$ such that  $\fp(a_{\restriction i+1},\,{\mr g_0})$ has color 1.
+In fact, ${\mr g_1}\equiv_N{\mr g_0}\equiv_N{\mr g_1}{\cdot}{\mr g_0}$.
+Now, ${\mr g_1}\nonfork_M N,{\mr g_0}$ yields some $a_i\in M$ such that  $\fp(a_{\restriction i+1},\,{\mr g_0})$ has color 1.
 \end{proof}
 
 \begin{exercise}
@@ -489,8 +497,8 @@ Now, ${\mr g_1}\nonfork_M{\mr g_0}$ yields some $a_i\in M$ such that  $\fp(a_{\r
 \section{Minimal left ideals and the Ellis group}
 \label{Ellis_group}
 
-Throughout this section we assume that $\nonfork_{\!M}$ is stationary and all sets below are tacitly assumed to be $M$-invariant.
-Throughout this section we fix a type-definable idempotent set $\mrC\subseteq\U$.
+Throughout this section all sets below are tacitly assumed to be $N$-invariant subsets of $\mrX$.
+Throughout this section we fix a type-definable idempotent set $\mrC\subseteq\mrX$.
 
 We work with the same notation as Section~\ref{semigroups}.
 We need a few definitions.
@@ -624,38 +632,39 @@ The following is a technical lemma that is required in the proof of the main the
 
 \begin{proposition}\label{prop_HJ_tecnical}
 Let $\sigma:\U\to\U$ be a semigroup homomorphism definable over $M$.
+Note that $\sigma[\mrX]\subseteq\mrX$.
 Then 
 \begin{itemize}
-\item[1.] $\sigma\big[({\mr a})_M\big]=(\sigma\,{\mr a})_M$
+\item[1.] $\sigma\big[({\mr a})_N\big]=(\sigma\,{\mr a})_N$
 
 \item[2.]
 $\sigma\big[{\mr a}*{\mr b}\big]=\sigma\,{\mr a}*\sigma\,{\mr b}$.
 \end{itemize}
 \end{proposition}
 \begin{proof}\ \ssf{1.}  
-By the definability of $\sigma$, it is immediate that ${\mr a}\equiv_M{\mr a'}$ implies $\sigma\,{\mr a}\equiv_M\sigma\,{\mr a'}$, hence
+By the definability of $\sigma$, it is immediate that ${\mr a}\equiv_N{\mr a'}$ implies $\sigma\,{\mr a}\equiv_N\sigma\,{\mr a'}$, hence
 inclusion $\subseteq$ is clear.
 For the converse, note that 
-$\E{\mr y}\,\big[\sigma\,{\mr y}={\mr x}\,\wedge\,{\mr y}\equiv_M{\mr a}\big]$ 
-is a type over $M$ that is realized by $\sigma\,{\mr a}$.
-Therefore it is realized by all elements of $(\sigma\,{\mr a})_M$.
-Hence all elements of $(\sigma\,{\mr a})_M$ are the image of some element in $({\mr a})_M$.
+$\E{\mr y}\,\big[\sigma\,{\mr y}={\mr x}\,\wedge\,{\mr y}\equiv_N{\mr a}\big]$ 
+is a type over $N$ that is realized by $\sigma\,{\mr a}$.
+Therefore it is realized by all elements of $(\sigma\,{\mr a})_N$.
+Hence all elements of $(\sigma\,{\mr a})_N$ are the image of some element in $({\mr a})_N$.
 
 \def\medrel#1{\parbox[t]{6ex}{$\displaystyle\hfil #1$}}
 \def\ceq#1#2#3{\parbox[t]{39ex}{$\displaystyle #1$}\medrel{#2}{$\displaystyle #3$}}
 \ssf{2.} \  
 We have to prove the following equality\smallskip
 
-\ceq{\hfill\Big\{\sigma({\mr a'}{\cdot}{\mr b'})\ :\ {\mr a}\equiv_M{\mr a'}\nonfork_M{\mr b'}\equiv_M{\mr b} \Big\}}
+\ceq{\hfill\Big\{\sigma({\mr a'}{\cdot}{\mr b'})\ :\ {\mr a}\equiv_N{\mr a'}\nonfork_M N,{\mr b'}\equiv_N{\mr b} \Big\}}
 {=}
-{\Big\{{\mr a'}{\cdot}{\mr b'}\ :\ \sigma\,{\mr a}\equiv_M{\mr a'}\nonfork_M{\mr b'}\equiv_M\sigma\,{\mr b} \Big\}.}\smallskip
+{\Big\{{\mr a'}{\cdot}{\mr b'}\ :\ \sigma\,{\mr a}\equiv_N{\mr a'}\nonfork_M N,{\mr b'}\equiv_N\sigma\,{\mr b} \Big\}.}\smallskip
 
 It suffices to prove one inclusion because by Proposition~\ref{prop_orbits_main} both sides are orbits.
 We prove $\subseteq$.
-Note that ${\mr a'}\nonfork_M{\mr b'}$ implies $\sigma\,{\mr a'}\nonfork_M\sigma\,{\mr b'}$.
+Note that ${\mr a'}\nonfork_M N,{\mr b'}$ implies $\sigma\,{\mr a'}\nonfork_M N,\sigma\,{\mr b'}$.
 Hence the set on l.h.s.\@ is contained in the following\smallskip
 
-\hfil$\Big\{\sigma({\mr a'}{\cdot}{\mr b'})\ :\ \sigma\,{\mr a'}\nonfork_M\sigma\,{\mr b'},\ {\mr a'}\equiv_M{\mr a},\  {\mr b'}\equiv_M{\mr b} \Big\}$\smallskip
+\hfil$\Big\{\sigma({\mr a'}{\cdot}{\mr b'})\ :\ \sigma\,{\mr a'}\nonfork_M N,\sigma\,{\mr b'},\ {\mr a'}\equiv_N{\mr a},\  {\mr b'}\equiv_N{\mr b} \Big\}$\smallskip
 
 which in turn is contained in the set on the r.h.s.
 \end{proof}
@@ -721,13 +730,12 @@ there is an $a\in M\sm C$ such that $\{\sigma\,a:\sigma\in\Sigma\}$ is monochrom
 \end{void}
 
 \begin{proof}
-Let $\U$ be a saturated elementary extension of $M$ in a language that contains symbols for all subsets of $M^n$ for any $n<\omega$.
-As observed in Remark~\ref{rk_coheir_stationary}, this makes $\nonfork_M$ stationary.
-Note that in particular the following are definable: the semigroup operation; the retractions in $\Sigma$; the semisubgroup $C$; and the coloring.
+Let $N\succeq M$ be $|M|^+$-saturated in a language that contains symbols for the semigroup operation, the retractions in $\Sigma$, the subsemigroup $C$, and the coloring.
 Let $\mrC$ be the interpretation of $C$ in $\U$.
 
-By nicety, $\U\sm\mrC$ is a definable two-sided ideal of $\U$.
-Let $\mrM\subseteq\U\sm\mrC$ be a type definable minimal left ideal.
+By nicety, $\mrX\sm\mrC$ is a type-definable two-sided ideal of $\mrX$.
+We apply the results of Section~\ref{Ellis_group} with $\mrX$ as the fixed idempotent set.
+Let $\mrM\subseteq\mrX\sm\mrC$ be a type definable minimal left ideal.
 Fix some idempotent ${\mr u}\in\mrM$ and some $\tau\in\Sigma$.
 Let $\mrN=\tau[\mrM]$ and ${\mr v}=\tau\,{\mr u}$.
 It is easy to verify that $\mrN$ is a minimal left ideal and ${\mr v}\in\mrN$ is an idempotent.
@@ -737,9 +745,10 @@ By minimality $\sigma[\mrM*{\mr v}]=\mrN$.
 By Fact~\ref{fact_mli2}, there is an idempotent ${\mr w}\in{\mr v}*\mrM*{\mr v}$.
 By nicety, ${\mr w}\notin\mrC$.
 As the $\sigma\,\in\Sigma$ are retractions, $\sigma({\mr w})\in\sigma[{\mr v}*\mrM*{\mr v}]={\mr v}*\mrN$.
-Therefore, as ${\mr v}*\mrN$ has a unique idempotent, $\sigma({\mr w})\equiv_M{\mr v}$ for all $\sigma\,\in\Sigma$ .
+Therefore, as ${\mr v}*\mrN$ has a unique idempotent, $\sigma({\mr w})\equiv_N{\mr v}$ for all $\sigma\,\in\Sigma$ .
 In particular $\{\sigma\,{\mr w}\,:\,\sigma\in\Sigma\}$ is monochromatic.
-As $\Sigma$ is finite, the theorem follows by elementarity.
+As $\Sigma$ is finite, there is a formula over $M$ which says that ${\mr x}\notin C$ and that $\{\sigma\,{\mr x}:\sigma\in\Sigma\}$ is monochromatic.
+This formula is satisfied by ${\mr w}$, then it is satisfied by some $a\in M$ because ${\mr w}\nonfork_M N$.
 \end{proof}
 
 Finally we derive the classical Hales-Jewett Theorem from the above algebraic version.

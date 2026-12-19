@@ -321,6 +321,12 @@ As a matter of fact, on the left-side of the $\nonfork_M$-relation we can requir
   Suppose not, then there is a formula $\phi({\mr x}, z)\in L(M,{\gr b})$ that is not satisfiable in $M$ and $\theta({\mr x},c)\imp\phi({\mr x}, c)$. 
   If we replace $c$ by some $a\in M^z$ we obtain a contradiction.
 \end{proof}
+%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%`
+\section{Stationarity}\label{stationarity}
 
 The following proposition, helps to clarify next definition.
 
@@ -344,13 +350,12 @@ The following proposition, helps to clarify next definition.
 \begin{definition}\label{def_coheir_stationary} 
   We say that the type ${\mr x}\nonfork_M{\gr b}$ is \emph{stationary\/} if the equivalent conditions in the above proposition hold.
   We say that $\nonfork_M$ is \emph{stationary\/} if ${\mr x}\nonfork_M{\gr b}$ is stationary for every ${\gr b}\in\U^{\gr z}$ and any finite tuples of variables ${\mr x}$ and ${\gr z}$.
-  We say \emph{$n$-stationary\/} if we limit the request to a tuple ${\mr x}$ of length $n$.
+  % We say \emph{$n$-stationary\/} if we limit the request to a tuple ${\mr x}$ of length $n$.
 \end{definition}
 
 Note that stationarity is the dual version of non-splitting (see Lemma~
 \ref{lem_coheir_independence}).
 
-A first application of stationarity is given in Section~\ref{semigroups}.
 Stationarity is deeply connected with definability as illustrated by the following proposition.
 This phenomenon will receive the due attention in Section~\ref{stable_theories}.
 
@@ -405,8 +410,28 @@ Therefore $\nonfork_M$ is stationary.
 
 Note that symmetry of the coheir-heir relation (over a given model $M$), implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
 The converse is not true as the example in the remark above easily shows.
-
 Symmetry over any model $M$ is a assumptions which in Chapter~\ref{stability} we will see is equivalent to stability (property that isolates a very important class of theories).
+
+Fix a model $M$ and let $N$ be a $|M|^+$-saturated model containing $M$.
+Let \emph{$\mrX$} be the set of those ${\mr a}\in\U^{\mr x}$ such that ${\mr a}\nonfork_M N$, which is type-definable over $N$.
+The following proposition shows that, when stationarity is not available, we can obtain a similar property by  working inside $\mrX$ and replacing $\nonfork_M$ with the relation  $\mbox{-}\nonfork_MN,\mbox{-}$.
+
+\begin{proposition}\label{prop_ext_stationary}
+  Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_N{\mr a_2}$ be such that ${\mr a_i}\nonfork_M N,{\gr b}$.
+  Then ${\mr a_1}\equiv_{N,{\gr b}}{\mr a_2}$.
+\end{proposition}
+
+\begin{proof}
+  Let $\phi({\mr x}\,;{\gr z})\in L(N)$.
+  By saturation, there is some ${\gr b'}\in N^{\gr z}$ such that $\phi(M\,;{\gr b})=\phi(M\,;{\gr b'})$.
+  So no element of $M$ satisfies $\phi({\mr x}\,;{\gr b})\niff\phi({\mr x}\,;{\gr b'})$, which is a formula over $N,{\gr b}$.
+  As ${\mr a_i}\nonfork_M N,{\gr b}$, we obtain $\phi({\mr a_i}\,;{\gr b})\iff\phi({\mr a_i}\,;{\gr b'})$.
+  Finally, $\phi({\mr a_1}\,;{\gr b'})\iff\phi({\mr a_2}\,;{\gr b'})$ because ${\mr a_1}\equiv_N{\mr a_2}$ and ${\gr b'}\in N^{\gr z}$.
+\end{proof}
+
+%TODO correct and explain the following
+When all subsets of $M^n$ for any $n<\omega$ are definable over $M$, the types over $N$ of the elements of $\mrX$ correspond to the ultrafilters on $M$.
+In general, they correspond to the ultrafilters of the Boolean algebra of externally definable subsets of $M$.
 
 
 % \begin{remark}
