@@ -1068,7 +1068,7 @@ This is well defined and commutes with Boolean connectives because $\BDelta$ is 
 In this section $M$ is a structure which is a semigroup with identity.
 We write ${\cdot}$ for the semigroup operation, which we assume to be among the function symbols of $L$.
 We work in the setting of Section~\ref{semigroups}.
-So $N$ is a $|M|^+$-saturated elementary extension of $M$ and $\mrX$ is the set of those ${\mr a}\in\U$ such that ${\mr a}\nonfork_M N$.
+That is, the externally definable subsets of $M$ are definable over $N$, and $\mrX$ is the set of those ${\mr a}\in\U$ such that ${\mr a}\nonfork_M N$.
 
 We apply the notions introduced in this chapter to the following setting.
 Let $G=M$.
@@ -1115,7 +1115,7 @@ The following fact is immediate.
   Then $g{\cdot}{\mr a}\in\mrD$ but also $g{\cdot}{\mr a}\in\mrM$ because $\mrM$ is a left ideal.
 
   \ssf2$\IMP$\ssf1. Assume that $\mrD$ is not $G$-syndetic.
-  Then $\{\neg\mrD{\cdot}g:g\in G\}$ is finitely consistent, so $G\cdot{\mr a}\subseteq\neg\mrD$ for some ${\mr a}\in\mrX$.
+  Then $\{\neg\mrD{\cdot}g:g\in G\}$ is finitely consistent, so $G{\cdot}{\mr a}\subseteq\neg\mrD$ for some ${\mr a}\in\mrX$.
   Therefore $\mrX*{\mr a}\subseteq\neg\mrD$.
   But $\mrX*{\mr a}$ contains a type-definable minimal left ideal.
 \end{proof}
@@ -1138,14 +1138,14 @@ The following fact is immediate.
   By Lemma~\ref{lem_syndetic_ideal} there is some ${\mr c}\in\mrD\cap\mrN$.
   Pick any ${\mr b}\in\mrN$.
   As ${\mrM}*{\mr b}\subseteq\mrN$ is a left ideal $\mrM*{\mr b}=\mrN$ by minimality.
-  Then ${\mr c}\equiv_N{\mr a}*{\mr b}$ for some ${\mr a}\in\mrM$.
-  Then $g{\cdot}{\mr c}\equiv_Ng\cdot{\mr a}*{\mr b}\equiv_N{\mr c}$, hence ${\mr c}\in\mrD\cap\mrD{\cdot}g\cap\mrN$.
+  Then ${\mr c}\in{\mr a}*{\mr b}$ for some ${\mr a}\in\mrM$.
+  Then $g{\cdot}{\mr c}\in g\cdot{\mr a}*{\mr b}={\mr a}*{\mr b}$, hence ${\mr c}\in\mrD\cap\mrD{\cdot}g\cap\mrN$.
 
   $\subseteq$.
-  Let $g\in G$ and ${\mr a}\in\mrM$ be such that $g{\cdot}{\mr a}\nequiv_M {\mr a}$.
+  Let $g\in G$ and ${\mr a}\in\mrM$ be such that $g{\cdot}{\mr a}\nequiv_N {\mr a}$.
   By Lemma~\ref{lem_syndetic_ideal}, it suffices to find a $G$-syndetic set $\mrD$ such that $\mrD\cap\mrD{\cdot}g$ is disjoint from $\mrM$.
 
-  As $g{\cdot}{\mr a}\nequiv_M {\mr a}$, there is some $\mrA$ such that ${\mr a}\in\mrA$ and $g{\cdot}{\mr a}\notin\mrA$.
+  As $g{\cdot}{\mr a}\nequiv_N {\mr a}$, there is some $\mrA$ such that ${\mr a}\in\mrA$ and $g{\cdot}{\mr a}\notin\mrA$.
   Let $\mrB=\mrA\smallsetminus\mrA{\cdot}g$.
   Then ${\mr a}\in\mrB$ and $\mrB\cap\mrB{\cdot}g=\varnothing$.
   We claim that $\mrM\subseteq\cup\,\mrB{\cdot}G$.
