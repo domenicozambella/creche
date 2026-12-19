@@ -528,8 +528,8 @@ Moreover, right multiplication by an arbitrary ${\mr b}\in\mrC$, yields the foll
 
 Now we prove the existence of minimal left ideals.
 
-\begin{fact}
-  Then every type definable left ideal, contains a minimal left ideal which is type-definable.
+\begin{fact}\label{fact_mli_exists}
+  Then every type-definable left ideal, contains a minimal left ideal which is type-definable.
 \end{fact}
 
 \begin{proof}
@@ -660,17 +660,17 @@ Hence the set on l.h.s.\@ is contained in the following\smallskip
 which in turn is contained in the set on the r.h.s.
 \end{proof}
  
-\begin{exercise}
-  Let $\M$ be a type-definable minimal left ideal.
-  Let $u\in\M$ be an idempotent.
-  Prove that $u*\U$ is a minimal right ideal.
-\end{exercise}
-
 \begin{exercise}\label{ex_Ellis_group}
   Let $\M$ and $\N$ be type-definable minimal left ideals.
   Let $u\in\M$ and $v\in\N$ be idempotents.
   Prove that $u*\M$ and $v*\N$ are isomorphic groups.
-  Hint: the isomorphism is given by the map $a\mapsto v*a$ with inverse $a\mapsto u*a$ works well if we can assume that $u$ and $v$ are such that $u*v=u$ and $v*u=v$, which we always do.
+  Hint: the isomorphism is given by the map $a\mapsto a*v$ with inverse $a\mapsto a*u$ works well if we can assume that $u$ and $v$ are such that $v*u=u$ and $u*v=v$, which we always do.
+\end{exercise}
+
+\begin{exercise}
+  Let $\M$ be a type-definable minimal left ideal.
+  Let $u\in\M$ be an idempotent.
+  Prove that $u*\U$ is a minimal right ideal.
 \end{exercise}
 
 \begin{exercise}
@@ -682,18 +682,18 @@ Prove that
 
 \begin{exercise}\label{ex_standard_idempotents}
   Let $\M$ be a type-definable minimal left ideal.
-  Prove that if $\M\cap M$ contains an idempotent $u$ then $u*\M$ is finite.
+  Prove that if $\M\cap M$ contains an idempotent $u$ then $u*\M$ is contained in $M$ and therefore finite.
 \end{exercise}
 
 \begin{exercise}
-  Let $M$ be a semigroup $M$ with the property that $M\cdot a$ is infinite for every $a\in M$.
+  Let $M$ be a semigroup and assume that $M\cdot a$ is infinite for every $a\in M$.
   Prove that for every finite coloring of $M$ 
   there is a sequence $\bar a=\langle a_i:i<\omega\rangle$ with an infinite range such that $\fp\,\bar a$ is monochromatic.
   Hint: it follows easily from Exercise~\ref{ex_standard_idempotents} that if all idempotents of $\M$ are in $M$ the $\M$ is finite.
 \end{exercise}
 
 \begin{exercise}
-  Let $M$ be a semigroup $M$ with the property that $a\cdot M$ is infinite for every $a\in M$.
+  Let $M$ be a semigroup and assume that $a\cdot M$ is infinite for every $a\in M$.
   Prove that for every finite coloring of $M$ 
   there is a sequence $\bar a=\langle a_i:i<\omega\rangle$ with an infinite range such that $\fp\,\bar a$ is monochromatic.
   Hint: follows from Exercise~\ref{ex_standard_idempotents}.
