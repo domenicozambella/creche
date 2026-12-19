@@ -1065,96 +1065,30 @@ This is well defined and commutes with Boolean connectives because $\BDelta$ is 
 \def\medrel#1{\parbox[t]{5ex}{$\displaystyle\hfil #1$}}
 \def\ceq#1#2#3{\parbox[t]{15ex}{$\displaystyle #1$}\medrel{#2}{$\displaystyle #3$}}
 
-\begin{comment}
 In this section $M$ is a structure which is a semigroup with identity.
 We write ${\cdot}$ for the semigroup operation, which we assume to be among the function symbols of $L$.
-As always, the monster model $\U$ is a large saturated extension of $M$.
-As in Sections~\ref{semigroups} and those that follows, we assume that $L$ contains symbols for all subsets of $M^n$ for any $n<\omega$, this makes $\nonfork_M$ stationary.
-We use the notation of Section~\ref{semigroups}.
-
-We apply the notions introduced in this chapter to the following setting: $\mrX=\U$ and $\Gamma$ contains the sets that are definable over $M$.
-Also, $G=M$ acts on $\Gamma$ by $\mrD{\cdot}g=\{{\mr a}\in\U\ :\ g\cdot{\mr a}\in\mrD\}$ which is clearly in $\Gamma$.
-Finally, $\pi=\{\mrX\}$.
-
-We identify ultrafilters of $\Gamma$ and complete types over $M$.
-Then $S_\pi(\Gamma)$ is the space of complete types over $M$.
-We identify every type with the set of its realizations in $\mrX$.
-Then $S_\pi(\Gamma)$ is the set of orbits $({\mr a})_M$ for ${\mr a}\in\mrX$.
-% For $\mrD\in\Gamma$ we write \emph{$[\mrD]$\/} for the clopen set $\{p\in S_\pi(\Gamma):\mrD\in p\}$.
-
-
-Recall from Section~\ref{dual_perspective} that $G$ acts on the left on $S_\pi(\Gamma)$ by $g{\cdot}p=\{\mrD
-:\mrD{\cdot}g\in p\}$.
-
-For $g\in M$ we have $(g)_M=\{g\}$, so we identify $M$ with a dense subset of $S_\pi(\Gamma)$.
-
-We apply the results of Section~\ref{Ellis_group} with $\U=\mrX$ in place of the idempotent set $\mrC$.
-As in that section, we confuse the elements of $\mrX$ with their orbits.
-\end{comment}
-
-In this section $G$ is a structure which is a semigroup with identity.
-We write ${\cdot}$ for the semigroup operation, which we assume to be among the function symbols of $L$.
-We fix a $|G|^+$-saturated structure $M$ such that $G\preceq M$.
-As always, the monster model $\U$ is a large saturated extension of $M$.
-We do not assume that $L$ contains symbols for all subsets of $G^n$.
+We work in the setting of Section~\ref{semigroups}.
+So $N$ is a $|M|^+$-saturated elementary extension of $M$ and $\mrX$ is the set of those ${\mr a}\in\U$ such that ${\mr a}\nonfork_M N$.
 
 We apply the notions introduced in this chapter to the following setting.
-Let $\mrX$ be the set of those ${\mr a}\in\U$ such that ${\mr a}\nonfork_G M$.
-Note that $\mrX$ is type-definable over $M$.
-Let $\Gamma$ contain the sets $\phi(\mrX)$ where $\phi({\mr x})\in L(M)$.
+Let $G=M$.
+Let $\Gamma$ contain the sets $\phi(\mrX)$ where $\phi({\mr x})\in L(N)$.
 It is easy to verify that $g{\cdot}\mrX\subseteq\mrX$ for every $g\in G$.
 Then $G$ acts on $\Gamma$ by $\mrD{\cdot}g=\{{\mr a}\in\mrX\ :\ g{\cdot}{\mr a}\in\mrD\}$.
 Finally, $\pi=\{\mrX\}$.
 
-If $\mrD\in\Gamma$ is nonempty then $\mrD\cap G$ is nonempty, because every element of $\mrX$ is finitely satisfiable in $G$.
-Every externally definable subset of $G$ has the form $\varphi(G,{\mr b})$ for some ${\mr b}\in\U$, and by saturation we can replace ${\mr b}$ with some element of $M$.
-Therefore the map $\mrD\mapsto\mrD\cap G$ is an isomorphism between $\Gamma$ and the Boolean algebra of the externally definable subsets of $G$.
+If $\mrD\in\Gamma$ is nonempty then $\mrD\cap M$ is nonempty, because every element of $\mrX$ is finitely satisfiable in $M$.
+Every externally definable subset of $M$ has the form $\varphi(M,{\mr b})$ for some ${\mr b}\in\U$, and by saturation we can replace ${\mr b}$ with some element of $N$.
+Therefore the map $\mrD\mapsto\mrD\cap M$ is an isomorphism between $\Gamma$ and the Boolean algebra of the externally definable subsets of $M$.
 This isomorphism commutes with the action of $G$.
-When $L$ contains symbols for all subsets of $G^n$, every subset of $G$ is definable, so $\Gamma$ is isomorphic to the power set of $G$.
+When $L$ contains symbols for all subsets of $M^n$, every subset of $M$ is definable, so $\Gamma$ is isomorphic to the power set of $M$.
 
-We identify ultrafilters of $\Gamma$ and complete types over $M$ that are finitely satisfiable in $G$.
+We identify ultrafilters of $\Gamma$ and complete types over $N$ that are finitely satisfiable in $M$.
 We identify every type with the set of its realizations in $\mrX$.
-Then $S_\pi(\Gamma)$ is the set of orbits $({\mr a})_M$ for ${\mr a}\in\mrX$.
+Then $S_\pi(\Gamma)$ is the set of orbits $({\mr a})_N$ for ${\mr a}\in\mrX$.
 
 Recall from Section~\ref{dual_perspective} that $G$ acts on the left on $S_\pi(\Gamma)$ by $g{\cdot}p=\{\mrD:\mrD{\cdot}g\in p\}$.
-For $g\in G$ we have $(g)_M=\{g\}$, so we identify $G$ with a subset of $S_\pi(\Gamma)$, which is dense by the observation above.
-
-For $\mrA,\mrB\subseteq\mrX$ we define\smallskip
-
-\ceq{\hfill\mrA*\mrB}{=}{\Big\{{\mr a}{\cdot}{\mr b}\ :\ {\mr a}\in\mrA,\ {\mr b}\in\mrB\textrm{ and }\ {\mr a}\nonfork_G M,{\mr b}\Big\}}\smallskip
-
-This is the definition of Section~\ref{semigroups} with ${\mr a}\nonfork_G M,{\mr b}$ in place of ${\mr a}\nonfork_M{\mr b}$.
-The following two propositions replace stationarity and show that $\mrX$ is idempotent.
-
-\begin{proposition}\label{prop_ext_stationary}
-  Let ${\mr b}\in\U$ and let ${\mr a_1}\equiv_M{\mr a_2}$ be such that ${\mr a_i}\nonfork_G M,{\mr b}$.
-  Then ${\mr a_1}\equiv_{M,{\mr b}}{\mr a_2}$.
-\end{proposition}
-
-\begin{proof}
-  Let $\varphi({\mr x}\,;{\mr z})\in L(M)$ and let $C\subseteq M$ be a finite set that contains its parameters.
-  As $M$ is $|G|^+$-saturated, there is some ${\mr b'}\in M$ such that ${\mr b'}\equiv_{G,C}{\mr b}$.
-  Then $\varphi(G\,;{\mr b})=\varphi(G\,;{\mr b'})$.
-  So no element of $G$ satisfies $\neg\big[\varphi({\mr x}\,;{\mr b})\iff\varphi({\mr x}\,;{\mr b'})\big]$, which is a formula over $M,{\mr b}$.
-  As ${\mr a_i}\nonfork_G M,{\mr b}$, we obtain $\varphi({\mr a_i}\,;{\mr b})\iff\varphi({\mr a_i}\,;{\mr b'})$.
-  Finally, $\varphi({\mr a_1}\,;{\mr b'})\iff\varphi({\mr a_2}\,;{\mr b'})$ because ${\mr a_1}\equiv_M{\mr a_2}$ and ${\mr b'}\in M$.
-\end{proof}
-
-\begin{proposition}\label{prop_ext_idempotent}
-  If ${\mr a},{\mr b}\in\mrX$ and ${\mr a}\nonfork_G M,{\mr b}$ then ${\mr a}{\cdot}{\mr b}\in\mrX$.
-\end{proposition}
-
-\begin{proof}
-  Let $\varphi({\mr x})\in L(M)$ be such that $\varphi({\mr a}{\cdot}{\mr b})$.
-  As $\varphi({\mr x}{\cdot}{\mr b})$ is a formula over $M,{\mr b}$ satisfied by ${\mr a}$, we have $\varphi(g{\cdot}{\mr b})$ for some $g\in G$.
-  As $\varphi(g{\cdot}{\mr x})$ is a formula over $M$ satisfied by ${\mr b}\in\mrX$, we have $\varphi(g{\cdot}h)$ for some $h\in G$.
-  As $g{\cdot}h\in G$, this proves that ${\mr a}{\cdot}{\mr b}\nonfork_G M$.
-\end{proof}
-
-The results of Sections~\ref{semigroups} and~\ref{Ellis_group} hold, with the same proofs, for $M$-invariant subsets of $\mrX$.
-Proposition~\ref{prop_ext_stationary} is used in place of stationarity.
-In the proof of Proposition~\ref{prop_typedef_Ab}, the type in Remark~\ref{rem_heir_type} is replaced by $\{\neg\varphi({\mr x}\,;{\mr z})\ :\ \varphi({\mr x}\,;{\mr z})\in L(M),\ \varphi(G\,;{\mr b})=\varnothing\}\cup\tp({\mr b}/M)$.
-In the proof of Proposition~\ref{prop_semi_associative}, extension and transitivity are applied over $G$ with $M,{\mr b},{\mr c}$ in place of ${\mr b},{\mr c}$.
+For $g\in G$ we have $(g)_N=\{g\}$, so we identify $G$ with a subset of $S_\pi(\Gamma)$, which is dense by the observation above.
 Note that $g{\cdot}{\mr a}\in g*{\mr a}$ for every $g\in G$ and ${\mr a}\in\mrX$, so the action of $G$ on $S_\pi(\Gamma)$ is left multiplication.
 
 We apply the results of Section~\ref{Ellis_group} with $\mrX$ in place of the idempotent set $\mrC$.
@@ -1190,7 +1124,7 @@ The following fact is immediate.
   Let $\mrM$ be a type-definable minimal left ideal.
   Then\smallskip
 
-  \ceq{\hfill G^1}{=}{\big\{g\in G\ :\ g{\cdot}{\mr a}\equiv_M{\mr a}\textrm{ for every }{\mr a}\in\mrM\big\}}
+  \ceq{\hfill G^1}{=}{\big\{g\in G\ :\ g{\cdot}{\mr a}\equiv_N{\mr a}\textrm{ for every }{\mr a}\in\mrM\big\}}
 
 \end{theorem}
 
@@ -1204,8 +1138,8 @@ The following fact is immediate.
   By Lemma~\ref{lem_syndetic_ideal} there is some ${\mr c}\in\mrD\cap\mrN$.
   Pick any ${\mr b}\in\mrN$.
   As ${\mrM}*{\mr b}\subseteq\mrN$ is a left ideal $\mrM*{\mr b}=\mrN$ by minimality.
-  Then ${\mr c}\equiv_M{\mr a}*{\mr b}$ for some ${\mr a}\in\mrM$.
-  Then $g{\cdot}{\mr c}\equiv_Mg\cdot{\mr a}*{\mr b}\equiv_M{\mr c}$, hence ${\mr c}\in\mrD\cap\mrD{\cdot}g\cap\mrN$.
+  Then ${\mr c}\equiv_N{\mr a}*{\mr b}$ for some ${\mr a}\in\mrM$.
+  Then $g{\cdot}{\mr c}\equiv_Ng\cdot{\mr a}*{\mr b}\equiv_N{\mr c}$, hence ${\mr c}\in\mrD\cap\mrD{\cdot}g\cap\mrN$.
 
   $\subseteq$.
   Let $g\in G$ and ${\mr a}\in\mrM$ be such that $g{\cdot}{\mr a}\nequiv_M {\mr a}$.
@@ -1229,32 +1163,32 @@ The following fact is immediate.
 
 \begin{example}\label{ex_ellis_presburger}
   Let $T$ be Presburger arithmetic, as in Example~\ref{ex_G1_presburger}.
-  Let $G\models T$ and let $M$ and $\mrX$ be as in the setting of this section.
-  For $g\in G$, we write $\rho(g)\in\widehat{\ZZ}$ for the sequence of the residues of $g$ modulo $n$, for $n>1$.
+  Let $M\models T$ and let $N$ and $\mrX$ be as in the setting of this section.
+  For $g\in M$, we write $\rho(g)\in\widehat{\ZZ}$ for the sequence of the residues of $g$ modulo $n$, for $n>1$.
   We use the same notation for elements of $\U$.
 
-  Let $\mrI$ be the set of those ${\mr a}\in\mrX$ such that $G<{\mr a}$.
-  This set is type-definable over $M$, and it is nonempty because $G$ has no maximum.
-  Let ${\mr a}\in\mrI$ and $c\in M$.
-  If $G<c$ then ${\mr a}<c$, because no element of $G$ satisfies $c\le{\mr x}$.
-  Otherwise $c\le g$ for some $g\in G$, and then $c<{\mr a}$.
+  Let $\mrI$ be the set of those ${\mr a}\in\mrX$ such that $M<{\mr a}$.
+  This set is type-definable over $N$, and it is nonempty because $M$ has no maximum.
+  Let ${\mr a}\in\mrI$ and $c\in N$.
+  If $M<c$ then ${\mr a}<c$, because no element of $M$ satisfies $c\le{\mr x}$.
+  Otherwise $c\le g$ for some $g\in M$, and then $c<{\mr a}$.
   The same holds with $k{\mr a}$ in place of ${\mr a}$, for every $k>0$.
-  By elimination of quantifiers, the type of ${\mr a}\in\mrI$ over $M$ is determined by these inequalities and by $\rho({\mr a})$.
-  Therefore, for ${\mr a},{\mr b}\in\mrI$, we have ${\mr a}\equiv_M{\mr b}$ if and only if $\rho({\mr a})=\rho({\mr b})$.
+  By elimination of quantifiers, the type of ${\mr a}\in\mrI$ over $N$ is determined by these inequalities and by $\rho({\mr a})$.
+  Therefore, for ${\mr a},{\mr b}\in\mrI$, we have ${\mr a}\equiv_N{\mr b}$ if and only if $\rho({\mr a})=\rho({\mr b})$.
   Every element of $\widehat{\ZZ}$ is $\rho({\mr a})$ for some ${\mr a}\in\mrI$.
-  In fact, every set of the form $(g,c)\cap(i+d_n(M))$, with $g\in G$, $c\in M$, and $G<c$, contains elements of $G$.
+  In fact, every set of the form $(g,c)\cap(i+d_n(N))$, with $g\in M$, $c\in N$, and $M<c$, contains elements of $M$.
 
-  Let ${\mr c}\in\mrX$ and ${\mr a}\in\mrI$ be such that ${\mr a}\nonfork_G M,{\mr c}$.
-  Then ${\mr a}+{\mr c}\in\mrX$ by Proposition~\ref{prop_ext_idempotent}, and $G<{\mr a}+{\mr c}$.
+  Let ${\mr c}\in\mrX$ and ${\mr a}\in\mrI$ be such that ${\mr a}\nonfork_M N,{\mr c}$.
+  Then ${\mr a}+{\mr c}\in\mrX$ by Proposition~\ref{prop_ext_idempotent}, and $M<{\mr a}+{\mr c}$.
   Moreover $\rho({\mr a}+{\mr c})=\rho({\mr a})+\rho({\mr c})$.
-  By extension (Lemma~\ref{lem_coheir_independence}), for every ${\mr a}\in\mrI$ there is ${\mr a'}\equiv_M{\mr a}$ such that ${\mr a'}\nonfork_G M,{\mr c}$.
+  By extension (Lemma~\ref{lem_coheir_independence}), for every ${\mr a}\in\mrI$ there is ${\mr a'}\equiv_N{\mr a}$ such that ${\mr a'}\nonfork_M N,{\mr c}$.
   As $\rho({\mr a})$ is arbitrary, $\mrI*{\mr c}=\mrI$ for every ${\mr c}\in\mrX$.
   Similarly, $\mrX*{\mr b}=\mrI$ for every ${\mr b}\in\mrI$, so $\mrI$ is a minimal left ideal by Fact~\ref{fact_mli}.
   It is the only minimal left ideal, because $\mrI=\mrI*{\mr c}\subseteq\mrN$ for every left ideal $\mrN$ and every ${\mr c}\in\mrN$.
   Note that $\rho$ is an isomorphism between $\mrI$, with the operation $*$ on orbits, and $\widehat{\ZZ}$.
-  So $\mrI$ is a group and the Ellis group is $\widehat{\ZZ}$, independently of $G$.
+  So $\mrI$ is a group and the Ellis group is $\widehat{\ZZ}$, independently of $M$.
 
-  For $g\in G$ and ${\mr a}\in\mrI$, we have $g{\cdot}{\mr a}\equiv_M{\mr a}$ if and only if $\rho(g)=0$, that is, $g\in d_n(G)$ for every $n>1$.
+  For $g\in G$ and ${\mr a}\in\mrI$, we have $g{\cdot}{\mr a}\equiv_N{\mr a}$ if and only if $\rho(g)=0$, that is, $g\in d_n(G)$ for every $n>1$.
   By Theorem~\ref{thm_G1_ellis} we obtain\smallskip
 
   \ceq{\hfill G^1}{=}{\bigcap_{n>1}d_n(G).}\smallskip
@@ -1262,6 +1196,43 @@ The following fact is immediate.
   When $G=\NN$, this gives $G^1=\{0\}$.
   When $G$ is $\omega$-saturated, $G^1$ is nontrivial and it is the same group obtained in Example~\ref{ex_G1_presburger}.
 \end{example}
+
+% \begin{example}\label{ex_ellis_stable}
+%   Let $T$ be stable, let $G\models T$ be a group, and let $M$ and $\mrX$ be as in the setting of this section.
+%   We claim that\smallskip
+
+%   \ceq{\hfill G^1}{=}{\bigcap\big\{H\ :\ H\le G\textrm{ is definable and of finite index}\big\},}\smallskip
+
+%   where definable means definable with parameters in $G$.
+
+%   As $T$ is stable, every type over $G$ is definable.
+%   Then every externally definable subset of $G$ is definable, and $\Gamma$ is isomorphic to the Boolean algebra of the definable subsets of $G$.
+%   As this isomorphism commutes with the action of $G$, a set $\mrD\in\Gamma$ is $G$-syndetic if and only if finitely many left translates of $\mrD\cap G$ cover $G$.
+%   In the terminology of stable groups, this means that $\mrD\cap G$ is \textit{generic.}
+
+%   $\subseteq$.
+%   This inclusion does not require stability.
+%   Let $H\le G$ be definable and of finite index, and let $g\in G\sm H$.
+%   Let $\mrD\in\Gamma$ be such that $\mrD\cap G=H$.
+%   Then $\mrD$ is $G$-syndetic, because $H$ has finite index.
+%   As $g\notin H$, the cosets $H$ and $g^{-1}H$ are disjoint, so $(\mrD\cap\mrD{\cdot}g)\cap G=H\cap g^{-1}H=\varnothing$.
+%   Then $\mrD\cap\mrD{\cdot}g=\varnothing$, and $g\notin G^1$ by Proposition~\ref{prop_StabQ}.
+
+%   $\supseteq$.
+%   We say that $p\in S_\pi(\Gamma)$ is generic if all the sets in $p$ are $G$-syndetic.
+%   We use two facts from the theory of stable groups, see~\cite{Pillay}*{Chapter~1}.
+%   First, every $G$-syndetic set belongs to some generic type.
+%   Second, $g{\cdot}p=p$ for every generic type $p$ and every $g$ in the r.h.s.\@ of the claim.
+%   Now, let $g$ be in the r.h.s.\@ and let $\mrD$ be $G$-syndetic.
+%   Let $p$ be a generic type that contains $\mrD$.
+%   As $g{\cdot}p=p$, we have $\mrD\in g{\cdot}p$, that is, $\mrD{\cdot}g\in p$.
+%   Then $\mrD\cap\mrD{\cdot}g\in p$, hence $\mrD\cap\mrD{\cdot}g$ is $G$-syndetic.
+%   So $g\in G^1$ by Proposition~\ref{prop_StabQ}.
+
+%   For instance, let $G\equiv(\ZZ,+)$.
+%   Every definable subgroup of finite index contains $nG$ for some $n>0$, therefore $G^1=\bigcap_{n>0}nG$.
+%   This is $\{0\}$ when $G=\ZZ$, and it is nontrivial when $G$ is $\omega$-saturated, as in Example~\ref{ex_ellis_presburger}.
+% \end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
