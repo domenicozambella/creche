@@ -355,6 +355,9 @@ The following proposition, helps to clarify next definition.
 
 Note that stationarity is the dual version of non-splitting (see Lemma~
 \ref{lem_coheir_independence}).
+Indeed, symmetry of the coheir-heir relation (over a given model $M$) implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
+The converse is not true as the example in the remark above easily shows.
+Symmetry over any model $M$ is an assumption which in Chapter~\ref{stability} we will see is equivalent to stability (a property that isolates a very important class of theories).
 
 Stationarity is deeply connected with definability as illustrated by the following proposition.
 This phenomenon will receive the due attention in Section~\ref{stable_theories}.
@@ -408,33 +411,31 @@ By Dedekind completeness, the trace on $M$ of any interval of $\U$ coincides wit
 Therefore $\nonfork_M$ is stationary.
 \end{remark}
 
-Note that symmetry of the coheir-heir relation (over a given model $M$) implies stationarity, see Exercise~\ref{ex_symmetry_stationarity}.
-The converse is not true as the example in the remark above easily shows.
-Symmetry over any model $M$ is an assumption which in Chapter~\ref{stability} we will see is equivalent to stability (a property that isolates a very important class of theories).
-
 We say that a set $D\subseteq M^{\mr x}$ is \emph{externally definable\/} if $D=\phi(M^{\mr x})$ for some $\phi({\mr x})\in L(\U)$.
 This notion is studied further in Section~\ref{externally}.
 As Proposition~\ref{prop_stationarity} suggests, one way to enforce the stationarity of $\nonfork_M$ over a given model $M$ is to work in a language $L$ where all externally definable subsets of $M^n$ for any $n<\omega$ are definable over $M$.
 When this option is not available we resort to using external parameters.
 
 \begin{proposition}\label{prop_ext_stationary}
-  Let $N$ be such that for every externally definable $D\subseteq M^{\mr x}$ there is a formula $\psi({\mr x})$ such that $D=\psi(M^{\mr x})$.
-  Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_N{\mr a_2}$ be such that ${\mr a_i}\nonfork_M N,{\gr b}$.
-  Then ${\mr a_1}\equiv_{N,{\gr b}}{\mr a_2}$.
+  Let $B$ be any set.
+  Assume that or every externally definable $D\subseteq M^{\mr x}$ there is a formula $\psi({\mr x})\in L(B)$ such that $D=\psi(M^{\mr x})$.
+  Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_N{\mr a_2}$ be such that ${\mr a_i}\nonfork_B,{\gr b}$.
+  Then ${\mr a_1}\equiv_{B,{\gr b}}{\mr a_2}$.
 \end{proposition}
 
 \begin{proof}
-  Let $\phi({\mr x}\,;{\gr z})\in L(N)$.
-  Let $\psi({\mr x})\in L(N)$ be such that $\phi(M^{\mr x}\,;{\gr b})=\psi(M^{\mr x})$.
-  So no element of $M$ satisfies $\phi({\mr x}\,;{\gr b})\niff\psi({\mr x})$, which is a formula over $N,{\gr b}$.
-  As ${\mr a_i}\nonfork_M N,{\gr b}$, we obtain $\phi({\mr a_i}\,;{\gr b})\iff\psi({\mr a_i})$.
-  Finally, $\psi({\mr a_1})\iff\psi({\mr a_2})$ because ${\mr a_1}\equiv_N{\mr a_2}$.
+  Let $\phi({\mr x}\,;{\gr z})\in L(B)$.
+  Let $\psi({\mr x})\in L(B)$ be such that $\phi(M^{\mr x}\,;{\gr b})=\psi(M^{\mr x})$.
+  Therefore all elements of $M^{\mr x}$ satisfy $\phi({\mr x}\,;{\gr b})\iff\psi({\mr x})$, which is a formula over $B,{\gr b}$.
+  As ${\mr a_i}\nonfork_M B,{\gr b}$, we obtain $\phi({\mr a_i}\,;{\gr b})\iff\psi({\mr a_i})$.
+  Finally, from ${\mr a_1}\equiv_B{\mr a_2}$ we obtain $\psi({\mr a_1})\iff\psi({\mr a_2})$ so the proposition follows.
 \end{proof}
 
-Note that every $|M|^+$-saturated model containing $M$ satisfies the assumption of the proposition.
+Note that if $N$ is any $|M|^+$-saturated model containing $M$, then $B=N$ satisfies the assumption of the proposition.
+Therefore the proposition often applied with a model $N$ for $B$. 
 Let \emph{$\mrX$} be the set of those ${\mr a}\in\U^{\mr x}$ such that ${\mr a}\nonfork_M N$, which is type-definable over $N$.
 The above proposition shows that, when stationarity is not available, we can obtain a similar property by  working inside $\mrX$ and replacing $\nonfork_M$ with $(\nonfork_MN)$.
-Clearly, if the externally definable subsets are definable, we can take $N=M$ so $\mrX$ and $(\nonfork_MN)$ reduce to $\U$ and $\nonfork_M$.
+Clearly, when all externally definable subsets of $M$ are definable over $M$, we can take $N=M$ so $\mrX$ and $(\nonfork_MN)$ reduce to $\U$ and $\nonfork_M$.
 
 % \begin{remark}
 %   The converse of Proposition~\ref{prop_symmetry_stationarity} does not hold.
