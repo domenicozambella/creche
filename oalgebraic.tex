@@ -8,7 +8,7 @@ Work in progress
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Ordered divisible abelian groups}
+\section{Ordered divisible abelian groups}\label{odag}
 
 \def\medrel#1{\parbox{5ex}{\hfil$\displaystyle #1$}}
 \def\ceq#1#2#3{\parbox{20ex}{$\displaystyle #1$}\medrel{#2}$\displaystyle  #3$}
@@ -223,11 +223,11 @@ T.b.c.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Real closed fields}
+\section{Real closed fields}\label{rcf}
 
 We work in the language of ordered rings $L=\{0,\,1,-,+,\,\cdot,\,<\}$.
 %
-The theory of \emph{ordered integral domains,} $T_{\rm oid}$ contains $T_{\rm oid}\cup T_{\rm oag}$ and the axioms
+The theory of \emph{ordered integral domains,} $T_{\rm oid}$ contains $T_{\rm id}\cup T_{\rm oag}$ and the axioms
 
 \begin{itemize}
   \item[1.]  $0<1$
@@ -241,11 +241,25 @@ Note that, by the linearity of the order, the types $\attp(b/A)$ and $\atpmtp(b/
 
 The type $p(x)$ is \emph{equationally trivial\/} if $p_{=}(x)$ is trivial, as defined in Notation~\ref{notation1}. 
 In this case $\proves p(x)\iff p_<(x)$.
-If $\attp({\mr b}/A)$ equationally trivial, we say that ${\rm b}$ is \emph{transcendental\/} over $A$.
+If $\attp({\mr b}/A)$ is equationally trivial, we say that ${\mr b}$ is \emph{transcendental\/} over $A$.
 %
 Otherwise we say that it is \emph{algebraic\/} over $A$.
 
-\begin{proposition}\label{prop_di_tipi princ_comp}
+\begin{fact}\label{fact_oid_finite_orders}
+  Let $K$ be an ordered field and let $F$ be a field extension of $K$ of degree $n$.
+  %
+  Then there are at most $n$ orders on $F$ that extend the order of $K$.
+\end{fact}
+
+This is a standard consequence of the existence and uniqueness of real closures (Artin--Schreier).
+%
+Let $R$ be a real closure of $K$.
+%
+Every order $<$ on $F$ that extends that of $K$ yields an order preserving embedding $\sigma:F\to R$ over $K$, and $<$ is the pullback of the order of $R$ by $\sigma$.
+%
+If $F=K[{\mr x}]/(a({\mr x}))$, the embedding $\sigma$ is determined by $\sigma({\mr x})$, which is one of the at most $n$ roots of $a({\mr x})$ in $R$.
+
+\begin{proposition}\label{prop_oid_tipi_princ_comp}
   Let $A\subseteq M\models T_{\rm oid}$.
   %
   For ${\mr b}\in M$ let $p({\mr x})=\attp({\mr b}/A)$.
@@ -253,26 +267,64 @@ Otherwise we say that it is \emph{algebraic\/} over $A$.
   Then one of the following holds 
   \begin{itemize}
   \item[1.] ${\mr b}$ is transcendental over $A$;
-  \item[2.] $M\models\phi({\mr b})$ for some $\phi({\mr x})\in L_{\rm at}(A)$ such that $\ \proves\phi({\mr x})\imp p({\mr x})$.
+  \item[2.] $\proves\phi({\mr x})\imp p({\mr x})$ for a conjunction $\phi({\mr x})$ of formulas in $p({\mr x})$.
   \end{itemize}
 \end{proposition}
 
+In contrast to Proposition~\ref{prop_di_tipi_princ_comp}, a single atomic formula does not suffice.
+%
+For instance, let $A=\emptyset$ and ${\mr b}=\sqrt2\in\RR$.
+%
+Every polynomial with integer coefficients that vanishes at $\sqrt2$ also vanishes at $-\sqrt2$.
+%
+Hence no equation implies $0<{\mr x}$.
+%
+On the other hand, an inequality that holds at $\sqrt2$ holds on an interval around $\sqrt2$, hence it does not imply ${\mr x^2}=2$.
+
 \begin{proof}
-  Negate \ssf1 and let $\phi({\mr x})\in\atL(A)$ be as in the proof of Proposition~\ref{prop_di_tipi_princ_comp}.
-  Then $\ \proves\phi({\mr x})\imp p_{=}({\mr x})$.
+  Negate \ssf1.
   %
-  Let ${\mr a},{\mr c}\in\<A\>_M$ be such that ${\mr a}<{\mr b}<{\mr c}$ is the unique element in $\<A\>_M$ satisfying ${\mr a}<{\mr x}<{\mr c}$ and $\phi({\mr x})$.
-  We prove that for every polynomial $t({\mr x})$ with parameters in $\<A\>_M$ such that $\proves\ \phi({\mr x})\imp t({\mr x})\neq0$ one of the following holds
-  \begin{itemize}
-  \item[a.] $\proves\   {\mr a}<{\mr x}<{\mr c}\ \wedge\ \phi({\mr x})\imp t({\mr x})>0$;
-  \item[b.] $\proves\   {\mr a}<{\mr x}<{\mr c}\ \wedge\ \phi({\mr x})\imp t({\mr x})<0$.
-  \end{itemize}
-  
-  Suppose not for a contradiction. 
+  Let $K$ be the field of fractions of $\<A\>_M$, ordered by $u/v>0$ if $u\,v>0$.
   %
-  Then there are two models $\<A\>_M\subseteq N_i\models T_{\rm oid}$, some ${\mr b_i}\in N_i$ such that $N_i\models{\mr a}<{\mr b_i}<{\mr c}$
-  \begin{itemize}
-  \item[a$'$.] $N_1\models \phi({\mr b_1})$ \ and \ $N_1\models t({\mr b_1}) > 0$;
-  \item[b$'$.] $N_2\models \phi({\mr b_2})$ \ and \ $N_2\models t({\mr b_2}) < 0$.
-  \end{itemize}
+  Let $a({\mr x})$ be a nonzero polynomial with coefficients in $\<A\>_M$ such that $a({\mr b})=0$ and of minimal degree $n$.
+  %
+  Then $a({\mr x})$ is irreducible in $K[{\mr x}]$, otherwise, clearing denominators, one of its factors would yield a polynomial of smaller degree that vanishes at ${\mr b}$.
+  %
+  Therefore $F=K[{\mr x}]/(a({\mr x}))$ is a field extension of $K$ of degree $n$.
+
+  Let ${\mr c}\in N$ be such that $N\models a({\mr c})=0$.
+  %
+  As $a({\mr x})$ is irreducible, the map $t({\mr x})\mapsto t({\mr c})$ induces an embedding over $K$ of $F$ into the field of fractions of $N$.
+  %
+  We write $<_{\mr c}$ for the pullback by this embedding of the order of the field of fractions of $N$.
+  %
+  This is an order on $F$ that extends the order of $K$.
+  %
+  For every polynomial $t({\mr x})$ with coefficients in $\<A\>_M$ we have 
+
+  \ceq{\hfill N\models t({\mr c})<0}{\iff}{t({\mr x})+(a({\mr x}))\,<_{\mr c}\,0,}
+
+  and similarly for $=$ and $>$.
+  %
+  Every formula in $L_{\rm at}(A)$ is equivalent to one of the form $t({\mr x})=0$ or $t({\mr x})<0$.
+  %
+  Therefore $\attp({\mr c}/A)$ is determined by $<_{\mr c}$.
+
+  By Fact~\ref{fact_oid_finite_orders}, there are finitely many types $\attp({\mr c}/A)$, where ${\mr c}$ ranges over the solutions of $a({\mr x})=0$ in all models.
+  %
+  Let these be $q_1({\mr x}),\dots,q_k({\mr x})$, where $q_1({\mr x})=p({\mr x})$.
+  %
+  For every $i=2,\dots,k$ there is a polynomial $t_i({\mr x})$ whose sign at the solutions of $q_i({\mr x})$ is different from its sign at ${\mr b}$.
+  %
+  Let $\psi_i({\mr x})$ be the formula among $t_i({\mr x})=0$, $t_i({\mr x})<0$ and $0<t_i({\mr x})$ that belongs to $p({\mr x})$.
+  %
+  Then $\neg\psi_i({\mr x})\in q_i({\mr x})$.
+  %
+  Let $\phi({\mr x})$ be the conjunction of $a({\mr x})=0$ and the formulas $\psi_i({\mr x})$, for $i=2,\dots,k$.
+  %
+  Clearly $M\models\phi({\mr b})$.
+  %
+  If $N\models\phi({\mr c})$, then $\attp({\mr c}/A)$ is one of the types $q_i({\mr x})$, and it is not $q_i({\mr x})$ for any $i\ge2$.
+  %
+  Therefore $\attp({\mr c}/A)=p({\mr x})$, that is, $\proves\phi({\mr x})\imp p({\mr x})$.
 \end{proof}
