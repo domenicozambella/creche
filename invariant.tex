@@ -418,8 +418,8 @@ When this option is not available we resort to using external parameters.
 
 \begin{proposition}\label{prop_ext_stationary}
   Let $B$ be any set.
-  Assume that or every externally definable $D\subseteq M^{\mr x}$ there is a formula $\psi({\mr x})\in L(B)$ such that $D=\psi(M^{\mr x})$.
-  Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_N{\mr a_2}$ be such that ${\mr a_i}\nonfork_B,{\gr b}$.
+  Assume that for every externally definable $D\subseteq M^{\mr x}$ there is a formula $\psi({\mr x})\in L(B)$ such that $D=\psi(M^{\mr x})$.
+  Let ${\gr b}\in\U^{\gr z}$ and let ${\mr a_1}\equiv_B{\mr a_2}$ be such that ${\mr a_i}\nonfork_M B,{\gr b}$.
   Then ${\mr a_1}\equiv_{B,{\gr b}}{\mr a_2}$.
 \end{proposition}
 
@@ -436,65 +436,7 @@ Therefore the proposition often applied with a model $N$ for $B$.
 Let \emph{$\mrX$} be the set of those ${\mr a}\in\U^{\mr x}$ such that ${\mr a}\nonfork_M N$, which is type-definable over $N$.
 The above proposition shows that, when stationarity is not available, we can obtain a similar property by  working inside $\mrX$ and replacing $\nonfork_M$ with $(\nonfork_MN)$.
 Clearly, when all externally definable subsets of $M$ are definable over $M$, we can take $N=M$ so $\mrX$ and $(\nonfork_MN)$ reduce to $\U$ and $\nonfork_M$.
-
-% \begin{remark}
-%   The converse of Proposition~\ref{prop_symmetry_stationarity} does not hold.
-%   Let $T=T_{\rm dlo}$ and let $M\subseteq\U$ have the order type of $\RR$.
-%   Let ${\mr a},{\gr b}\in\U$ be such that $M<{\mr a}<{\gr b}$.
-%   By quantifier elimination and Dedekind completeness, $\phi(M^{\mr x};{\gr b})$ is definable over $M$ for every $\phi({\mr x}\,;{\gr z})\in L(M)$.
-%   Hence ${\mr x}\nonfork_M{\gr b}$ is stationary.
-%   However, ${\mr a}\nonfork_M{\gr b}$ while ${\gr b}\notnonfork_M{\mr a}$, as witnessed by the formula ${\mr x}<{\gr z}$.
-% \end{remark}
-
-
-% \begin{proposition}
-%   For any model $M$ and any ${\mr a}\in\U^{\mr x}$ the following are equivalent
-%   \begin{itemize}
-%     \item [1.] for every ${\gr b}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
-%     \item [2.] 
-    
-%   \end{itemize}\smallskip
-% \end{proposition}
-% \begin{proposition}
-%   For any model $M$ and any ${\mr a}\in\U^{\mr x}$ the following are equivalent
-%   \begin{itemize}
-%     \item [1.] for every ${\gr b}$, if ${\mr a}\nonfork_M{\gr b}$ then ${\gr b}\nonfork_M{\mr a}$
-%     \item [2.] for every $\phi({\mr x}\,;{\gr z})\in L(M)$ and every ${\gr b}\in\U^{\gr z}$\smallskip
-
-%     \ceq{\hfill \tp({\mr a}/M)\cup\big\{\phi({\mr x}\,;{\gr b})\big\}\textrm{ is finitely satisfied in }M}{\IMP}{\phi({\mr a}\,;M^{\gr z})\neq\varnothing.}\smallskip
-%   \end{itemize}
-% \end{proposition}
-
-% Note that the antecedent in \ssf2 says that $\phi(M^{\mr x};{\gr b})\cap\psi(M^{\mr x})\neq\varnothing$ for every $\psi({\mr x})\in\tp({\mr a}/M)$.
-
-% \begin{proof}
-%   \ssf2$\IMP$\ssf1. Assume \ssf2.
-%   Let ${\mr a}\nonfork_M{\gr b}$ and $\phi({\mr a}\,;{\gr b})$.
-%   Then $\tp({\mr a}/M)\cup\{\phi({\mr x}\,;{\gr b})\}\subseteq\tp({\mr a}/M,{\gr b})$ is finitely satisfied in $M$.
-%   From \ssf2 we obtain $\phi({\mr a}\,;M^{\gr z})\neq\varnothing$.
-%   This proves ${\gr b}\nonfork_M{\mr a}$.
-
-%   \ssf1$\IMP$\ssf2. Negate \ssf2.
-%   Then there are $\phi({\mr x}\,;{\gr z})\in L(M)$ and ${\gr b}\in\U^{\gr z}$ such that $\phi({\mr a}\,;M^{\gr z})=\varnothing$ and $\tp({\mr a}/M)\cup\{\phi({\mr x}\,;{\gr b})\}$ is finitely satisfied in $M$.
-%   Then the following type is consistent with ${\mr x}\nonfork_M{\gr b}$
-
-%   \ceq{\#\hfill\tp({\mr a}/M)}{\cup}{\big\{\phi({\mr x}\,;{\gr b})\big\}.}
-
-%   Otherwise, for some $\theta({\mr x})\in\tp({\mr a}/M)$ the formula
-
-%   \ceq{\#\#\hfill\theta({\mr x})}{\wedge}{\phi({\mr x}\,;{\gr b})}
-
-%   implies $\psi({\mr x}\,;{\gr b})$ for some $\psi({\mr x}\,;{\gr z})\in L(M)$ such that $\psi(M^{\mr x};{\gr b})=\varnothing$.
-%   By assumption some ${\mr c}\in M^{\mr x}$ satisfies $\#\#$.
-%   Therefore $\psi({\mr c}\,;{\gr b})$, a contradiction.
-
-%   Now, let ${\mr a'}\nonfork_M{\gr b}$ realize the type in $\#$.
-%   Then $\phi({\mr a'}\,;{\gr b})$ and, as ${\mr a'}\equiv_M{\mr a}$, also $\phi({\mr a'}\,;M^{\gr z})=\varnothing$.
-%   That is, ${\gr b}\notnonfork_M{\mr a'}$.
-%   Let $f\in\Aut(\U/M)$ be such that $f{\mr a'}={\mr a}$.
-%   By {\sf1} of Lemma~\ref{lem_coheir_independence}, applied to $f$ and to $f^{-1}$, we obtain ${\mr a}\nonfork_M f{\gr b}$ and $f{\gr b}\notnonfork_M{\mr a}$.
-%   This contradicts \ssf1.
-% \end{proof}
+This is the case for instance when $L$ contains symbols for every subset of $M^n$, for every $n<\omega$.
 
 \begin{exercise}
   Let $T$ be strongly minimal.
