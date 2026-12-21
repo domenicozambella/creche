@@ -53,7 +53,6 @@ We say \emph{$G$-bi-invariant\/} if it is both.
 
 Note that $\sigma$ is right $G$-invariant if and only if $\sigma\subseteq g{\cdot}\sigma$ for every $g\in G$.
 Hence it is $G$-bi-invariant if and only if $\sigma=g{\cdot}\sigma$ for every $g\in G$.
-
 When $G$ is a group $g{\cdot}\sigma=\sigma{\cdot}g^{-1}$, hence the three notions coincide.
 
 We also pick a right $G$-invariant filter \emph{$\pi$\/} of sets in $\Gamma$.
@@ -1060,7 +1059,7 @@ This is well defined and commutes with Boolean connectives because $\BDelta$ is 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The Ellis semigroup}\label{ellis}
+\section{The action of Ellis semigroup}\label{ellis_action}
 
 \def\medrel#1{\parbox[t]{5ex}{$\displaystyle\hfil #1$}}
 \def\ceq#1#2#3{\parbox[t]{15ex}{$\displaystyle #1$}\medrel{#2}{$\displaystyle #3$}}
@@ -1072,14 +1071,39 @@ That is, the externally definable subsets of $M$ are definable over $N$, and $\m
 
 We apply the notions introduced in this chapter to the following setting.
 Let $G=M$.
-Let $\Gamma$ contain the sets $\phi(\mrX)$ where $\phi({\mr x})\in L(N)$.
-It is easy to verify that $g{\cdot}\mrX\subseteq\mrX$ for every $g\in G$.
-Then $G$ acts on $\Gamma$ by $\mrD{\cdot}g=\{{\mr a}\in\mrX\ :\ g{\cdot}{\mr a}\in\mrD\}$.
-Finally, $\pi=\{\mrX\}$.
+Let $\Gamma$ contain the sets $\phi(\U)$ where $\phi({\mr x})\in L(N)$.
+Then $G$ acts on $\Gamma$ canonically by $\mrD{\cdot}g=\{{\mr a}\in\U\ :\ g{\cdot}{\mr a}\in\mrD\}$.
+Finally, $\pi$ contains the sets in $\Gamma$ that contain $M$.
+Clearly $\pi$ is a proper filter, and it is right $G$-invariant because $g{\cdot}M\subseteq M$ for every $g\in G$.
 
+\begin{fact}\label{fact_ellis_pi}
+  For every $\mrD\in\Gamma$ the following are equivalent
+  \begin{itemize}
+    \item[1.] $\mrD\in\pi$
+    \item[2.] $\mrX\subseteq\mrD$.
+  \end{itemize}
+\end{fact}
+
+\begin{proof}
+  \ssf2$\IMP$\ssf1.
+  Clear, as $M\subseteq\mrX$.
+
+  \ssf1$\IMP$\ssf2.
+  Assume that ${\mr a}\notin\mrD$ for some ${\mr a}\in\mrX$.
+  As $\neg\mrD$ is defined by a formula over $N$ satisfied by ${\mr a}$ and ${\mr a}\nonfork_M N$, the set $\neg\mrD$ intersects $M$.
+  Then $\mrD\notin\pi$.
+\end{proof}
+
+Therefore a set $\mrD$ is finitely consistent if and only if it intersects $\mrX$ or, equivalently, if and only if it intersects $M$.
+A set $\mrD$ is $G$-syndetic if and only if $\cup\,\mrD{\cdot}C$ covers $\mrX$ for some finite $C\subseteq G$.
+Equivalently, if $\cup\,\mrD{\cdot}C$ covers $M$.
+Hence nothing changes if we replace $\Gamma$ with the algebra of the sets $\phi(\mrX)$, for $\phi({\mr x})\in L(N)$, and $\pi$ with $\{\mrX\}$.
+
+The ultrafilters in $S_\pi(\Gamma)$ are those that contain $\pi$, which correspond to the types $p({\mr x})\in S(N)$ that are finitely satisfiable in $M$, i.e.\@ the types $\tp({\mr a}/N)$ for ${\mr a}\in\mrX$.
 We identify $S_\pi(\Gamma)$ with the set of orbits $({\mr a})_N$ for ${\mr a}\in\mrX$.
+It is easy to verify that $g{\cdot}\mrX\subseteq\mrX$ for every $g\in G$.
 Recall from Section~\ref{dual_perspective} that $G$ acts on the left on $S_\pi(\Gamma)$ by $g{\cdot}p=\{\mrD:\mrD{\cdot}g\in p\}$.
-This corresponds to the action $g{\cdot}({\mr a})_N=(g{\cdot}{\mr a})_N$ 
+This corresponds to the action $g{\cdot}({\mr a})_N=(g{\cdot}{\mr a})_N$.
 As $g$ is also an element of $\mrX$ we also have $g{\cdot}({\mr a})_N=g*{\mr a}$.
 
 We apply the results of Section~\ref{Ellis_group}.
@@ -1100,13 +1124,14 @@ The following fact is immediate.
 \end{lemma}
 
 \begin{proof}
-  \ssf1$\IMP$\ssf2. Let $C\subseteq G$ be finite such that $\cup\,\mrD{\cdot}C=\mrX$.
+  \ssf1$\IMP$\ssf2. Let $C\subseteq G$ be finite such that $\cup\,\mrD{\cdot}C\in\pi$.
   Let $\mrM$ be a minimal left ideal and pick any ${\mr a}\in \mrM$.
-  Then ${\mr a}\in\mrD{\cdot}g$ for some $g\in C$.
+  As $\mrM\subseteq\mrX$, by Fact~\ref{fact_ellis_pi} we have ${\mr a}\in\mrD{\cdot}g$ for some $g\in C$.
   Then $g{\cdot}{\mr a}\in\mrD$ but also $g{\cdot}{\mr a}\in\mrM$ because $\mrM$ is a left ideal.
 
   \ssf2$\IMP$\ssf1. Assume that $\mrD$ is not $G$-syndetic.
-  Then $\{\neg\mrD{\cdot}g:g\in G\}$ is finitely consistent, so $G{\cdot}{\mr a}\subseteq\neg\mrD$ for some ${\mr a}\in\mrX$.
+  Then $\{\neg\mrD{\cdot}g:g\in G\}$ is finitely consistent, hence it is contained in some $p\in S_\pi(\Gamma)$.
+  So $G{\cdot}{\mr a}\subseteq\neg\mrD$ for some ${\mr a}\in\mrX$.
   Therefore $\mrX*{\mr a}\subseteq\neg\mrD$.
   But $\mrX*{\mr a}$ contains a type-definable minimal left ideal.
 \end{proof}
@@ -1146,7 +1171,7 @@ The following fact is immediate.
   As $\mrM$ is type-definable, by compactness $\mrM\subseteq\cup\,\mrB{\cdot}C$ for some finite $C\subseteq G$.
 
   Let $\mrD=\mrB\cup\neg\big(\cup\,\mrB{\cdot}C\big)$.
-  Then $\mrD$ is $G$-syndetic because $\cup\,\mrD{\cdot}C'=\mrX$, where $C'$ is $C$ plus the identity of $G$.
+  Then $\mrD$ is $G$-syndetic because $\cup\,\mrD{\cdot}C'=\U$, where $C'$ is $C$ plus the identity of $G$.
   As $\mrM\subseteq\cup\,\mrB{\cdot}C$, we have $\mrD\cap\mrM=\mrB\cap\mrM$.
   As $\mrM$ is a left ideal, $g{\cdot}{\mr b}\in\mrM$ for every ${\mr b}\in\mrM$, hence also $\mrD{\cdot}g\cap\mrM=\mrB{\cdot}g\cap\mrM$.
   Therefore $\mrD\cap\mrD{\cdot}g\cap\mrM=\mrB\cap\mrB{\cdot}g\cap\mrM=\varnothing$.
