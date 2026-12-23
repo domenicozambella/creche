@@ -710,29 +710,29 @@ We use binary trees to prove the following fundamental lemma (attributed by Harn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Symmetry and stationarity}\label{sstationarity}
 
-
 \def\ceq#1#2#3{\parbox[t]{20ex}{$\displaystyle #1$}\medrel{#2}$\displaystyle  #3$}
 
-The following corollary of Theorem~\ref{lem_ziegler} is of fundamental importance.
+The following corollary of Lemma~\ref{lem_ziegler} is of fundamental importance.
 It implies, in particular the existence of Lascar invariant types.
 
 \begin{corollary}\label{corol_stable_coheir_over_models}
   Let $\phi({\mr x}\,;{\gr z})\in L(A)$ be stable.
-  Let $q({\mr x})\subseteq L(\U)$ be finitely satisfiable in every $M\supseteq A$.
+  Let $q({\mr x})\subseteq L(A)\cup L_\phi(\U)$ be finitely satisfiable in every $M\supseteq A$.
   Then there is a type $p({\mr x})\in S_\phi(\U)$ such that $q({\mr x})\cup p({\mr x})$ is finitely satisfiable in every $M\supseteq A$.
 \end{corollary}
 
 \begin{proof}
   Let $p({\mr x})\subseteq L_\phi(\U)$ be maximal such that $q({\mr x})\cup p({\mr x})$ is finitely satisfiable in every $M\supseteq A$.
+  By maximality, $p({\mr x})$ contains $q({\mr x})\cap L_\phi(\U)$.
   We prove that $p({\mr x})$ is complete.
-  Suppose not than there are a conjunction $\alpha({\mr x})$ of formulas in $q({\mr x})$, a conjunction $\theta({\mr x}\,;{\gr b_1},\dots,{\gr b_n})$ of formulas in $p({\mr x})$, and a formula $\phi({\mr x}\,;{\gr b})$ such that 
+  Suppose not, then there are a conjunction $\alpha({\mr x})$ of formulas in $q({\mr x})\cap L(A)$, a conjunction $\theta({\mr x}\,;{\gr b_1},\dots,{\gr b_n})$ of formulas in $p({\mr x})$, and a formula $\phi({\mr x}\,;{\gr b})$ such that 
 
   \hfil$\alpha({\mr x})\wedge\theta({\mr x}\,;{\gr b_1},\dots,{\gr b_n})\wedge\phi({\mr x}\,;{\gr b})$ \ \ and\ \   $\alpha({\mr x})\wedge\theta({\mr x}\,;{\gr b_1},\dots,{\gr b_n})\wedge\neg\phi({\mr x}\,;{\gr b})$ 
  
-  are not satisfied in every $M\supseteq A$.
+  neither of which is satisfied in every $M\supseteq A$.
   The disjunction of the two formulas is satisfied in every $M\supseteq A$ by the definition of $p({\mr x})$.
   Moreover the formulas obtained replacing ${\gr b},{\gr b_1},\dots,{\gr b_n}$ by ${\gr z},{\gr z_1},\dots,{\gr z_n}$ are stable.
-  This contradicts Theorem~\ref{lem_ziegler}
+  This contradicts Lemma~\ref{lem_ziegler}.
 \end{proof}
 
 \begin{theorem}[ (Symmetry)]\label{thm_symmetry}
@@ -833,7 +833,7 @@ Recall that \emph{$S_\phi(\acl^\eq\!A)$\/} is the set of maximal types that cont
 
 \vspace*{-\parskip}
 \begin{proof}
-  Existence follows from Corollary~\ref{corol_stable_coheir_over_models} and Proposition~\ref{prop_type_over_acl2}.
+  Existence follows from Corollary~\ref{corol_stable_coheir_over_models}, applied with $\acl^\eq\!A$ for $A$, and Proposition~\ref{prop_type_over_acl2}.
   To prove uniqueness, pick two types $p_i({\mr x})\in S_\phi(\U)$, for $i=1,2$, that are finitely consistent with $q({\mr x})$ and invariant over $\acl^\eq\!A$ (equivalently, Lascar invariant over $A$).
   It suffices to prove that ${\gr\D_{p_1,\phi}}={\gr\D_{p_2,\phi}}$.
   Let ${\gr b}\in\U^{\gr z}$ be given.
@@ -908,7 +908,7 @@ It is not necessary in the following.
 
 \begin{proof}
   Let $q({\gr z})=\tp({\gr b}/\acl^\eq\!A)$.
-  By Corollary~\ref{corol_stable_coheir_over_models} there is a type $p({\gr z})\in S_\phi(\U)$ that is finitely consistent with $q({\gr z})$ and invariant over $\acl^\eq\!A$.
+  By Corollary~\ref{corol_stable_coheir_over_models}, applied with $\acl^\eq\!A$ for $A$, there is a type $p({\gr z})\in S_{\phi^{-1}}(\U)$ that is finitely consistent with $q({\gr z})$ and invariant over $\acl^\eq\!A$.
   By Theorem~\ref{thm_def_stable_formula}, with the role of the two sorts reversed, there are some ${\gr b_1},\dots,{\gr b_n}\models q({\gr z})$ such that ${\mr\D_{p,\phi^{-1}}}$ is equivalent to a positive Boolean combination of the sets $\phi(\U^{\mr x};{\gr b_i})$.
   Let $\theta({\mr x};{\gr b_1},\dots,{\gr b_n})$ be the formula that defines such a Boolean combination.
   As ${\mr\D_{p,\phi^{-1}}}\in\acl^\eq\!A$ by Proposition~\ref{prop_type_over_acl2}, this proves the theorem when $A=\acl^\eq\!A$.
@@ -960,7 +960,7 @@ The following theorem shows that the equivalent conditions of Theorem~\ref{thm_c
 
 \begin{theorem}\label{thm_thick_finsat}
   Let $\Delta\subseteq L_{{\mr x}\,{\gr z}}(A)$ be stable.
-  Let $\pi({\mr x})\subseteq L(\U^\eq)$ be finitely satisfiable in every $M\supseteq A$.
+  Let $\pi({\mr x})\subseteq L(\acl^\eq\!A)$ be consistent.
   Then for every $\mrD\in\Gamma$ the following are equivalent 
   \begin{itemize}
     \item[1.] $\mrD$ is $H$-thick
@@ -972,17 +972,17 @@ The following theorem shows that the equivalent conditions of Theorem~\ref{thm_c
   As Boolean combinations of stable formulas are stable, for simplicity we assume that $\mrD$ is defined by the formula $\phi({\mr x}\,;{\gr b})$.
 
   It suffices to prove that $\pi({\mr x})\cup\{\phi({\mr x}\,;{\gr b})\}$ is finitely satisfied in every $M\supseteq A$.
-  Then from Corollary~\ref{corol_stable_coheir_over_models} we obtain a type $p({\mr x})\in S_\phi(\U)$ containing $\phi({\mr x}\,;{\gr b})$ such that $\pi({\mr x})\cup p({\mr x})$ is finitely  satisfied in every model $M\supseteq A$. 
-  Then $p({\mr x})$ is $H$-invariant, and thertefore $\mrD$ is $H$-wide by Theorems~\ref{thm_syndetic_invariant} and~\ref{thm_syndetic_invariant2}.
+  Then from Corollary~\ref{corol_stable_coheir_over_models}, applied with $\acl^\eq\!A$ for $A$, we obtain a type $p({\mr x})\in S_\phi(\U)$ containing $\phi({\mr x}\,;{\gr b})$ such that $\pi({\mr x})\cup p({\mr x})$ is finitely  satisfied in every model $M\supseteq A$. 
+  Then $p({\mr x})$ is $H$-invariant, and therefore $\mrD$ is $H$-wide by Theorems~\ref{thm_syndetic_invariant} and~\ref{thm_syndetic_invariant2}.
   
   Let $M\supseteq A$ be given.
-  By invariance we can assume that $\pi({\mr x})\subseteq L(M)$.
+  Note that $\pi({\mr x})\subseteq L(M^\eq)$, because $\acl^\eq\!A\subseteq M^\eq$.
   Let $\sigma({\mr x})\in\pi$, we claim that $\sigma({\mr x})\wedge\phi({\mr x}\,;{\gr b})$ is satisfied in $M$.
   Let $\theta({\mr x}\,;{\gr\bar b})$ be the formula in the proof of Theorem~\ref{thm_stability_definable_rovescio1} which is equivalent to a formula $\psi({\mr x})\in L(M)$.
   As $\theta({\mr x}\,;{\gr\bar b})$ is a positive Boolean combination of $\Aut(\U/M)$-translations of $\mrD$ and $\mrD$ is $H$-thick, $\theta({\mr x}\,;{\gr\bar b})$ is satisfied in $\sigma(\U^{\mr x})$.
 
   Then also $\psi({\mr x})$ is satisfied in $\sigma(\U^{\mr x})$ and, by elementarity in $\sigma(M^{\mr x})$.
-  Uning again the positivity of $\theta({\mr x}\,;{\gr\bar b})$ we conclude that $\sigma({\mr x})\wedge\phi({\mr x}\,;{\gr b_i})$ is satisfied in $M$ for some $i$.
+  Using again the positivity of $\theta({\mr x}\,;{\gr\bar b})$ we conclude that $\sigma({\mr x})\wedge\phi({\mr x}\,;{\gr b_i})$ is satisfied in $M$ for some $i$.
   The claim follows because ${\gr b_i}\equiv_M{\gr b}$.
 \end{proof}
 

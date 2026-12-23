@@ -46,18 +46,17 @@ Alternatively, one could require that the set defined by the type is invariant~-
 
 First we introduce some notation.
 Let $\phi({\mr x}\,;{\gr z})\in L(\U)$.
-We write $L_{\phi}(\Aa)$ for the set of \emph{$\phi$-formulas\/} over $\Aa$.
-This is the of Boolean combination of formulas of the form $\phi({\mr x}\,;{\gr b})$ for some ${\gr b}\in\U^{\gr z}$ that are invariant over $\Aa$.
-Typically, $\Aa$ is either $\U^{\gr z}$ or $A^{\gr z}$ some small set $A\subseteq\U$ (then we may drop the superscript from $L_{\phi}(\U^{\gr z})$ and $L_{\phi}(A^{\gr z})$).
+We write $L_{\phi}(\U)$ for the set of formulas that are Boolean combination of formulas of the form $\phi({\mr x}\,;{\gr b})$ for some ${\gr b}\in\U^{\gr z}$, these are called \emph{$\phi$-formulas.}
+We write $L_{\phi}(A)$ for the set of formulas in $L_{\phi}(\U)$ are that are invariant over $A$.
 In the first case the invariance requirement is trivial, in the second case it is the same as requiring equivalence to some formula in $L(A)$.
 
-A \emph{$\phi$-type\/} over $\Aa$ is a set of formulas in $L_{\phi}(\Aa)$.
-We denote by \emph{$S_\phi(\Aa)$\/} the set of complete $\phi$-types over $\Aa$.
+A \emph{$\phi$-type\/} over $A$ is a set of formulas in $L_{\phi}(A)$.
+We denote by \emph{$S_\phi(A)$\/} the set of complete $\phi$-types over $A$.
 Types in \emph{$S_{\phi}(\U)$\/} are called \emph{global $\phi$-types.}
 Note that we may assume that global $\phi$-types only contain formulas of the form $\phi({\mr x}\,;{\gr b})$ or negation thereof.
 
 Let $p({\mr x})\subseteq L(\U)$.
-For $f\in\Aut(\U)$, we write $fp({\mr x})$ for the type containing the formulas $\phi({\mr x}\,;f{\gr a})$ for every $\phi({\mr x}\,;{\gr a})\in p$, where $\phi({\mr x}\,;{\gr z})\in L$.
+For $f\in\Aut(\U)$, we write \emph{$fp({\mr x})$\/} for the type containing the formulas $\phi({\mr x}\,;f{\gr a})$ for every $\phi({\mr x}\,;{\gr a})\in p$, where $\phi({\mr x}\,;{\gr z})\in L$.
 We say that $p({\mr x})$ is \emph{invariant\/} over $A$, or \emph{$A$-invariant\/} for short, if for every $f\in\Aut(\U/A)$
 
 \ceq{\ssf{it1.}\hfill p({\mr x})}{\proves}{fp({\mr x})}
